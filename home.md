@@ -4,7 +4,7 @@ This is a comprehensive source, please take your time to read the available info
 
 Start by looking in the [README] for a summary, then continue with the [TUTORIALS][tutorials]. If you run into any trouble take a look at the [FAQ]
 
-Be sure to read the [Contributing][contributing] guide before opening a pull request.
+Be sure to read the [contributing] guide before opening a pull request.
 
 # User oriented reference table
 
