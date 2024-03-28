@@ -8,12 +8,12 @@ Be sure to read the [contributing] guide before opening a pull request.
 
 # User oriented reference table
 
-| EVERYONE                     | USERS                       | CONTRIBUTORS                   |
-| ---                          | ---                         | ---                            |
-| [FAQ]                        | [TUTORIALS][tutorials]      | [Coding style][coding_style]   |
-| [Features][features]         | [Anatomy of Ultra][anatomy] | [Development cycle][dev_cycle] |
-| [Contributing][contributing] | [API]                       | [Miscellaneous][misc]          |
-| [Insights][insights]          |                             |                                |
+| EVERYONE                     | USERS                       | CONTRIBUTORS                           |
+| ---                          | ---                         | ---                                    |
+| [FAQ]                        | [TUTORIALS][tutorials]      | [Coding style][coding_style]           |
+| [Features][features]         | [Anatomy of Ultra][anatomy] | [Development cycle][development_cycle] |
+| [Contributing][contributing] | [API]                       | [Miscellaneous][misc]                  |
+| [Insights][insights]         |                             |                                        |
 
 
 [anatomy]: anatomy
