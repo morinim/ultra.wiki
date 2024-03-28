@@ -19,3 +19,5 @@ Also consider:
 [7]: nonogram_tutorial
 [8]: symbolic_regression
 [9]: rastrigin_tutorial
+[bibliography]: bibliography
+[terminology]: terminology
