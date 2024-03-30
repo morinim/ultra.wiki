@@ -175,3 +175,19 @@ The full source for this example is contained in the [examples/scheduling.cc](ht
 ![A possible scheduling](img/scheduling01.png)
 
 The eventual solution (graph above) meets all the constraints. Time is the horizontal axis. The vertical axis simply records which of the jobs is being shown at that height. In simple geometric terms, the number of active jobs at a given time is found by slicing with a vertical line and counting the number of horizontal bars hit.
+
+## Variants
+
+You can easily take advantage of multiple cpu-cores using additional sub-populations, e.g.:
+
+```C++
+prob.params.population.init_subgroups = 3;
+```
+
+to evolve in parallel 3 distinct sub-populations.
+
+Multiple runs overcome an unlucky evolution process, just launch the search adding the number of runs (here 10):
+
+```C++
+const auto res(search.run(10).best_individual);
+```
