@@ -6,13 +6,14 @@ Start by looking in the [README] for a summary, then continue with the [TUTORIAL
 
 Be sure to read the [contributing] guide before opening a pull request.
 
-| EVERYONE                     | USERS                            | CONTRIBUTORS                   |
-| ---                          | ---                              | ---                            |
-| [FAQ]                        | [TUTORIALS][tutorials]           | [Coding style][coding_style]   |
-| [Features][features]         | [Anatomy of Ultra][anatomy]      | [Development cycle][dev_cycle] |
-| [Contributing][contributing] | [Migrating from Vita][migrating] | [Miscellaneous][misc]          |
-| [Insights][insights]         | [API]                            |                                |
+| EVERYONE                     | USERS                       | CONTRIBUTORS                   |
+| ---                          | ---                         | ---                            |
+| [FAQ]                        | [TUTORIALS][tutorials]      | [Coding style][coding_style]   |
+| [Features][features]         | [Anatomy of Ultra][anatomy] | [Development cycle][dev_cycle] |
+| [Contributing][contributing] | [API]                       | [Miscellaneous][misc]          |
+| [Insights][insights]         |                             |                                |
 
+If you're coming from Vita take a look at the [migrating from Vita][migrating] page.
 
 [anatomy]: anatomy
 [API]: https://morinim.github.io/ultra/api/
