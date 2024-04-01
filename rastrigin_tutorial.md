@@ -141,7 +141,7 @@ int main()
 ```
 
 [convex_function]: https://en.wikipedia.org/wiki/Convex_function
-[example]: https://github.com/morinim/ultra/blob/main/src/examples/restrigin.cc
+[example]: https://github.com/morinim/ultra/blob/main/src/examples/rastrigin.cc
 [maxmin]: https://math.stackexchange.com/q/333623
 [multimodal]: https://en.wikipedia.org/wiki/Evolutionary_multimodal_optimization
 [rastrigin_wiki]: https://en.wikipedia.org/wiki/Rastrigin_function
