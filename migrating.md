@@ -16,5 +16,6 @@ Many of the [examples][tutorials] have been ported to Ultra and are a good start
     ```C++
     de::search search(prob, neg_rastrigin);
     ```
+- Return results of a search are contained in a different structure (`search_stats` defined in `kernel/search.h`).
 
 [tutorials]: tutorials
