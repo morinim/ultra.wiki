@@ -21,7 +21,7 @@ Many of the [examples][tutorials] have been ported to Ultra and are a good start
     ```C++
     const auto res(search.run());
 
-    const auto solution(  res.best.solution);
+    const auto solution(res.best.solution);
     const auto value(res.best.score.fitness);
     ```
 
