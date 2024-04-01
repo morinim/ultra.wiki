@@ -138,7 +138,7 @@ Note the final include directive (the `.tcc` file contains the implementation of
 
 Classes should specify their [invariants](https://en.wikipedia.org/wiki/Class_invariant): what is true before and after executing any public method.
 
-`is_valid()` is the function used to check the consistency of an object.
+`is_valid()` is the member function used to check the consistency of an object.
 
 A common pattern to implement invariants in classes is for the constructor of the class / non const method to ensure the invariant is preserved:
 
@@ -160,7 +160,7 @@ public:
     Ensures(is_valid());  // some invariant could have been modified
   }
 
-  bool is_valid() const;
+  [[nodiscard]] bool is_valid() const;
 };
 ```
 
@@ -215,9 +215,8 @@ int func(int arg0, int arg1, int *param)
 ## References
 
 ### General
-- [C++ Core Guidelines][2]
-- [C++ Coding Standards: 101 Rules, Guidelines, And Best Practices][1]
-- [JSF C++ Coding Style](http://www.stroustrup.com/JSF-AV-rules.pdf): a very interesting guide. It's more for embedded use, but it shows how things should be done to be clear and functional; anyway you don't have to take anything into account: it's a guide, not an order book
+- [C++ Core Guidelines][core_guidelines]
+- [JSF C++ Coding Style](https://www.stroustrup.com/JSF-AV-rules.pdf): a very interesting guide. It's more for embedded use, but it shows how things should be done to be clear and functional; anyway you don't have to take anything into account: it's a guide, not an order book
 
 ### Design by contract
 - [Design by Contract](https://wiki.c2.com/?DesignByContract)
