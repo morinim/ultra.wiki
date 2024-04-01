@@ -13,9 +13,8 @@
 * ALPS (Age-Layered Population Structure) [[9](https://github.com/morinim/ultra/wiki/bibliography#9)]
 * Brood recombination [[6](https://github.com/morinim/ultra/wiki/bibliography#6)][[7](https://github.com/morinim/ultra/wiki/bibliography#7)]
 * Cache for improving performance.
-* Constraint Handling [[8](https://github.com/morinim/vita/wiki/bibliography#8)].
-* Demetic grouping - Trivial Geography in Genetic Programming [[5](https://github.com/morinim/vita/wiki/bibliography#5)]
-* Differential evolution ("Differential Evolution - A Practical Approach to Global Optimization" - Ken Price, Rainer Storn, Jouni Lampinen).
+* Demetic grouping - Trivial Geography in Genetic Programming [[3](https://github.com/morinim/ultra/wiki/bibliography#3)]
+* Differential evolution [[4](https://github.com/morinim/ultra/wiki/bibliography#4)][[5](https://github.com/morinim/ultra/wiki/bibliography#5)]
 * DSS (Dynamic subset selection) [[7](https://github.com/morinim/vita/wiki/bibliography#7)]
 * FUSS ([Fitness Uniform Optimization](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.137.2999) - Marcus Hutter, Shane Legg - 2006).
 * Gaussian Distribution for Multiclass Object Classification ("Using Gaussian Distribution to Construct Fitnesss Functions in Genetic Programming for Multiclass Object Classification" - Mengjie Zhang, Will Smart - 2005).
@@ -34,3 +33,8 @@
 * Strict const-correctness.
 * Limited use of 3rd party libraries.
 * Comprehensive, [searchable API documentation](https://morinim.github.io/vita/api/) generated from the source (Doxygen).
+
+
+
+
+<!--- * Constraint Handling [[8](https://github.com/morinim/vita/wiki/bibliography#8)]. --->
