@@ -14,7 +14,7 @@
 * Brood recombination [[6](https://github.com/morinim/ultra/wiki/bibliography#6)][[7](https://github.com/morinim/ultra/wiki/bibliography#7)]
 * Cache for improving performance.
 * Demetic grouping - Trivial Geography in Genetic Programming [[3](https://github.com/morinim/ultra/wiki/bibliography#3)]
-* Differential evolution [[4](https://github.com/morinim/ultra/wiki/bibliography#4)][[5](https://github.com/morinim/ultra/wiki/bibliography#5)]
+* Differential evolution [[4](https://github.com/morinim/ultra/wiki/bibliography#4)][[5](https://github.com/morinim/ultra/wiki/bibliography#5)][[8](https://github.com/morinim/ultra/wiki/bibliography#8)]
 * Steady state kernel.
 * Advanced linear genetic programming representation [[1](https://github.com/morinim/ultra/wiki/bibliography#1)][[2](https://github.com/morinim/ultra/wiki/bibliography#2)]
 
