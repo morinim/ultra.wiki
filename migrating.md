@@ -18,7 +18,7 @@ Many of the [examples][tutorials] have been ported to Ultra and are a good start
     ```
 - Return results of a search are contained in a different structure (`search_stats` defined in [`kernel/search.h`][search_h]). So, for example, the usual access to the best individual / fitness changes from:
 
-    ````C++
+    ```C++
     const auto res(search.run());
 
     const auto solution(  res.best.solution);
