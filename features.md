@@ -16,6 +16,7 @@
 * Demetic grouping - Trivial Geography in Genetic Programming [[3](https://github.com/morinim/ultra/wiki/bibliography#3)]
 * Differential evolution [[4](https://github.com/morinim/ultra/wiki/bibliography#4)][[5](https://github.com/morinim/ultra/wiki/bibliography#5)]
 * Steady state kernel.
+* Advanced linear genetic programming representation [[1](https://github.com/morinim/ultra/wiki/bibliography#1)]
 
 ## Source
 
@@ -33,7 +34,6 @@
 * DSS (Dynamic subset selection) [[7](https://github.com/morinim/vita/wiki/bibliography#7)]
 * FUSS ([Fitness Uniform Optimization](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.137.2999) - Marcus Hutter, Shane Legg - 2006).
 * Gaussian Distribution for Multiclass Object Classification ("Using Gaussian Distribution to Construct Fitnesss Functions in Genetic Programming for Multiclass Object Classification" - Mengjie Zhang, Will Smart - 2005).
-* [MEP](http://www.mepx.org/about.html)-like genotype [[1](https://github.com/morinim/vita/wiki/bibliography#1)]
 * Self-adaptive crossover operator [[6](https://github.com/morinim/vita/wiki/bibliography#6)]
 * Slotted Dynamic Class Boundary Determination ([Multiclass Object Classification Using Genetic Programming](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.153.738) - Mengjie Zhang, Will Smart).
 * STGP ([Strongly Typed Genetic Programming](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.38.4986) - David J. Montana - 1995).
