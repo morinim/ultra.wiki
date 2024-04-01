@@ -6,12 +6,12 @@ Start by looking in the [README] for a summary, then continue with the [TUTORIAL
 
 Be sure to read the [contributing] guide before opening a pull request.
 
-| EVERYONE                     | USERS                       | CONTRIBUTORS                   |
-| ---                          | ---                         | ---                            |
-| [FAQ]                        | [TUTORIALS][tutorials]      | [Coding style][coding_style]   |
-| [Features][features]         | [Anatomy of Ultra][anatomy] | [Development cycle][dev_cycle] |
-| [Contributing][contributing] | [API]                       | [Miscellaneous][misc]          |
-| [Insights][insights]         |                             |                                |
+| EVERYONE                     | USERS                            | CONTRIBUTORS                   |
+| ---                          | ---                              | ---                            |
+| [FAQ]                        | [TUTORIALS][tutorials]           | [Coding style][coding_style]   |
+| [Features][features]         | [Anatomy of Ultra][anatomy]      | [Development cycle][dev_cycle] |
+| [Contributing][contributing] | [Migrating from Vita][migrating] | [Miscellaneous][misc]          |
+| [Insights][insights]         | [API]                            |                                |
 
 
 [anatomy]: anatomy
@@ -22,6 +22,7 @@ Be sure to read the [contributing] guide before opening a pull request.
 [FAQ]: faq
 [features]: features
 [insights]: insights
+[migrating]: migrating
 [misc]: miscellaneous
 [README]: https://github.com/morinim/ultra/blob/master/README.md
 [tutorials]: tutorials
