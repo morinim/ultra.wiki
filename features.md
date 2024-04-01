@@ -16,7 +16,7 @@
 * Demetic grouping - Trivial Geography in Genetic Programming [[3](https://github.com/morinim/ultra/wiki/bibliography#3)]
 * Differential evolution [[4](https://github.com/morinim/ultra/wiki/bibliography#4)][[5](https://github.com/morinim/ultra/wiki/bibliography#5)]
 * Steady state kernel.
-* Advanced linear genetic programming representation [[1](https://github.com/morinim/ultra/wiki/bibliography#1)]
+* Advanced linear genetic programming representation [[1](https://github.com/morinim/ultra/wiki/bibliography#1)][[2](https://github.com/morinim/ultra/wiki/bibliography#2)]
 
 ## Source
 
