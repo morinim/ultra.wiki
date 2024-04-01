@@ -16,6 +16,23 @@ Many of the [examples][tutorials] have been ported to Ultra and are a good start
     ```C++
     de::search search(prob, neg_rastrigin);
     ```
-- Return results of a search are contained in a different structure (`search_stats` defined in `kernel/search.h`).
+- Return results of a search are contained in a different structure (`search_stats` defined in [`kernel/search.h`][search_h]). So, for example, the usual access to the best individual / fitness changes from:
 
+    ````C++
+    const auto res(search.run());
+
+    const auto solution(  res.best.solution);
+    const auto value(res.best.score.fitness);
+    ```
+
+    to
+
+    ```C++
+    const auto res(search.run());
+
+    const auto solution(res.best_individual);
+    const auto value(res.best_measurements.fitness);
+    ```
+
+[search_h]: https://github.com/morinim/ultra/blob/main/src/kernel/search.h
 [tutorials]: tutorials
