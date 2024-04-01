@@ -220,12 +220,12 @@ int func(int arg0, int arg1, int *param)
 
 ### Design by contract
 - [Design by Contract](https://wiki.c2.com/?DesignByContract)
-- [Design by Contract Programming in C++](http://www.eventhelix.com/RealtimeMantra/Object_Oriented/design_by_contract.htm)
+- [Design by Contract Programming in C++](https://github.com/morinim/documents/blob/master/programming_notes/design_by_contract_cpp.md)
 
 ---
 
 # Python
-[Style Guide for Python Code](http://www.python.org/dev/peps/pep-0008/) (PEP8) and [Docstring conventions](http://www.python.org/dev/peps/pep-0257/) (PEP257).
+[Style Guide for Python Code](https://peps.python.org/pep-0008/) (PEP8) and [Docstring conventions](https://peps.python.org/pep-0257/) (PEP257).
 
 ---
 
