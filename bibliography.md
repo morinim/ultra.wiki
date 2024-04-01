@@ -56,3 +56,11 @@
 - DOI: https://doi.org/10.4303/ijsiec/Z110301
 
 > We show ways in which differential evolution, a member of the genetic/evolutionary family of global optimization methods, can be used for the purpose of discrete optimization. We consider several nontrivial problems arising from actual practice, using differential evolution as our primary tool to obtain good results. We indicate why methods more commonly seen in discrete optimization, such as integer linear programming, might be less effective for problems of the type we will consider.
+
+#### 9
+- **Steady-State ALPS for Real-Valued Problems**[&rarr;](https://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.210.850)
+- *G.S. Hornby, 2009, Proceedings of the 11th Annual conference on Genetic and evolutionary computation, pp. 795-802*
+- DOI: https://doi.org/10.1145/1569901.1570011
+
+> The objectives of this paper are to describe a steady-state version of the Age-Layered Population Structure (ALPS) Evolutionary Algorithm (EA) and to compare it against other GAs on real-valued problems. Motivation for this work comes from our previous success in demonstrating that a generational version of ALPS greatly improves search performance on a Genetic Programming problem. In making steady-state ALPS, some modifications were made to the method for calculating age and the method for moving individuals up age layers. To demonstrate that ALPS works well on real-valued problems we compare it against CMA-ES and Differential Evolution (DE) on five challenging, real-valued functions and on one real-world problem. While CMA-ES and DE outperform ALPS on the two unimodal test functions, ALPS is much better on the three multimodal test problems and on the real-world problem. Further examination shows that, unlike the other GAs, ALPS maintains a genotypically diverse population throughout the entire search process. These findings strongly suggest that the ALPS paradigm is better able to avoid premature convergence then the other GAs.
+
