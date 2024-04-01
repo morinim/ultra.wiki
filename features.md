@@ -10,8 +10,8 @@
 
 ## Algorithms
 
-* ALPS (Age-Layered Population Structure) [[2](https://github.com/morinim/vita/wiki/bibliography#2)]
-* Brood recombination [[4](https://github.com/morinim/vita/wiki/bibliography#4)]
+* ALPS (Age-Layered Population Structure) [[9](https://github.com/morinim/ultra/wiki/bibliography#9)]
+* Brood recombination [[6](https://github.com/morinim/ultra/wiki/bibliography#6)][[7](https://github.com/morinim/ultra/wiki/bibliography#7)]
 * Cache for improving performance.
 * Constraint Handling [[8](https://github.com/morinim/vita/wiki/bibliography#8)].
 * Demetic grouping - Trivial Geography in Genetic Programming [[5](https://github.com/morinim/vita/wiki/bibliography#5)]
