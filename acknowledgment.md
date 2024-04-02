@@ -10,3 +10,4 @@
 
 # Instrumental/technical support
 - [MurmurHash](https://github.com/aappleby/smhasher) - Austin Appleby.
+- [TinyXML2](https://github.com/leethomason/tinyxml2) - Lee Thomason.
