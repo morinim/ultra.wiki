@@ -38,7 +38,9 @@ Many of the [examples][tutorials] have been ported to Ultra and are a good start
 
 - All the search strategies can be used enabling multiple layers / subgroups (`prob.params.population.init_subgroups > 1`). Evolution happens in parallel for every subgroup. Many algorithms take advantage of this organization to explore different search spaces, possibly using different parameters; anyway the can be executed in single thread mode.
 
-ALPS otherwise is conceived to exchange information among subgroups and, even if started with a single layer, will add further layers during the evolution (thus enabling concurrency).
+  ALPS, otherwise, is conceived to exchange information among subgroups and, even if started with a single layer, will add further layers during the evolution (thus enabling concurrency).
+
+  Concurrency is a great performance boost but makes evolution non-repeatable.
 
 [search_h]: https://github.com/morinim/ultra/blob/main/src/kernel/search.h
 [tutorials]: tutorials
