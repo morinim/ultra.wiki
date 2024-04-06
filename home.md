@@ -6,6 +6,8 @@ Start by looking in the [README] for a summary, then continue with the [TUTORIAL
 
 Be sure to read the [contributing] guide before opening a pull request.
 
+## Overview table
+
 | EVERYONE                     | USERS                       | CONTRIBUTORS                   |
 | ---                          | ---                         | ---                            |
 | [FAQ]                        | [TUTORIALS][tutorials]      | [Coding style][coding_style]   |
@@ -13,7 +15,12 @@ Be sure to read the [contributing] guide before opening a pull request.
 | [Contributing][contributing] | [API]                       | [Miscellaneous][misc]          |
 | [Insights][insights]         |                             |                                |
 
-If you're coming from Vita take a look at the [migrating from Vita][migrating] page.
+## Hot topics
+
+- If you're coming from Vita take a look at the [migrating from Vita][migrating] page.
+- Some notes about [csv datasets][csv_dataset] and [dataframe] class.
+
+
 
 
 
