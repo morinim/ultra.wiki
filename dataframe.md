@@ -100,7 +100,7 @@ std::cout << "\nThere are " << d.columns.size() << " columns\n";
 
 ## References
 
-- [CSV dataset format][csv_fataset]
+- [CSV dataset format][csv_dataset]
 
 
 [csv_dataset]: dataset_format
