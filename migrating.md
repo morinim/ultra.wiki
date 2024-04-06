@@ -34,7 +34,9 @@ Many of the [examples][tutorials] have been ported to Ultra and are a good start
     const auto value(res.best_measurements.fitness);
     ```
 
-## Concurrency-related aspects
+## Differences deriving from design choices
+
+### Concurrency-related aspects
 
 - All the search strategies can be used enabling multiple layers / subgroups (`prob.params.population.init_subgroups > 1`). Evolution happens in parallel for every subgroup. Many algorithms take advantage of this organization to explore different search spaces, possibly using different parameters; anyway the can be executed in single thread mode.
 
@@ -42,5 +44,11 @@ Many of the [examples][tutorials] have been ported to Ultra and are a good start
 
   Concurrency is a great performance boost but makes evolution non-repeatable.
 
+### Fitness-related changes
+
+- There isn't anymore a fixed type for representing fitness. User can employ the type more appropriate for the specific task provided that it satisfies the [`Fitness`][fitness_h] concept. However a [`fitnd`][[fitness_h]] class is available for *filling the gap*.
+
+
+[fitness_h]: https://github.com/morinim/ultra/blob/main/src/kernel/fitness.h
 [search_h]: https://github.com/morinim/ultra/blob/main/src/kernel/search.h
 [tutorials]: tutorials
