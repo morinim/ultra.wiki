@@ -28,6 +28,7 @@ Be sure to read the [contributing] guide before opening a pull request.
 [API]: https://morinim.github.io/ultra/api/
 [coding_style]: coding_style
 [contributing]: https://github.com/morinim/ultra/blob/master/CONTRIBUTING.md
+[dataframe]: dataframe
 [dataset_format]: dataset_format
 [dev_cycle]: development_cycle
 [FAQ]: faq
