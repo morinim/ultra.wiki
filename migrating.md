@@ -2,7 +2,7 @@ Generally speaking migrating code from Vita isn't too hard: Ultra has a simpler 
 
 Many of the [examples][tutorials] have been ported to Ultra and are a good starting point for understanding the differences.
 
-## Common aspects
+## General aspects
 
 - The majority of class specializations have their own namespace. So instead of `vita::de_problem`, `vita::de_search`, `vita::de_individual` you should use `ultra:de::problem`, `ultra:de::search`, `ultra::de::individual`.
 - You usually haven't to specify template arguments since they're automatically deduced:
@@ -33,6 +33,12 @@ Many of the [examples][tutorials] have been ported to Ultra and are a good start
     const auto solution(res.best_individual);
     const auto value(res.best_measurements.fitness);
     ```
+
+## Concurrency-related aspects
+
+- All the search strategies can be used enabling multiple layers / subgroups (`prob.params.population.init_subgroups > 1`). Evolution happens in parallel for every subgroup. Many algorithms take advantage of this organization to explore different search spaces, possibly using different parameters; anyway the can be executed in single thread mode.
+
+ALPS otherwise is conceived to exchange information among subgroups and, even if started with a single layer, will add further layers during the evolution (thus enabling concurrency).
 
 [search_h]: https://github.com/morinim/ultra/blob/main/src/kernel/search.h
 [tutorials]: tutorials
