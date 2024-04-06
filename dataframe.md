@@ -2,13 +2,13 @@
 
 *Functionally* it recalls the corresponding [pandas](https://pandas.pydata.org/) object but:
 
-1. allows just a subset of the operations of the Python Pandas Dataframe. `ultra::dataframe` covers the basic use case scenarios and isn't intended as a replacement for other tools which allows extensive data pre-processing;
+1. allows just a subset of the operations of the Python Pandas Dataframe. [`ultra::dataframe`][dataframe_h] covers the basic use case scenarios and isn't intended as a replacement for other tools which allows extensive data pre-processing;
 2. by default automatically splits an example in *features* (input) and *label* (output). It supports storing unlabeled examples (e.g. for unsupervised learning task or for storing examples to be classified);
 3. is more *row oriented* (whereas Pandas Dataframe is quite column oriented).
 
 ## Basic functionality
 
-### Import data ([CSV][CsvDataset])
+### Import data ([CSV][csv_dataset])
 
 ```C++
 std::istringstream dataset(R"(
@@ -100,8 +100,8 @@ std::cout << "\nThere are " << d.columns.size() << " columns\n";
 
 ## References
 
-- [CSV dataset format][CsvDataset]
+- [CSV dataset format][csv_fataset]
 
 
-[CsvDataset]: dataset_format
-
+[csv_dataset]: dataset_format
+[dataframe_h]: https://github.com/morinim/ultra/blob/main/src/kernel/gp/src/dataframe.h
