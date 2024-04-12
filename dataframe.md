@@ -24,10 +24,10 @@ d.read_csv(dataset);
 Here we've:
 
 ```C++
-d.columns[0].name == "A"
-d.columns[1].name == "B"
-d.columns[2].name == "C"
-d.columns[3].name == "D"
+d.columns[0].name() == "A"
+d.columns[1].name() == "B"
+d.columns[2].name() == "C"
+d.columns[3].name() == "D"
 ```
 
 By default the first column (column `0`) is the **output column**. User can specify a different column:
@@ -45,10 +45,10 @@ d.read_csv(dataset, dataframe::params().output(2));
 The output column is shifted to the first position, so:
 
 ```C++
-d.columns[0].name == "C"
-d.columns[1].name == "A"
-d.columns[2].name == "B"
-d.columns[3].name == "D"
+d.columns[0].name() == "C"
+d.columns[1].name() == "A"
+d.columns[2].name() == "B"
+d.columns[3].name() == "D"
 ```
 
 The parser *sniffs* the presence of column headers. In case of error (CSV is a textbook example of how not to design a textual file format), user can signal the correct situation via the `params::header()` / `params::no_header` member functions.
@@ -78,11 +78,11 @@ d.read_csv(dataset, dataframe::params().no_output());
 In this case:
 
 ```C++
-d.columns[0].name == ""
-d.columns[1].name == "A"
-d.columns[2].name == "B"
-d.columns[3].name == "C"
-d.columns[4].name == "D"
+d.columns[0].name() == ""
+d.columns[1].name() == "A"
+d.columns[2].name() == "B"
+d.columns[3].name() == "C"
+d.columns[4].name() == "D"
 ```
 
 a surrogate empty output column is added at the beginning and `has_value(d.front().output) == false`.
@@ -92,7 +92,7 @@ a surrogate empty output column is added at the beginning and `has_value(d.front
 To access information about the column structure, use the `columns` member function:
 
 ```C++
-std::cout << "Name of the first column: " << d.columns[0].name
+std::cout << "Name of the first column: " << d.columns[0].name()
           << "\nCategory of the first column: " << d.columns[0].domain;
 
 std::cout << "\nThere are " << d.columns.size() << " columns\n";
