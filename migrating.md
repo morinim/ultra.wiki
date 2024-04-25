@@ -47,7 +47,7 @@ Many of the [examples][tutorials] have been ported to Ultra and are a good start
 
 ### Fitness-related changes
 
-- There isn't anymore a fixed type for representing fitness. User can employ the type more appropriate for the specific task provided that it satisfies the [`Fitness`][fitness_h] concept. However a [`fitnd`][[fitness_h]] class is available for *filling the gap*.
+- There isn't anymore a fixed type for representing fitness. User can employ the type more appropriate for the specific task provided that it satisfies the [`Fitness`][fitness_h] concept. However a [`fitnd`][fitness_h] class is available for *filling the gap*.
 
 
 [fitness_h]: https://github.com/morinim/ultra/blob/main/src/kernel/fitness.h
