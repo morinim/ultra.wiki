@@ -31,8 +31,9 @@ Many of the [examples][tutorials] have been ported to Ultra and are a good start
     const auto res(search.run());
 
     const auto solution(res.best_individual);
-    const auto value(res.best_measurements.fitness);
+    const auto value(*res.best_measurements.fitness);
     ```
+  Note that scores contained in the `search_stats struct` are optional values hence the `*` to get the fitness.
 
 ## Differences deriving from design choices
 
