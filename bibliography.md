@@ -66,17 +66,25 @@
 
 #### 10
 - **Strongly Typed Genetic Programming**[&rarr;](http://davidmontana.net/papers/stgp.pdf)
-- *David J Montana, 2002, Evolutionary Computation vol. 3 n. 2*
+- *David J Montana; 2002, Evolutionary Computation vol. 3 n. 2*
 - DOI: https://doi.org/10.1162/evco.1995.3.2.199
 
 > Genetic programming is a powerful method for automatically generating computer programs via the process of natural selection (Koza, 1992). However, in its standard form, there is no way to restrict the programs it generates to those where the functions operate on appropriate data types. In the case when the programs manipulate multiple data types and contain functions designed to operate on particular data types, this can lead to unnecessarily large search times and/or unnecessarily poor generalisation performance. Strongly typed genetic programming (STGP) is an enhanced version of genetic programming that enforces data-type constraints and whose use of generic functions and generic data types makes it more powerful than other approaches to type-constraint enforcement. After describing its operation, we illustrate its use on problems in two domains, matrix/vector manipulation and list manipulation, which require its generality. The examples are (1) the multidimensional least-squares regression problem, (2) the multidimensional Kalman filter, (3) the list manipulation function NTH, and (4) the list manipulation function MAPCAR.
 
 #### 11
 - **Genetic Programming - An Introduction**
-- *Wolfgang Banzhaf, Peter Nordin, Robert E. Keller and Frank D. Francone, 1998, Morgan Kaufmann Publishers Inc. San Francisco, CA, USA*
+- *Wolfgang Banzhaf, Peter Nordin, Robert E. Keller and Frank D. Francone; 1998, Morgan Kaufmann Publishers Inc. San Francisco, CA, USA*
 - ISBN: 1-55860-510-X 
 
 > Since the early 1990s, genetic programming (GP)-a discipline whose goal is to enable the automatic generation of computer programs-has emerged as one of the most promising paradigms for fast, productive software development. GP combines biological metaphors gleaned from Darwin's theory of evolution with computer-science approaches drawn from the field of machine learning to create programs that are capable of adapting or recreating themselves for open-ended tasks. This unique introduction to GP provides a detailed overview of the subject and its antecedents, with extensive references to the published and online literature. In addition to explaining the fundamental theory and important algorithms, the text includes practical discussions covering a wealth of potential applications and real-world implementation techniques. Software professionals needing to understand and apply GP concepts will find this book an invaluable practical and theoretical guide.
+
+#### 12
+- **Parameter Setting in Evolutionary Algorithms **
+- *Fernando G. Lobo, Cláudio F. Lima, Zbigniew Michalewicz; 2007 Springer Berlin, Heidelberg*
+- ISBN: 978-3-540-69431-1
+- DOI: https://doi.org/10.1007/978-3-540-69432-8
+
+> One of the main difficulties of applying an evolutionary algorithm (or, as a matter of fact, any heuristic method) to a given problem is to decide on an appropriate set of parameter values. Typically these are specified before the algorithm is run and include population size, selection rate, operator probabilities, not to mention the representation and the operators themselves. This book gives the reader a solid perspective on the different approaches that have been proposed to automate control of these parameters as well as understanding their interactions. The book covers a broad area of evolutionary computation, including genetic algorithms, evolution strategies, genetic programming, estimation of distribution algorithms, and also discusses the issues of specific parameters used in parallel implementations, multi-objective evolutionary algorithms, and practical consideration for real-world applications. It is a recommended read for researchers and practitioners of evolutionary computation and heuristic methods.
 
 #### 16
 - **Evolving Teams of Predictors with Linear Genetic Programming**[&rarr;](https://www.cs.mun.ca/~banzhaf/papers/teams.pdf)
