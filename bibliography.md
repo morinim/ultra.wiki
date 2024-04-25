@@ -79,7 +79,7 @@
 > Since the early 1990s, genetic programming (GP)-a discipline whose goal is to enable the automatic generation of computer programs-has emerged as one of the most promising paradigms for fast, productive software development. GP combines biological metaphors gleaned from Darwin's theory of evolution with computer-science approaches drawn from the field of machine learning to create programs that are capable of adapting or recreating themselves for open-ended tasks. This unique introduction to GP provides a detailed overview of the subject and its antecedents, with extensive references to the published and online literature. In addition to explaining the fundamental theory and important algorithms, the text includes practical discussions covering a wealth of potential applications and real-world implementation techniques. Software professionals needing to understand and apply GP concepts will find this book an invaluable practical and theoretical guide.
 
 #### 12
-- **Parameter Setting in Evolutionary Algorithms **
+- **Parameter Setting in Evolutionary Algorithms**
 - *Fernando G. Lobo, Cláudio F. Lima, Zbigniew Michalewicz; 2007 Springer Berlin, Heidelberg*
 - ISBN: 978-3-540-69431-1
 - DOI: https://doi.org/10.1007/978-3-540-69432-8
