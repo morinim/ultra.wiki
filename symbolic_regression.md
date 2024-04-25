@@ -22,7 +22,6 @@ The fitness function that drives the evolution can take into account not only er
 int main()
 {
   using namespace ultra;
-  log::reporting_level = log::lINFO;
 
   // DATA SAMPLE (output, input)
   // (the target function is `x + sin(x)`)
