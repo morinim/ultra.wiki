@@ -52,7 +52,7 @@ Many of the [examples][tutorials] have been ported to Ultra and are a good start
 
   Note that scores contained in the `search_stats struct` are optional values hence the `*` to get the fitness.
 
-- The threshold for identifying successful runs isn't specified anymore in the environment / parameters structure but is passed to the search::run member functions:
+- The threshold for identifying successful runs isn't specified anymore in the environment / parameters structure but is passed to the `search::run` member functions:
 
   ```C++
   environment env;
