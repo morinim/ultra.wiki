@@ -7,33 +7,70 @@ Many of the [examples][tutorials] have been ported to Ultra and are a good start
 - The majority of class specializations have their own namespace. So instead of `vita::de_problem`, `vita::de_search`, `vita::de_individual`, `ultra::src_search` you should use `ultra:de::problem`, `ultra:de::search`, `ultra::de::individual`, `ultra::src::search`.
 - You usually haven't to specify template arguments since they're automatically deduced:
 
-    ```C++
-    vita::de_search<decltype(neg_rastrigin)> search(prob, neg_rastrigin);
-    ```
+  ```C++
+  vita::de_search<decltype(neg_rastrigin)> search(prob, neg_rastrigin);
+  ```
 
-    is now the simpler:
+  is now the simpler:
 
-    ```C++
-    de::search search(prob, neg_rastrigin);
-    ```
+  ```C++
+  de::search search(prob, neg_rastrigin);
+  ```
+- `environment` class has been renamed to `parameters` and parameters have been grouped by category. E.g.
+
+  ```C++
+  environment env;
+  env.p_mutation = 0.6;
+  env.tournament_size = 3;
+  ```
+
+  becomes
+
+  ```C++
+  parameters params;
+  params.evolution.p_mutation = 0.6;
+  params.evolution.tournament_size = 3;
+  ```
+
 - Return results of a search are contained in a different structure (`search_stats` defined in [`kernel/search.h`][search_h]). So, for example, the usual access to the best individual / fitness changes from:
 
-    ```C++
-    const auto res(search.run());
+  ```C++
+  const auto res(search.run());
 
-    const auto solution(res.best.solution);
-    const auto value(res.best.score.fitness);
-    ```
+  const auto solution(res.best.solution);
+  const auto value(res.best.score.fitness);
+  ```
 
-    to
+  to
 
-    ```C++
-    const auto res(search.run());
+  ```C++
+  const auto res(search.run());
 
-    const auto solution(res.best_individual);
-    const auto value(*res.best_measurements.fitness);
-    ```
+  const auto solution(res.best_individual);
+  const auto value(*res.best_measurements.fitness);
+  ```
+
   Note that scores contained in the `search_stats struct` are optional values hence the `*` to get the fitness.
+
+- The threshold for identifying successful runs isn't specified anymore in the environment / parameters structure but is passed to the search::run member functions:
+
+  ```C++
+  environment env;
+  env.threshold.fitness = -0.5;
+  // ...
+  src_search s(prob);
+  const auto result(s.run(10));
+  ```
+
+  should be replaced with
+
+  ```C++
+  model_measurements<double> threshold;
+  mm.fitness = -0.5;
+  // ...
+  src::search s(prob);
+  const auto result(s.run(10, threshold));
+  ```
 
 ## Differences deriving from design choices
 
