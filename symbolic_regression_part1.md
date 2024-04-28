@@ -4,7 +4,7 @@ Extension to multiple variables is straight-forward.
 
 For example consider the $f(x,y) = ln(x^2 + y^2)$ function:
 
-![ln(x·x + y·y)][06]
+![ln(x·x + y·y)][03]
 
 We only need to add a column to the input data:
 
@@ -61,6 +61,6 @@ FITNESS
 
 ### [GO ON TO PART 2 →][part2]
 
-[06]: img/symbolic_regression06.png
+[03]: img/symbolic_regression03.png
 [part2]: symbolic_regression_part2
 [source01]: https://github.com/morinim/ultra/blob/master/src/examples/symbolic_regression01.cc
