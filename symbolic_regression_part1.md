@@ -24,7 +24,7 @@ std::istringstream training(R"(
 and a function to the function set:
 
 ```C++
-prob.insert<vita::real::ln>();
+prob.insert<real::ln>();
 ```
 *(for your ease the above code is in the [examples/symbolic_regression01.cc][source01] file)*
 
@@ -32,29 +32,24 @@ and what we get is:
 
 ```
 [INFO] Reading dataset from input stream...
-[INFO] ...dataset read. Examples: 8, categories: 0, features: 2, classes: 0
 [INFO] Setting up terminals...
 [INFO] ...terminals ready. Variables: `X1` `X2`
+[INFO] ...dataset read. Examples: 8, categories: 1, features: 2, classes: 0
 [INFO] Number of layers set to 1
 [INFO] Population size set to 100
-Run 0.     0 (  0%): fitness (-107.645)
-Run 0.     0 (  1%): fitness (-102.444)
-Run 0.     0 (  3%): fitness (-88.5616)
-Run 0.     0 ( 16%): fitness (-88.4484)
-Run 0.     0 ( 19%): fitness (-67.8505)
-Run 0.     0 ( 27%): fitness (-49.6343)
-Run 0.     1 ( 87%): fitness (-31.0667)
-Run 0.    20 ( 42%): fitness (-23.9684)
-Run 0.    48 (  6%): fitness (-20.1796)
-Run 0.    51 ( 28%): fitness (-0.0174211)
-[INFO] Elapsed time: 0.068s
-[INFO] Training fitness: (-0.0174211)
+       0:     -51.9232 (   0.196)                 
+       2:     -23.9684 (   0.587)                 
+       5:     -20.1796 (   1.206)                 
+      29:     -20.1796 (   6.604)                 
+      38:     -12.9331 (   8.893)                 
+      43:   -0.0174211 (  10.204)                 
+[INFO] Evolution completed at generation: 102. Elapsed time: 28.313
 
 CANDIDATE SOLUTION
-log(((X1*X1)+(X2*X2)))
+log(((X2*X2)+(X1*X1)))
 
 FITNESS
-(-0.0174211)
+-0.0174211
 ```
 
 ---
