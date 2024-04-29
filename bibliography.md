@@ -86,6 +86,13 @@
 
 > One of the main difficulties of applying an evolutionary algorithm (or, as a matter of fact, any heuristic method) to a given problem is to decide on an appropriate set of parameter values. Typically these are specified before the algorithm is run and include population size, selection rate, operator probabilities, not to mention the representation and the operators themselves. This book gives the reader a solid perspective on the different approaches that have been proposed to automate control of these parameters as well as understanding their interactions. The book covers a broad area of evolutionary computation, including genetic algorithms, evolution strategies, genetic programming, estimation of distribution algorithms, and also discusses the issues of specific parameters used in parallel implementations, multi-objective evolutionary algorithms, and practical consideration for real-world applications. It is a recommended read for researchers and practitioners of evolutionary computation and heuristic methods.
 
+#### 13
+- **Using Gaussian distribution to construct fitness functions in genetic programming for multiclass object classification**[&rarr;](http://www.mcs.vuw.ac.nz/comp/Publications/archive/CS-TR-05/CS-TR-05-5.pdf)
+- *Mengjie Zhang, Will Smart, 2006, Victoria University of Wellington, Technical Report CS-TR-05/5*
+- DOI: https://doi.org/10.1016/j.patrec.2005.07.024
+
+> This paper describes a new approach to the use of Gaussian distribution in genetic programming (GP) for multiclass object classification problems. Instead of using predefined multiple thresholds to form different regions in the program output space for different classes, this approach uses probabilities of different classes, derived from Gaussian distributions, to construct the fitness function for classification. Two fitness measures, overlap area and weighted distribution distance, have been developed. Rather than using the best evolved program in a population, this approach uses multiple programs and a voting strategy to perform classification. The approach is examined on three multiclass object classification problems of increasing difficulty and compared with a basic GP approach. The results suggest that the new approach is more effective and more efficient than the basic GP approach. Although developed for object classification, this approach is expected to be able to be applied to other classification problems.
+
 #### 16
 - **Evolving Teams of Predictors with Linear Genetic Programming**[&rarr;](https://www.cs.mun.ca/~banzhaf/papers/teams.pdf)
 - *Markus Brameier, Wolfgang Banzhaf, 2001, Genetic Programming and Evolvable Machines, volume 2, pages 381–407*
