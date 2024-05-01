@@ -58,7 +58,7 @@ int main()
             << "\n\nFITNESS\n" << *result.best_measurements.fitness << '\n';
 }
 ```
-*(for your ease the above code is in the [examples/symbolic_regression.cc][source] file)*
+*(for your ease the above code is in the [examples/symbolic_regression/symbolic_regression.cc][source] file)*
 
 All the classes and functions are placed into the *ultra* `namespace`.
 
@@ -157,7 +157,7 @@ Graphically this is what happen to the population:
 
 ![Population evolution][02]
 
-(if you're curious about the animation take a look at [examples/symbolic_regression02.cc][source02] and [examples/symbolic_regression02.py][pyplot02])
+(if you're curious about the animation take a look at [examples/symbolic_regression/symbolic_regression02.cc][source02] and [examples/symbolic_regression02.py][pyplot02])
 
 ---
 
@@ -166,12 +166,12 @@ Graphically this is what happen to the population:
 [01]: img/symbolic_regression01.png "Guess the function"
 [02]: img/symbolic_regression02.gif "Population evolution"
 [format]: dataset_format
-[individual]: https://github.com/morinim/ultra/blob/master/src/kernel/individual.h
+[individual]: https://github.com/morinim/ultra/blob/main/src/kernel/individual.h
 [koza]: https://en.wikipedia.org/wiki/John_Koza
 [manipulators]: https://en.cppreference.com/w/cpp/io/manip
 [part1]: symbolic_regression_part1
-[primitive]: https://github.com/morinim/ultra/blob/master/src/kernel/gp/primitive/real.h
-[pyplot02]: https://github.com/morinim/ultra/blob/master/src/examples/symbolic_regression02.py
-[source]: https://github.com/morinim/ultra/blob/master/src/examples/symbolic_regression.cc
-[source02]: https://github.com/morinim/ultra/blob/master/src/examples/symbolic_regression02.cc
+[primitive]: https://github.com/morinim/ultra/blob/main/src/kernel/gp/primitive/real.h
+[pyplot02]: https://github.com/morinim/ultra/blob/main/src/examples/symbolic_regression/symbolic_regression02.py
+[source]: https://github.com/morinim/ultra/blob/main/src/examples/symbolic_regression/symbolic_regression.cc
+[source02]: https://github.com/morinim/ultra/blob/main/src/examples/symbolic_regression/symbolic_regression02.cc
 [sr]: https://en.wikipedia.org/wiki/Symbolic_regression
