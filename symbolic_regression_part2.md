@@ -1,5 +1,7 @@
 # Symbolic regression - Custom evaluator
 
+![https://xkcd.com/534/](https://imgs.xkcd.com/comics/genetic_algorithms.png)
+
 ...that is great BUT my problem needs a particular evaluator / requires a unique data access technique / has a peculiar way of doing things.
 
 No problem at all, you can customize the evaluator!
@@ -124,8 +126,6 @@ return -delta;
 ```
 
 The last instruction can be confusing: `-delta` is used since Ultra uses **standardized fitness** (greater is better) not **raw fitness**. See the comments in [`fitness.h`][fitness].
-
-![https://xkcd.com/534/](https://imgs.xkcd.com/comics/genetic_algorithms.png)
 
 ---
 
