@@ -13,8 +13,8 @@ Probably this isn't of immediate interest, yet is useful to illustrate a trait t
 # Setting up code
 
 ```C++
-const double a = vita::random::between(-10.0, 10.0);
-const double b = vita::random::between(-10.0, 10.0);
+const double a = ultra::random::between(-10.0, 10.0);
+const double b = ultra::random::between(-10.0, 10.0);
 ```
 
 `a` and `b` get two fixed, random values.
@@ -24,41 +24,43 @@ const double b = vita::random::between(-10.0, 10.0);
 For our problem `c` is the only terminal required (in general we also add some numbers):
 
 ```C++
-class c : public vita::terminal
+class c : public ultra::terminal
 {
 public:
-  c() : vita::terminal("c") {}
+  c() : ultra::terminal("c") {}
 
-  vita::value_t eval(vita::symbol_params &) const override
+  [[nodiscard]] value_t instance() const noexcept final
   {
-    static const double val(vita::random::between(-10.0, 10.0));
+    static const double val(ultra::random::between(-10.0, 10.0));
     return val;
   }
 };
 ```
 
-The constructor (`c() : vita::terminal("c") {}`) sets the name of the terminal (used for displaying purpose).
+The constructor (`c() : ultra::terminal("c") {}`) sets the name of the terminal (used for displaying purpose).
 
-The `eval` function returns a fixed random value.
+The `instance` function returns a fixed random value.
 
 ---
 
 ```C++
 int main()
 {
-  vita::problem prob;
+  using namespace ultra;
+
+  problem prob;
 
   // SETTING UP SYMBOLS
-  prob.insert<c>();
-  prob.insert<vita::real::add>();
-  prob.insert<vita::real::sub>();
-  prob.insert<vita::real::mul>();
+  prob.insert<c>();          // terminal
+  prob.insert<real::add>();  // functions
+  prob.insert<real::sub>();
+  prob.insert<real::mul>();
 
   // ...
 }
 ```
 
-Note how the base `problem` class is used instead of the derived `src_problem`. `src_problem` has a lot of ready-to-be-used functionalities (dataframes for training and validation, evaluator functions for scoring the goodness of a candidate solution...) but `problem` is more general and adaptable to different tasks (not only symbolic regression).
+Note how the base `problem` class is used instead of the derived `src::problem`. `src::problem` has a lot of ready-to-be-used functionalities (`dataframe`s for training and validation, evaluator functions for scoring a candidate solution...) but `problem` is more general and adaptable to different tasks (not only symbolic regression / classification).
 
 Besides the terminal `c` we use the functions `add`, `sub`, `mul` as building blocks (function set).
 
@@ -67,30 +69,31 @@ Besides the terminal `c` we use the functions `add`, `sub`, `mul` as building bl
 Now what is missing is the evaluator (aka fitness function):
 
 ```C++
-using candidate_solution = vita::i_mep;
+using candidate_solution = ultra::gp::individual;
 
-// Given an individual (i.e. a candidate solution of the problem), returns an
+// Given an individual (i.e. a candidate solution of the problem), returns a
 // score measuring how good it is.
-class my_evaluator : public vita::evaluator<candidate_solution>
+class my_evaluator
 {
 public:
-  vita::fitness_t operator()(const candidate_solution &x) override
+  [[nodiscard]] double operator()(const candidate_solution &x) const
   {
-    const auto ret(vita::run(x));
+    using namespace ultra;
 
-    const double f(vita::has_value(ret) ? std::get<vita::D_DOUBLE>(ret)
-                                        : 0.0);
+    const auto ret(run(x));
+
+    const double f(has_value(ret) ? std::get<D_DOUBLE>(ret) : 0.0);
 
     const double model_output(b * f);
 
     const double delta(std::fabs(a - model_output));
 
-    return {-delta};
+    return -delta;
   }
 };
 ```
 
-`candidate_solution` is just an alias for `i_mep`; `i_mep` ([Multi Expression Programming][mep]) is a kind of linear representation used for Genetic Programming.
+`candidate_solution` is just an alias for `gp::individual`; `[i_mep](gp::individual)` ([Multi Expression Programming][mep]) is a kind of linear representation used for Genetic Programming.
 
 A line by line description of the evaluation process follows:
 
