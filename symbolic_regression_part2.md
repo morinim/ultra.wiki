@@ -89,7 +89,7 @@ using candidate_solution = ultra::gp::individual;
 }
 ```
 
-`candidate_solution` is just an alias for `gp::individual`; [`gp::individual`](gp_individual) is a linear representation ([Straight Line Program][slp]) used for Genetic Programming.
+`candidate_solution` is just an alias for `gp::individual`; [`gp::individual`][gp_individual] is a linear representation ([Straight Line Program][slp]) used in genetic programming.
 
 A line by line description of the evaluation process follows:
 
@@ -154,10 +154,10 @@ The search object (`s`) is instructed to use our evaluator before being launched
 
 ### [GO ON TO PART 3 →][part3]
 
-[fitness]: https://github.com/morinim/ultra/blob/master/src/kernel/fitness.h
+[fitness]: https://github.com/morinim/ultra/blob/main/src/kernel/fitness.h
 [gp_individual]: https://github.com/morinim/ultra/blob/main/src/kernel/gp/individual.h
 [part3]: symbolic_regression_part3
 [slp]: https://github.com/morinim/ultra/wiki/bibliography#1
-[source03]: https://github.com/morinim/ultra/blob/master/src/examples/symbolic_regression03.cc
+[source03]: https://github.com/morinim/ultra/blob/main/src/examples/symbolic_regression03.cc
 [stdvariant]: https://en.cppreference.com/w/cpp/utility/variant
-[value_t]: https://github.com/morinim/ultra/blob/master/src/kernel/value.h
+[value_t]: https://github.com/morinim/ultra/blob/main/src/kernel/value.h
