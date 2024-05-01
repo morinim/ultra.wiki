@@ -1,7 +1,5 @@
 # Symbolic regression - Custom evaluator
 
-![https://xkcd.com/534/](https://imgs.xkcd.com/comics/genetic_algorithms.png)
-
 ...that is great BUT my problem needs a particular evaluator / requires a unique data access technique / has a peculiar way of doing things.
 
 No problem at all, you can customize the evaluator!
@@ -67,6 +65,8 @@ Note how the base `problem` class is used instead of the derived `src::problem`.
 Besides the terminal `c` we use the functions `add`, `sub`, `mul` as building blocks (function set).
 
 ---
+
+![https://xkcd.com/534/](https://imgs.xkcd.com/comics/genetic_algorithms.png)
 
 Now only the evaluator (aka fitness function) is missing:
 
