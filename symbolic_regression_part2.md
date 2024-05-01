@@ -93,7 +93,7 @@ public:
 };
 ```
 
-`candidate_solution` is just an alias for `gp::individual`; `[i_mep](gp::individual)` ([Multi Expression Programming][mep]) is a kind of linear representation used for Genetic Programming.
+`candidate_solution` is just an alias for `gp::individual`; `[gp::individual](gp_individual)` is a linear representation used for Genetic Programming ([Straight Line Program][slp]).
 
 A line by line description of the evaluation process follows:
 
@@ -165,7 +165,8 @@ The search object (`s`) is instructed to use our evaluator (`s.training_evaluato
 
 [01]: img/symbolic_regression01.png "Guess the function"
 [fitness]: https://github.com/morinim/vita/blob/master/src/kernel/fitness.h
-[mep]: https://github.com/morinim/vita/wiki/bibliography#1
+[gp_individual]: https://github.com/morinim/ultra/blob/main/src/kernel/gp/individual.h
+[slp]: https://github.com/morinim/ultra/wiki/bibliography#1
 [part3]: symbolic_regression_part3
 [stdvariant]: https://en.cppreference.com/w/cpp/utility/variant
 [source03]: https://github.com/morinim/vita/blob/master/src/examples/symbolic_regression03.cc
