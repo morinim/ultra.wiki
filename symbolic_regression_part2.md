@@ -89,7 +89,7 @@ using candidate_solution = ultra::gp::individual;
 }
 ```
 
-`candidate_solution` is just an alias for `gp::individual`; `[gp::individual](gp_individual)` is a linear representation ([Straight Line Program][slp]) used for Genetic Programming.
+`candidate_solution` is just an alias for `gp::individual`; [`gp::individual`](gp_individual) is a linear representation ([Straight Line Program][slp]) used for Genetic Programming.
 
 A line by line description of the evaluation process follows:
 
