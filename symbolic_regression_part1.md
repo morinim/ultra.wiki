@@ -26,7 +26,7 @@ and a function to the function set:
 ```C++
 prob.insert<real::ln>();
 ```
-*(for your ease the above code is in the [examples/symbolic_regression01.cc][source01] file)*
+*(for your ease the above code is in the [examples/symbolic_regression/symbolic_regression01.cc][source01] file)*
 
 and what we get is:
 
@@ -58,4 +58,4 @@ FITNESS
 
 [03]: img/symbolic_regression03.png
 [part2]: symbolic_regression_part2
-[source01]: https://github.com/morinim/ultra/blob/master/src/examples/symbolic_regression01.cc
+[source01]: https://github.com/morinim/ultra/blob/main/src/examples/symbolic_regression/symbolic_regression01.cc
