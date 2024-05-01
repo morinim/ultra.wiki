@@ -150,7 +150,7 @@ int main()
 
 The search object (`s`) is instructed to use our evaluator before being launched (`s.run()`).
 
-*(for your ease all the code is in the [examples/symbolic_regression03.cc][source03] file)*
+*(for your ease all the code is in the [examples/symbolic_regression/symbolic_regression03.cc][source03] file)*
 
 ### [GO ON TO PART 3 →][part3]
 
@@ -158,6 +158,6 @@ The search object (`s`) is instructed to use our evaluator before being launched
 [gp_individual]: https://github.com/morinim/ultra/blob/main/src/kernel/gp/individual.h
 [part3]: symbolic_regression_part3
 [slp]: https://github.com/morinim/ultra/wiki/bibliography#1
-[source03]: https://github.com/morinim/ultra/blob/main/src/examples/symbolic_regression03.cc
+[source03]: https://github.com/morinim/ultra/blob/main/src/examples/symbolic_regression/symbolic_regression03.cc
 [stdvariant]: https://en.cppreference.com/w/cpp/utility/variant
 [value_t]: https://github.com/morinim/ultra/blob/main/src/kernel/value.h
