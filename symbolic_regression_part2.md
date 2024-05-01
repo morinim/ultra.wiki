@@ -8,7 +8,7 @@ No problem at all, you can customize the evaluator!
 
 Given `a`, `b` and `c` find a function `f` such that $a = b * f(c)$.
 
-Probably this isn't of immediate interest, yet is useful to illustrate a trait that may be shared by other, more complicated, problems and as a way to explain a more general problem solving technique.
+Probably this isn't of immediate interest, yet it's useful to illustrate a trait that may be shared by other, more complicated, problems and as a way to explain a more general problem solving technique.
 
 # Setting up code
 
