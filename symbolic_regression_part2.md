@@ -66,7 +66,7 @@ Besides the terminal `c` we use the functions `add`, `sub`, `mul` as building bl
 
 ---
 
-Now what is missing is the evaluator (aka fitness function):
+Now only the evaluator (aka fitness function) is missing:
 
 ```C++
 using candidate_solution = ultra::gp::individual;
