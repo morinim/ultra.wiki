@@ -11,8 +11,10 @@ More or less the [GitHub flow](https://guides.github.com/introduction/flow/):
 - Anything in the `main` branch should be deployable but we do not consider every commit as released/published. We mark published commits with a tag on `main` (using [semantic versioning](http://semver.org/)).
 - To work on something new, create a descriptively named branch off of `main`.
 - Commit to that branch locally.
-- When you need feedback or help, or you think the branch is ready for merging, open a pull request.
-- Run the unit tests. **If you added new functionality, extend existing test cases or add new ones before merging into `main`**.
+- Before opening a pull request:
+  - if you add new functionality, extend existing test cases or add new ones, **run the unit tests**;
+  - run a static code analysis tool (`scan-build cmake -B build/ src/ ; scan-build -v cmake --build build/`) to check your changes.
+- When you think the branch is ready for merging, open a pull request.
 - After someone else has reviewed and signed off on the feature, you can merge it into `main`.
 - Once it's merged and pushed to `main`, your local branch can be deleted and `main` pulled again.
 
