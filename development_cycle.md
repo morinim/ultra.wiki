@@ -12,7 +12,7 @@ More or less the [GitHub flow](https://guides.github.com/introduction/flow/):
 - To work on something new, create a descriptively named branch off of `main`.
 - Commit to that branch locally.
 - When you need feedback or help, or you think the branch is ready for merging, open a pull request.
-- Run the unit tests. If you added new functionality, extend existing test cases or add new ones before merging into `main`.
+- Run the unit tests. **If you added new functionality, extend existing test cases or add new ones before merging into `main`**.
 - After someone else has reviewed and signed off on the feature, you can merge it into `main`.
 - Once it's merged and pushed to `main`, your local branch can be deleted and `main` pulled again.
 
