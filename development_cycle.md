@@ -80,7 +80,8 @@ For further details you can read [Github forking](https://gist.github.com/Chaser
 
 # References
 
-* [Software versioning](https://en.wikipedia.org/wiki/Software_versioning)
+- [Scan Build](https://clang-analyzer.llvm.org/scan-build.html)
+- [Software versioning](https://en.wikipedia.org/wiki/Software_versioning)
 
 ---
 
