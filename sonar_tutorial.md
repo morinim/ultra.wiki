@@ -155,6 +155,25 @@ The search of solutions is entirely driven by the master `src::search` class. It
 
 ---
 
+Training and testing a model on the same dataset can lead to _overfitting_, where the model memorizes the training data rather than learning underlying patterns, resulting in poor generalization to new, unseen data.
+
+For this reason available data are split into a:
+- **training set** used for training a model;
+- **validation set** to be able to measure the model generalization (i.e. to provide an unbiased evaluation of the model fit).
+
+(see [Training, validation, and test data sets][train_valid_test] for a good, simple introduction to the topic)
+
+The instruction:
+
+```c++
+s.validation_strategy<src::holdout_validation>(prob);
+```
+
+perform the split (by default also shuffling and stratification sampling).
+
+---
+
+
 [01]: img/sonar01.png
 [02]: img/sonar02.png
 [dataset]: https://github.com/morinim/ultra/blob/main/src/examples/sonar/sonar.csv
@@ -164,3 +183,4 @@ The search of solutions is entirely driven by the master `src::search` class. It
 [primitive_set]: https://github.com/morinim/ultra/wiki/terminology#primitive-set
 [sonar.cc]: https://github.com/morinim/ultra/blob/main/src/examples/sonar/sonar.cc
 [sonar.md]: https://github.com/morinim/ultra/blob/main/src/examples/sonar/sonar.md
+[train_valid_test]: https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets
