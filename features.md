@@ -15,7 +15,8 @@
 * Cache for improving performance.
 * Demetic grouping - Trivial Geography in Genetic Programming [[3](https://github.com/morinim/ultra/wiki/bibliography#3)]
 * Differential evolution [[4](https://github.com/morinim/ultra/wiki/bibliography#4)][[5](https://github.com/morinim/ultra/wiki/bibliography#5)][[8](https://github.com/morinim/ultra/wiki/bibliography#8)].
-* Gaussian Distribution for multiclass classification [[13](https://github.com/morinim/ultra/wiki/bibliography#13)]
+* Gaussian Distribution for multi-class classification [[13](https://github.com/morinim/ultra/wiki/bibliography#13)]
+* Self-adaptive crossover operator [[14](https://github.com/morinim/ultra/wiki/bibliography#14)]
 * Steady state kernel.
 * Advanced linear genetic programming representation [[1](https://github.com/morinim/ultra/wiki/bibliography#1)][[2](https://github.com/morinim/ultra/wiki/bibliography#2)]
 
@@ -34,7 +35,6 @@
 * Constraint Handling [[8](https://github.com/morinim/vita/wiki/bibliography#8)].
 * DSS (Dynamic subset selection) [[7](https://github.com/morinim/vita/wiki/bibliography#7)]
 * FUSS ([Fitness Uniform Optimization](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.137.2999) - Marcus Hutter, Shane Legg - 2006).
-* Self-adaptive crossover operator [[6](https://github.com/morinim/vita/wiki/bibliography#6)]
 * Slotted Dynamic Class Boundary Determination ([Multiclass Object Classification Using Genetic Programming](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.153.738) - Mengjie Zhang, Will Smart).
 * STGP ([Strongly Typed Genetic Programming](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.38.4986) - David J. Montana - 1995).
 * Team support ([Evolving Teams of Predictors with Linear Genetic Programming](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.16.7410) - Markus Brameier, Wolfgang Banzhaf - 2007).
