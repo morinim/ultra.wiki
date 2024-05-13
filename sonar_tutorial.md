@@ -11,11 +11,11 @@ The [original dataset](https://github.com/morinim/ultra/blob/main/src/examples/s
 
 The last column holds the label / class of the examples (values "R" and "M", which stands for "Rock" or "Mine" observation). We will try to predict it based on the columns from `0` to `59`.
 
-We can also look at the class balance:
+We can look at the class balance:
 
 ![sonar.csv class balance](img/sonar02.png)
 
-There isn't a [class imbalance](https://github.com/morinim/ultra/wiki/terminology#class-imbalance) problem.
+concluding that there isn't a [class imbalance](https://github.com/morinim/ultra/wiki/terminology#class-imbalance) problem.
 
 Let's start coding:
 
