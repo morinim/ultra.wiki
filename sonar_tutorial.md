@@ -1,6 +1,6 @@
 # Sonar
 
-![Designed by macrovector / Freepik (https://www.freepik.com)](img/sonar.jpg)
+<img src="img/sonar.jpg" alt="Designed by macrovector / Freepik (https://www.freepik.com)" width=300px>
 
 ## Dataset
 
