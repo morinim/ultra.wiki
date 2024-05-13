@@ -47,6 +47,6 @@ To date we don't support compressed and sparse format XRFF files.
 
 
 
-[pocket_csv]: https://github.com/morinim/ultra/blob/master/src/utility/pocket_csv.h
+[pocket_csv]: https://github.com/morinim/ultra/blob/main/src/utility/pocket_csv.h
 [Weka]: https://www.cs.waikato.ac.nz/ml/weka/
 [WekaWiki]: https://waikato.github.io/weka-wiki/formats_and_processing/xrff/
