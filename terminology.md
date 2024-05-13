@@ -4,9 +4,11 @@ The following terms will come up repeatedly in other documents about Ultra.
 
 The class imbalance problem typically occurs when there are many more instances of some classes than others. In such cases, standard classifiers tend to be overwhelmed by the large classes and ignore the small ones.
 
-## Primitive set
+## Example
 
-The primitive set is the alphabet of a genetic programming program. It consists of a **terminal set** (the variables, constants and functions with no arguments) and of a **function set** (functions and constructs  driven by the nature of the problem domain).
+An [instance](#instance) (with its features) and a [label](#label).
+
+In Ultra the class representing an example is `dataframe::example` (see [dataframe.h][1] and [dataframe.cc][2]).
 
 ## Instance
 
@@ -30,12 +32,6 @@ A property of an [instance](#instance) used in a prediction task. For example, a
 
 NOTE: in Machine Learning a feature has several meanings depending on the context. It can be a data type (e.g. *Mileage*) or a data type plus its value. Many people use the words *attribute* and *feature* interchangeably (it also happens in this wiki).
 
-## Example
-
-An [instance](#instance) (with its features) and a [label](#label).
-
-In Ultra the class representing an example is `dataframe::example` (see [dataframe.h][1] and [dataframe.cc][2]).
-
 ## Model
 
 A statistical representation of a prediction task. You train a model on examples then use the model to make predictions.
@@ -52,5 +48,10 @@ A metric that your algorithm is trying to optimize.
 
 The infrastructure surrounding a machine learning algorithm. Includes gathering the data from the front end, putting it into training data files, training one or more models, and exporting the models to production.
 
-[1]: https://github.com/morinim/ultra/blob/master/src/kernel/src/dataframe.h
-[2]: https://github.com/morinim/ultra/blob/master/src/kernel/src/dataframe.cc
+## Primitive set
+
+The primitive set is the alphabet of a genetic programming program. It consists of a **terminal set** (the variables, constants and functions with no arguments) and of a **function set** (functions and constructs  driven by the nature of the problem domain).
+
+
+[1]: https://github.com/morinim/ultra/blob/main/src/kernel/src/dataframe.h
+[2]: https://github.com/morinim/ultra/blob/main/src/kernel/src/dataframe.cc
