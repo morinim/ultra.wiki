@@ -169,7 +169,7 @@ The instruction:
 s.validation_strategy<src::holdout_validation>(prob);
 ```
 
-perform the split (by default also shuffling and stratification sampling).
+perform the split (by default also shuffling and [stratified sampling][stratified_sampling]).
 
 ---
 
@@ -201,4 +201,5 @@ The interesting part is the accuracy that is calculated on the validation set.
 [primitive_set]: https://github.com/morinim/ultra/wiki/terminology#primitive-set
 [sonar.cc]: https://github.com/morinim/ultra/blob/main/src/examples/sonar/sonar.cc
 [sonar.md]: https://github.com/morinim/ultra/blob/main/src/examples/sonar/sonar.md
+[stratified_sampling]: https://github.com/morinim/ultra/wiki/terminology#stratified-sampling
 [train_valid_test]: https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets
