@@ -1,6 +1,6 @@
 The following terms will come up repeatedly in other documents about Ultra.
 
-## Imbalance
+## Class imbalance
 
 The class imbalance problem typically occurs when there are many more instances of some classes than others. In such cases, standard classifiers tend to be overwhelmed by the large classes and ignore the small ones.
 
