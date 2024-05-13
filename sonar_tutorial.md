@@ -9,10 +9,33 @@ The [original dataset](https://github.com/morinim/ultra/blob/main/src/examples/s
 ![Pandas dataframe obtained from sonar.csv](img/sonar01.png)
 (you can take a look at [sonar.md](https://github.com/morinim/ultra/blob/main/src/examples/sonar/sonar.md) for additional information about the dataset)
 
-All attributes / features are numerical except the last one.
-
 The last column holds the label / class of the examples (values "R" and "M", which stands for "Rock" or "Mine" observation). We will try to predict it based on the columns from `0` to `59`.
 
 We can also look at the class balance:
 
 ![sonar.csv class balance](img/sonar02.png)
+
+There isn't a [class imbalance](https://github.com/morinim/ultra/wiki/terminology#class-imbalance) problem.
+
+Let's start coding:
+
+```c++
+#include "kernel/ultra.h"
+
+int main()
+{
+  using namespace ultra;
+
+  // READING INPUT DATA
+  src::dataframe::params params;
+  params.output_index = src::dataframe::params::index::back;
+
+  src::problem prob("sonar.csv", params);
+
+  // ...
+}
+```
+
+Data preprocessing isn't required (take a look at [dataset format](https://github.com/morinim/ultra/wiki/dataset_format) for details):
+- all attributes / features are numerical;
+- there isn't a header row (usually it's automatically identified).
