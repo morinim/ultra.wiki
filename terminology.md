@@ -6,7 +6,7 @@ The class imbalance problem typically occurs when there are many more instances 
 
 ## Primitive set
 
-The primitive set is the alphabet of the programs to be made. It consists of a **terminal set** (the variables, constants and functions with no arguments) and of a **function set** (functions and constructs  driven by the nature of the problem domain).
+The primitive set is the alphabet of a genetic programming program. It consists of a **terminal set** (the variables, constants and functions with no arguments) and of a **function set** (functions and constructs  driven by the nature of the problem domain).
 
 ## Instance
 
