@@ -1,5 +1,9 @@
 The following terms will come up repeatedly in other documents about Ultra.
 
+## Imbalance
+
+The class imbalance problem typically occurs when there are many more instances of some classes than others. In such cases, standard classifiers tend to be overwhelmed by the large classes and ignore the small ones.
+
 ## Instance
 
 The thing about which you want to make a prediction. For example, the instance might be an image that you want to classify as either *hotdog* or *not hotdog* ([Silicon Valley: Season 4 Episode 4](https://www.youtube.com/watch?v=ACmydtFDTGs)).
@@ -20,7 +24,7 @@ Consider that:
 
 A property of an [instance](#instance) used in a prediction task. For example, a car might have a feature *Mileage*.
 
-NOTE: in Machine Learning a feature has several meanings depending on the context. It can be a data type (e.g. *Mileage*) or a data type plus its value. Many people use the words *attribute* and *feature* interchangeably.
+NOTE: in Machine Learning a feature has several meanings depending on the context. It can be a data type (e.g. *Mileage*) or a data type plus its value. Many people use the words *attribute* and *feature* interchangeably (it also happens in this wiki).
 
 ## Example
 
