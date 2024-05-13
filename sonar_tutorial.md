@@ -173,6 +173,24 @@ perform the split (by default also shuffling and stratification sampling).
 
 ---
 
+```c++
+const auto result(s.run());
+```
+
+The `run` method executes the search and returns a summary including the best program found. Since we do not specify any environment parameter (e.g. population size, number of runs...) they're automatically tuned (e.g. see the information lines `[INFO] Number of layers set to 1` and `[INFO] Population size set to 740`).
+
+---
+
+```c++
+std::cout << "\nCANDIDATE SOLUTION\n"
+          << out::c_language << result.best_individual
+          << "\n\nACCURACY\n" << *result.best_measurements.accuracy * 100.0
+          << '%'
+          << "\n\nFITNESS\n" << *result.best_measurements.fitness << '\n';
+```
+
+The interesting part is the accuracy that is calculated on the validation set.
+
 
 [01]: img/sonar01.png
 [02]: img/sonar02.png
