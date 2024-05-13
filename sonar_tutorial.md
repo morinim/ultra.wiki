@@ -4,18 +4,18 @@
 
 # Dataset
 
-The [original dataset](https://github.com/morinim/ultra/blob/main/src/examples/sonar/sonar.csv) contains `208` examples organized on `60` features:
+The [original dataset][dataset] contains `208` examples organized on `60` features:
 
-![Pandas dataframe obtained from sonar.csv](img/sonar01.png)
-(you can take a look at [sonar.md](https://github.com/morinim/ultra/blob/main/src/examples/sonar/sonar.md) for additional information about the dataset)
+![Pandas dataframe obtained from sonar.csv][01]
+(you can take a look at [sonar.md][sonar.md] for additional information about the dataset)
 
-The last column holds the label / class of the examples (values "R" and "M", which stands for "Rock" or "Mine" observation). We will try to predict it based on the columns from `0` to `59`.
+The last column holds the [label][label] / class of the examples (values "R" and "M", which stands for "Rock" or "Mine" observation). We will try to predict it based on the columns from `0` to `59`.
 
 We can look at the class balance:
 
-![sonar.csv class balance](img/sonar02.png)
+![sonar.csv class balance][02]
 
-concluding that there isn't a [class imbalance](https://github.com/morinim/ultra/wiki/terminology#class-imbalance) problem.
+concluding that there isn't a [class imbalance][imbalance] problem.
 
 Let's start coding:
 
@@ -36,7 +36,7 @@ int main()
 }
 ```
 
-Data preprocessing isn't required (take a look at [dataset format](https://github.com/morinim/ultra/wiki/dataset_format) for details):
+Data preprocessing isn't required (take a look at [dataset format][dataset_csv] for details):
 - all attributes / features are numerical;
 - there isn't a header row (usually it's automatically identified).
 
@@ -45,3 +45,12 @@ All we have to do is point the column containing labels:
 ```c++
 params.output_index = src::dataframe::params::index::back;
 ```
+
+
+[01]: img/sonar01.png
+[02]: img/sonar02.png
+[dataset]: https://github.com/morinim/ultra/blob/main/src/examples/sonar/sonar.csv
+[dataset_csv]: https://github.com/morinim/ultra/wiki/dataset_format
+[imbalance]: https://github.com/morinim/ultra/wiki/terminology#class-imbalance
+[label]: https://github.com/morinim/ultra/wiki/terminology#label
+[sonar.md]: https://github.com/morinim/ultra/blob/main/src/examples/sonar/sonar.md
