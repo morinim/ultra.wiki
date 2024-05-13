@@ -39,3 +39,9 @@ int main()
 Data preprocessing isn't required (take a look at [dataset format](https://github.com/morinim/ultra/wiki/dataset_format) for details):
 - all attributes / features are numerical;
 - there isn't a header row (usually it's automatically identified).
+
+All we have to do is point the column containing labels:
+
+```c++
+params.output_index = src::dataframe::params::index::back;
+```
