@@ -4,6 +4,10 @@ The following terms will come up repeatedly in other documents about Ultra.
 
 The class imbalance problem typically occurs when there are many more instances of some classes than others. In such cases, standard classifiers tend to be overwhelmed by the large classes and ignore the small ones.
 
+## Primitive set
+
+The primitive set is the alphabet of the programs to be made. It consists of a **terminal set** (the variables, constants and functions with no arguments) and of a **function set** (functions and constructs  driven by the nature of the problem domain).
+
 ## Instance
 
 The thing about which you want to make a prediction. For example, the instance might be an image that you want to classify as either *hotdog* or *not hotdog* ([Silicon Valley: Season 4 Episode 4](https://www.youtube.com/watch?v=ACmydtFDTGs)).
