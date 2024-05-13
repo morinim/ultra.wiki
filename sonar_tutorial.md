@@ -12,3 +12,7 @@ The [original dataset](https://github.com/morinim/ultra/blob/main/src/examples/s
 All attributes / features are numerical except the last one.
 
 The last column holds the label / class of the examples (values "R" and "M", which stands for "Rock" or "Mine" observation). We will try to predict it based on the columns from `0` to `59`.
+
+We can also look at the class balance:
+
+![sonar.csv class balance](img/sonar02.png)
