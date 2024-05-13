@@ -22,6 +22,11 @@
 * STGP (Strongly Typed Genetic Programming) [[10](https://github.com/morinim/ultra/wiki/bibliography#10)].
 * Team support [[16](https://github.com/morinim/ultra/wiki/bibliography#16)].
 
+## Data
+
+* Holdout validation.
+* Stratified sampling.
+
 ## Source
 
 * Completely ISO C++20 compliant.
@@ -38,5 +43,4 @@
 * DSS (Dynamic subset selection) [[7](https://github.com/morinim/vita/wiki/bibliography#7)]
 * FUSS ([Fitness Uniform Optimization](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.137.2999) - Marcus Hutter, Shane Legg - 2006).
 * Slotted Dynamic Class Boundary Determination ([Multiclass Object Classification Using Genetic Programming](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.153.738) - Mengjie Zhang, Will Smart).
-* Tournament proportionate selection.
 --->
