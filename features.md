@@ -15,7 +15,7 @@
 * Cache for improving performance.
 * Demetic grouping - Trivial Geography in Genetic Programming [[3](https://github.com/morinim/ultra/wiki/bibliography#3)]
 * Differential evolution [[4](https://github.com/morinim/ultra/wiki/bibliography#4)][[5](https://github.com/morinim/ultra/wiki/bibliography#5)][[8](https://github.com/morinim/ultra/wiki/bibliography#8)].
-* Gaussian Distribution for multiclass classification [[13][https://github.com/morinim/ultra/wiki/bibliography#13]]
+* Gaussian Distribution for multiclass classification [[13](https://github.com/morinim/ultra/wiki/bibliography#13)]
 * Steady state kernel.
 * Advanced linear genetic programming representation [[1](https://github.com/morinim/ultra/wiki/bibliography#1)][[2](https://github.com/morinim/ultra/wiki/bibliography#2)]
 
