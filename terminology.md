@@ -14,6 +14,12 @@ In Ultra the class representing an example is `dataframe::example` (see [datafra
 
 The thing about which you want to make a prediction. For example, the instance might be an image that you want to classify as either *hotdog* or *not hotdog* ([Silicon Valley: Season 4 Episode 4](https://www.youtube.com/watch?v=ACmydtFDTGs)).
 
+## Feature
+
+A property of an [instance](#instance) used in a prediction task. For example, a car might have a feature *Mileage*.
+
+NOTE: in Machine Learning a feature has several meanings depending on the context. It can be a data type (e.g. *Mileage*) or a data type plus its value. Many people use the words *attribute* and *feature* interchangeably (it also happens in this wiki).
+
 ## Label
 
 An answer for a prediction task, either the answer produced by the machine learning system, or the right answer supplied in training data.
@@ -26,19 +32,13 @@ Consider that:
 
   The actual label can be accessed via the `label(example)` function and the original label via the `dataframe::class_name` method.
 
-## Feature
+## Metric
 
-A property of an [instance](#instance) used in a prediction task. For example, a car might have a feature *Mileage*.
-
-NOTE: in Machine Learning a feature has several meanings depending on the context. It can be a data type (e.g. *Mileage*) or a data type plus its value. Many people use the words *attribute* and *feature* interchangeably (it also happens in this wiki).
+A number that you care about. May or may not be directly optimized.
 
 ## Model
 
 A statistical representation of a prediction task. You train a model on examples then use the model to make predictions.
-
-## Metric
-
-A number that you care about. May or may not be directly optimized.
 
 ## Objective
 
