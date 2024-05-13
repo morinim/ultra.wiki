@@ -52,6 +52,14 @@ The infrastructure surrounding a machine learning algorithm. Includes gathering 
 
 The primitive set is the alphabet of a genetic programming program. It consists of a **terminal set** (the variables, constants and functions with no arguments) and of a **function set** (functions and constructs  driven by the nature of the problem domain).
 
+## Stratified sampling
+
+Stratified sampling is a sampling technique used in statistics and machine learning to ensure that the distribution of samples across different classes or categories remains representative of the population.
+
+The population is divided into distinct groups based on certain characteristics (such as age, gender, income level...) and then samples are randomly selected from each group in proportion to their representation in the population. This helps to ensure that each subgroup is adequately represented in the sample so reducing the potential for bias in the analysis.
+
+The method is particularly useful when dealing with imbalanced datasets, where certain classes or categories are significantly more prevalent than others. The goal of stratified sampling is to maintain the proportions of different classes in the sample that closely reflect their proportions in the entire population.
+
 
 [1]: https://github.com/morinim/ultra/blob/main/src/kernel/src/dataframe.h
 [2]: https://github.com/morinim/ultra/blob/main/src/kernel/src/dataframe.cc
