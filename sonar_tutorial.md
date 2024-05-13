@@ -2,7 +2,7 @@
 
 ![Designed by macrovector / Freepik (https://www.freepik.com)](img/sonar.jpg)
 
-# Dataset
+## Dataset
 
 The [original dataset][dataset] contains `208` examples organized on `60` features:
 
@@ -17,7 +17,7 @@ We can look at the class balance:
 
 concluding that there isn't a [class imbalance][imbalance] problem.
 
-Let's start coding:
+## Let's start coding
 
 ```c++
 #include "kernel/ultra.h"
