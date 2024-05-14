@@ -55,7 +55,8 @@ std::cout << "   Prediction: " << prediction2.label
 assert(prediction2.label == prediction.label);
 ```
 
----
+### [GO ON →][part3]
 
+[part3]: sonar_tutorial_part3
 [sonar02.cc]: https://github.com/morinim/ultra/blob/main/src/examples/sonar/sonar02.cc
 [src_search]: https://github.com/morinim/ultra/blob/main/src/kernel/gp/src/search.h
