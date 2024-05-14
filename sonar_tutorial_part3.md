@@ -35,8 +35,22 @@ int main()
 
 (the above code is in the [examples/sonar03.cc](https://github.com/morinim/ultra/blob/main/src/examples/sonar03.cc) file)
 
+1. `prob.params.population.init_subgroups = 3;`
 
+   The search starts with `3` distinct sub-populations evolving **in parallel**. Ultra uses an algorithm called [ALPS][ALPS]  and can take advantage of multithreading / multiprocessing architecture.
 
+2. `prob.params.population.individuals = 3000;`
 
+   A larger population permits a broader exploration of the search space (large populations require more computing power / memory).
+
+3. `prob.params.evolution.generations = 200;`
+
+   More *time* to improve a candidate solution but a possible waste of resources in case of [premature convergence](https://en.wikipedia.org/wiki/Premature_convergence).
+
+4. `s.run(5)`
+
+   We want a five-runs search.
+
+[ALPS]: https://github.com/morinim/ultra/wiki/bibliography#9
 [parameters]: https://github.com/morinim/ultra/blob/main/src/kernel/parameters.h
 [sonar03.cc]: https://github.com/morinim/ultra/blob/main/src/examples/sonar03.cc
