@@ -191,6 +191,8 @@ std::cout << "\nCANDIDATE SOLUTION\n"
 
 The interesting part is the accuracy that is calculated on the validation set.
 
+### [GO ON →][part2]
+
 
 [01]: img/sonar01.png
 [02]: img/sonar02.png
@@ -198,6 +200,7 @@ The interesting part is the accuracy that is calculated on the validation set.
 [dataset_csv]: https://github.com/morinim/ultra/wiki/dataset_format
 [imbalance]: https://github.com/morinim/ultra/wiki/terminology#class-imbalance
 [label]: https://github.com/morinim/ultra/wiki/terminology#label
+[part1]: sonar_tutorial_part2
 [primitive_set]: https://github.com/morinim/ultra/wiki/terminology#primitive-set
 [sonar.cc]: https://github.com/morinim/ultra/blob/main/src/examples/sonar/sonar.cc
 [sonar.md]: https://github.com/morinim/ultra/blob/main/src/examples/sonar/sonar.md
