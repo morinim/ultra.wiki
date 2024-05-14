@@ -54,4 +54,4 @@ int main()
 
 [ALPS]: https://github.com/morinim/ultra/wiki/bibliography#9
 [parameters]: https://github.com/morinim/ultra/blob/main/src/kernel/parameters.h
-[sonar03.cc]: https://github.com/morinim/ultra/blob/main/src/examples/sonar03.cc
+[sonar03.cc]: https://github.com/morinim/ultra/blob/main/src/examples/sonar/sonar03.cc
