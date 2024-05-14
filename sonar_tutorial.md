@@ -169,7 +169,11 @@ The instruction:
 s.validation_strategy<src::holdout_validation>(prob);
 ```
 
-perform the split (by default also shuffling and [stratified sampling][stratified_sampling]).
+perform the split (and, by default, also shuffling and [stratified sampling][stratified_sampling]); hence the output message:
+
+```
+[INFO] Holdout validation settings: 70% training (144), 30% validation (64), 0% test (0)
+```
 
 ---
 
@@ -190,6 +194,7 @@ std::cout << "\nCANDIDATE SOLUTION\n"
 ```
 
 The interesting part is the accuracy that is calculated on the validation set.
+The candidate solution / individual isn't so useful: it acts as a [discriminant function][discriminant_function] and so it's just a part of the classification model.
 
 ### [GO ON →][part2]
 
@@ -198,6 +203,7 @@ The interesting part is the accuracy that is calculated on the validation set.
 [02]: img/sonar02.png
 [dataset]: https://github.com/morinim/ultra/blob/main/src/examples/sonar/sonar.csv
 [dataset_csv]: https://github.com/morinim/ultra/wiki/dataset_format
+[discriminant_function]: https://en.wikipedia.org/wiki/Linear_discriminant_analysis#Discriminant_functions
 [imbalance]: https://github.com/morinim/ultra/wiki/terminology#class-imbalance
 [label]: https://github.com/morinim/ultra/wiki/terminology#label
 [part2]: sonar_tutorial_part2
