@@ -7,21 +7,35 @@ Searching longer (more generations), increasing the number of runs, increasing t
 ```C++
 int main()
 {
-  vita::src_problem titanic("titanic_train.csv", src_problem::default_symbols);
+  using namespace ultra;
 
-  titanic.env.mep.code_length =  130;  // <-- 1
-  titanic.env.individuals     = 3000;  // <-- 2
-  titanic.env.generations     =  200;  // <-- 3
+  src::dataframe::params params;
+  params.output_index = src::dataframe::params::index::back;
 
-  vita::src_search s(titanic, vita::metric_flags::accuracy);
-  const auto summary(s.run(5));        // <-- 4
+  src::problem prob("sonar.csv", params);
+  prob.setup_symbols();
 
-  std::cout << summary.best.solution << '\n'
-            << summary.best.score.accuracy << '\n';
+  // TWEAKING THE PARAMETERS
+  prob.params.population.init_subgroups =    3;  // <-- 1
+  prob.params.population.individuals    = 3000;  // <-- 2
+  prob.params.evolution.generations     =  200;  // <-- 3
+
+  src::search s(prob);
+  s.validation_strategy<src::holdout_validation>(prob);
+
+  const auto result(s.run(5));                   // <-- 4
+
+  std::cout << "\nCANDIDATE SOLUTION\n"
+            << out::c_language << result.best_individual
+            << "\n\nACCURACY\n" << *result.best_measurements.accuracy * 100.0
+            << '%'
+            << "\n\nFITNESS\n" << *result.best_measurements.fitness << '\n';
 }
 ```
 
 (the above code is in the [examples/sonar03.cc](https://github.com/morinim/ultra/blob/main/src/examples/sonar03.cc) file)
+
+
 
 
 [parameters]: https://github.com/morinim/ultra/blob/main/src/kernel/parameters.h
