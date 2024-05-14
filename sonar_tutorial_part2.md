@@ -1,4 +1,4 @@
-# How to make predictions
+## How to make predictions
 
 Now let's backtrack a little bit. Somehow we have obtained an interesting individual, the accuracy and/or other performance measurements are promising and we would like to use it to make predictions.
 
@@ -38,7 +38,7 @@ std::cout << "Correct class: " << src::label(example)
           << "   Sureness: " << prediction.sureness << '\n';
 ```
 
----
+## Model serialization
 
 The model can be made persistent:
 
