@@ -51,6 +51,12 @@ int main()
 
    We want a five-runs search.
 
+
+As expected the search now spans over multiple runs (i.e. independent evolution cycles).
+
+The solution of every run is checked against the validation set and the best of the candidate solutions is selected as "winner".
+
+
 [ALPS]: https://github.com/morinim/ultra/wiki/bibliography#9
 [parameters]: https://github.com/morinim/ultra/blob/main/src/kernel/parameters.h
 [sonar03.cc]: https://github.com/morinim/ultra/blob/main/src/examples/sonar03.cc
