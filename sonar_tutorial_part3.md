@@ -57,7 +57,7 @@ int main()
 ### Changing algorithms
 
 - ```prob.params.evolution.brood_recombination = 3```. [Brood recombination crossover][brood_crossover] is an effective technique to explore the possibilities of the crossover operator in greater depth. Sometimes it can lead to to premature convergence but it's worth a try.
-- ```prob.params.team.individuals = 3```. Cooperative [team][team] approach results in an improved training and generalization performance compared to the standard GP. Even in this case you need to proceed carefully: a team that is too large achieves the opposite effect of overfitting.
+- ```prob.params.team.individuals = 3```. The cooperative [team][team] approach results in an improved training and generalization performance compared to the standard GP. Even in this case you need to proceed carefully: a team that is too large achieves the opposite effect of overfitting.
 
 ```
 [INFO] Importing dataset...
