@@ -106,7 +106,7 @@ fmod(X42,(X19*X18))
 ACCURACY
 89.0625%
 ```
-(full example in [examples/sonar04.cc](https://github.com/morinim/ultra/blob/main/src/examples/sonar04.cc))
+(full example in [examples/sonar04.cc][sonar04.cc])
 
 [ALPS]: https://github.com/morinim/ultra/wiki/bibliography#9
 [brood_crossover]: https://github.com/morinim/ultra/wiki/bibliography#7
