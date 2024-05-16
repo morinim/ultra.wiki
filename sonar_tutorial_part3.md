@@ -35,7 +35,7 @@ int main()
 }
 ```
 
-(the above code is in the [examples/sonar03.cc](https://github.com/morinim/ultra/blob/main/src/examples/sonar03.cc) file)
+(the above code is in the [examples/sonar03.cc][sonar03.cc] file)
 
 1. `prob.params.population.init_subgroups = 3;`
 
