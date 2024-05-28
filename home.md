@@ -37,4 +37,4 @@ Be sure to read the [contributing] guide before opening a pull request.
 [migrating]: migrating
 [misc]: miscellaneous
 [README]: https://github.com/morinim/ultra/blob/master/README.md
-[tutorials]: ./tutorials.md
+[tutorials]: ./tutorials
