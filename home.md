@@ -24,13 +24,13 @@ Be sure to read the [contributing] guide before opening a pull request.
 
 
 
-[anatomy]: anatomy.md
+[anatomy]: anatomy
 [API]: https://morinim.github.io/ultra/
-[coding_style]: coding_style.md
-[contributing]: https://github.com/morinim/ultra/blob/master/CONTRIBUTING.md
-[dataframe]: dataframe.md
-[dataset_format]: dataset_format.md
-[dev_cycle]: development_cycle.md
+[coding_style]: coding_style
+[contributing]: https://github.com/morinim/ultra/blob/master/CONTRIBUTING
+[dataframe]: dataframe
+[dataset_format]: dataset_format
+[dev_cycle]: development_cycle
 [FAQ]: faq
 [features]: features
 [insights]: insights
