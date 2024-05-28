@@ -10,7 +10,7 @@ Be sure to read the [contributing] guide before opening a pull request.
 
 | EVERYONE                     | USERS                       | CONTRIBUTORS                   |
 | ---                          | ---                         | ---                            |
-| [FAQ]                        | [TUTORIALS](tutorials.md)   | [Coding style][coding_style]   |
+| [FAQ]                        | [TUTORIALS][tutorials]      | [Coding style][coding_style]   |
 | [Features][features]         | [Anatomy of Ultra][anatomy] | [Development cycle][dev_cycle] |
 | [Contributing][contributing] | [API]                       | [Miscellaneous][misc]          |
 | [Insights][insights]         |                             |                                |
