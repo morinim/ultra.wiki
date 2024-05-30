@@ -161,7 +161,7 @@ Graphically this is what happen to the population:
 
 ---
 
-### [GO ON →][part1]
+#### [GO ON →][part1]
 
 [01]: img/symbolic_regression01.png "Guess the function"
 [02]: img/symbolic_regression02.gif "Population evolution"
