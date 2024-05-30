@@ -159,6 +159,7 @@ The search of solutions is entirely driven by the master `src::search` class. It
 Training and testing a model on the same dataset can lead to _overfitting_, where the model memorizes the training data rather than learning underlying patterns, resulting in poor generalization to new, unseen data.
 
 For this reason available data are split into a:
+
 - **training set** used for training a model;
 - **validation set** to be able to measure the model generalization (i.e. to provide an unbiased evaluation of the model fit).
 
