@@ -198,7 +198,7 @@ std::cout << "\nCANDIDATE SOLUTION\n"
 The interesting part is the accuracy that is calculated on the validation set.
 The candidate solution / individual isn't so useful: it acts as a [discriminant function][discriminant_function] and so it's just a part of the classification model.
 
-**[PROCEED →][part2]**
+**[PROCEED TO PART 2→][part2]**
 
 
 [01]: img/sonar01.png
