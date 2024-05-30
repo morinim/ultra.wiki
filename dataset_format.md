@@ -8,9 +8,8 @@ CSV dataset are [CSV standard files](https://tools.ietf.org/html/rfc4180) with s
 - columns are separated by commas. Commas inside a quoted string aren't column delimiters;
 - when available, the label (output value) of every example is stored in a single, fixed, column. User can specify the output column (or its absence);
 - if the value contained in the output column is a:
-
-  - **number**, the model is a **REGRESSION** model;
-  - **string**, we have a **CLASSIFICATION** model.
+    - **number**, the model is a **REGRESSION** model;
+    - **string**, we have a **CLASSIFICATION** model.
 
 - each column must describe the same kind of information;
 - the column (feature) order doesn't weight the results. The first feature is not weighted any more than the last;
