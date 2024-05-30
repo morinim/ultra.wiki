@@ -37,6 +37,7 @@ int main()
 ```
 
 Data preprocessing isn't required (take a look at [dataset format][dataset_csv] for details):
+
 - all attributes / features are numerical;
 - there isn't a header row (usually it's automatically identified).
 
