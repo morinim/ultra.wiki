@@ -61,5 +61,5 @@ The population is divided into distinct groups based on certain characteristics 
 The method is particularly useful when dealing with imbalanced datasets, where certain classes or categories are significantly more prevalent than others. The goal of stratified sampling is to maintain the proportions of different classes in the sample that closely reflect their proportions in the entire population.
 
 
-[1]: https://github.com/morinim/ultra/blob/main/src/kernel/src/dataframe.h
-[2]: https://github.com/morinim/ultra/blob/main/src/kernel/src/dataframe.cc
+[1]: https://github.com/morinim/ultra/blob/main/src/kernel/gp/src/dataframe.h
+[2]: https://github.com/morinim/ultra/blob/main/src/kernel/gp/src/dataframe.cc
