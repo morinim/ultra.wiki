@@ -152,7 +152,7 @@ The search object (`s`) is instructed to use our evaluator before being launched
 
 *(for your ease all the code is in the [examples/symbolic_regression/symbolic_regression03.cc][source03] file)*
 
-### [GO ON TO PART 3 →][part3]
+#### [GO ON TO PART 3 →][part3]
 
 [fitness]: https://github.com/morinim/ultra/blob/main/src/kernel/fitness.h
 [gp_individual]: https://github.com/morinim/ultra/blob/main/src/kernel/gp/individual.h
