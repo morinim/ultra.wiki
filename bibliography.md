@@ -50,8 +50,8 @@
 
 > This paper describes an approach to the investigation of brood size in the brood recombination crossover method in genetic programming for object recognition problems. The approach is examined and compared with the standard crossover operator on three object classification problems of increasing difficulty. The results suggest that the brood recombination method outperforms the standard crossover operator for all the problems in terms of the classification accuracy. As the brood size increases, the system effective performance can be improved. When it exceeds a certain point, however, the effective performance will not be improved and the system will become less efficient.
 
-#### 8[&rarr;](https://www.walshmedicalmedia.com/open-access/differential-evolution-in-discrete-optimization-2090-4908-1-103.pdf)
-- **Differential Evolution in Discrete Optimization**
+#### 8
+- **Differential Evolution in Discrete Optimization** [&rarr;](https://www.walshmedicalmedia.com/open-access/differential-evolution-in-discrete-optimization-2090-4908-1-103.pdf)
 - *Daniel Lichtblau; June 2012 International Journal of Swarm Intelligence and Evolutionary Computation 1(Z110301):1-10*
 - DOI: https://doi.org/10.4303/ijsiec/Z110301
 
