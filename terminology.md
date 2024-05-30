@@ -27,6 +27,7 @@ An answer for a prediction task, either the answer produced by the machine learn
 For example, the label for an image might be *hotdog*.
 
 Consider that:
+
 - *symbolic regression* tasks have a number as label and it can be accessed via the `label_as` function;
 - although *classification* tasks might codify classes with different, problem-specific data types, Ultra always uses its own scheme encoding classes with an integer (`class_t`). This allows a simpler, uniform, manipulation.
 
