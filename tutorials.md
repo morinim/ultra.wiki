@@ -7,6 +7,7 @@
 |**Advanced**     | [Software agent - Pathfinding][4] |                      |                                |
 
 Also consider:
+
 - [terminology] for terms that come up repeatedly in our discussion;
 - [bibliography] for details about specific algorithms.
 
