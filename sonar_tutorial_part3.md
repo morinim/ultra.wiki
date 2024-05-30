@@ -108,9 +108,9 @@ ACCURACY
 ```
 (full example in [examples/sonar04.cc][sonar04.cc])
 
-[ALPS]: https://github.com/morinim/ultra/wiki/bibliography#9
-[brood_crossover]: https://github.com/morinim/ultra/wiki/bibliography#7
+[ALPS]: bibliography#9
+[brood_crossover]: bibliography#7
 [parameters]: https://github.com/morinim/ultra/blob/main/src/kernel/parameters.h
 [sonar03.cc]: https://github.com/morinim/ultra/blob/main/src/examples/sonar/sonar03.cc
 [sonar04.cc]: https://github.com/morinim/ultra/blob/main/src/examples/sonar/sonar04.cc
-[team]: https://github.com/morinim/ultra/wiki/bibliography#16
+[team]: bibliography#16
