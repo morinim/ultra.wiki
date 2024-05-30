@@ -15,9 +15,7 @@ CSV dataset are [CSV standard files](https://tools.ietf.org/html/rfc4180) with s
 - the column (feature) order doesn't weight the results. The first feature is not weighted any more than the last;
 - **TEXT STRINGS**
     - text matching is case-sensitive: `wine` is different from `Wine`;
-    - if a string contains a comma or a double quote, then the string must be enclosed in double quotes; a double quote must be escaped with another double quote, for example:
-
-        `"sentence with a ""double"" quote inside"`
+    - if a string contains a comma or a double quote, then the string must be enclosed in double quotes; a double quote must be escaped with another double quote, for example: `"sentence with a ""double"" quote inside"`
 - **NUMERIC VALUES**
     - both integer and decimal values are supported;
     - numbers in quotes and multiple numeric values in the same field will be treated as strings. For example:
