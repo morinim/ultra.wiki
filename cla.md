@@ -29,8 +29,8 @@ It's a copy of the one used by Microsoft for all contributions to their projects
 ## So where do I sign? What's next?
 
 1. Download a copy of the [Contributor License Agreement][cla].
-3. Complete and sign the CLA in a PDF editor; or print, sign and scan it.
-4. Email the CLA to cla`AT`ultraevolution`DOT`org
+2. Complete and sign the CLA in a PDF editor; or print, sign and scan it.
+3. Email the CLA to cla<sub>AT</sub>ultraevolution<sub>DOT</sub>org
 
 
 [cla]: doc/cla.pdf
