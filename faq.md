@@ -6,7 +6,7 @@ Ultra aims to **go beyond** [Vita](https://github.com/morinim/vita) our previous
 ### Who's behind this?
 The [project owner](https://github.com/morinim/ultra/blob/main/CONTRIBUTING.md#project-governance) and main developer is [Manlio Morini](https://www.eosdev.it/chi-siamo/#titolare_eos). 
 
-### *<Framework X>* does *<feature Y>* – why doesn't Ultra?
+### *&lt;Framework X&gt;* does *<feature Y>* – why doesn't Ultra?
 
 > I don't know the key to success, but the key to failure is trying to please everyone. Plato
 
