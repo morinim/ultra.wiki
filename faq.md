@@ -10,7 +10,7 @@ The [project owner](https://github.com/morinim/ultra/blob/main/CONTRIBUTING.md#p
 
 > I don't know the key to success, but the key to failure is trying to please everyone. Plato
 
-We're well aware that there are other awesome frameworks out there and we're not averse to borrowing ideas where appropriate. However, Ultra was developed precisely because we were unhappy with the *status quo*, so please be aware that "because \<Framework X\> does it" isn't going to be sufficient reason to add a given feature to Ultra.
+We're well aware that there are other awesome frameworks out there and we're not averse to borrowing ideas where appropriate. However, Ultra was developed precisely because we were unhappy with the *status quo*, so please be aware that "because *Framework X* does it" isn't going to be sufficient reason to add a given feature to Ultra.
 
 ---
 
@@ -29,7 +29,7 @@ The Ultra framework provides machine learning (symbolic regression, automatic cl
 * identify patterns in an image;
 * robot design optimization;
 * set-up intrusion detection systems;
-* resolve complex [scheduling task](https://github.com/morinim/ultra/wiki/scheduling_tutorial),
+* resolve complex [scheduling task](scheduling_tutorial),
 * MUCH MORE!
 
 Further details [here](features).
