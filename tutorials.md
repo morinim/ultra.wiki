@@ -1,3 +1,5 @@
+## Overview
+
 |Level            | Genetic Programming               | Genetic Algorithms   | Differential Evolution         |
 | ---             | ---                               | ---                  | ---                            |
 |**Introductory** | [Symbolic regression][8]          | [String guessing][5] | [Mathematical optimization][9] |
@@ -6,10 +8,11 @@
 |                 |                                   | [Nonogram][7]        |                                |
 |**Advanced**     | [Software agent - Pathfinding][4] |                      |                                |
 
-Also consider:
+## Also consider
 
 - [terminology] for terms that come up repeatedly in our discussion;
 - [bibliography] for details about specific algorithms.
+
 
 [1]: sonar_tutorial
 [2]: pathfinding_tutorial
