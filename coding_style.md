@@ -223,13 +223,10 @@ int func(int arg0, int arg1, int *param)
 
 ## References
 
-### General
 - [C++ Core Guidelines][core_guidelines]
-- [JSF C++ Coding Style](https://www.stroustrup.com/JSF-AV-rules.pdf): a very interesting guide. It's more for embedded use, but it shows how things should be done to be clear and functional; anyway you don't have to take anything into account: it's a guide, not an order book
-
-### Design by contract
 - [Design by Contract](https://wiki.c2.com/?DesignByContract)
 - [Design by Contract Programming in C++](https://github.com/morinim/documents/blob/master/programming_notes/design_by_contract_cpp.md)
+- [JSF C++ Coding Style](https://www.stroustrup.com/JSF-AV-rules.pdf): a very interesting guide. It's more for embedded use, but it shows how things should be done to be clear and functional; anyway you don't have to take anything into account: it's a guide, not an order book
 
 ---
 
@@ -248,9 +245,13 @@ The point of having style guidelines is to have a common vocabulary of coding so
 
 OK, enough writing about writing code; the code itself is much more interesting. Have fun!
 
+## References
+- [Code complete 2](https://www.microsoftpressstore.com/store/code-complete-9780735619678)
+- [The Pragmatic Programmer, 20th Anniversary Edition](https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/)
+
 ---
 
 # Miscellaneous
-  * Please don't put your name in the code you contribute. Our policy is to keep contributors' names in the `CONTRIBUTORS` file distributed with Ultra, not scattered throughout the codebase itself. Feel free to include a change to the `CONTRIBUTORS` file in your patch if you make more than a single trivial change.
+  - Please don't put your name in the code you contribute. Our policy is to keep contributors' names in the https://ultraevolution.org site, not scattered throughout the codebase itself.
 
 [core_guidelines]: https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md
