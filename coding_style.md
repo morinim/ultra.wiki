@@ -252,6 +252,6 @@ OK, enough writing about writing code; the code itself is much more interesting.
 ---
 
 # Miscellaneous
-  - Please don't put your name in the code you contribute. Our policy is to keep contributors' names in the https://ultraevolution.org site, not scattered throughout the codebase itself.
+  - Please don't put your name in the code you contribute. Our policy is to keep contributors' names in the [project site](https://ultraevolution.org), not scattered throughout the codebase itself.
 
 [core_guidelines]: https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md
