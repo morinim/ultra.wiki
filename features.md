@@ -33,14 +33,14 @@
 * Structured object oriented architecture.
 * Strict const-correctness.
 * Limited use of 3rd party libraries.
-* Comprehensive, [searchable API documentation](https://morinim.github.io/ultra/api/) generated from the source (Doxygen).
+* Comprehensive, [searchable API documentation](https://morinim.github.io/ultra/) generated from the source (Doxygen).
 
 
 
 
 <!---
-* Constraint Handling [[8](https://github.com/morinim/vita/wiki/bibliography#8)].
-* DSS (Dynamic subset selection) [[7](https://github.com/morinim/vita/wiki/bibliography#7)]
+* Constraint Handling [[8](bibliography#8)].
+* DSS (Dynamic subset selection) [[7](bibliography#7)]
 * FUSS ([Fitness Uniform Optimization](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.137.2999) - Marcus Hutter, Shane Legg - 2006).
 * Slotted Dynamic Class Boundary Determination ([Multiclass Object Classification Using Genetic Programming](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.153.738) - Mengjie Zhang, Will Smart).
 --->
