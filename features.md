@@ -6,21 +6,21 @@
 * User programmable instruction set / termination criteria.
 * Loading and saving of populations and genetic programs (checkpoint and restoring mechanism).
 * Constraint handling.
-* CSV / [Weka XRFF](http://weka.wikispaces.com/XRFF) dataset file format compatibility.
+* CSV / [Weka XRFF](https://waikato.github.io/weka-wiki/formats_and_processing/xrff/) dataset file format compatibility.
 
 ## Algorithms
 
-* Advanced linear genetic programming representation [[1](https://github.com/morinim/ultra/wiki/bibliography#1)][[2](https://github.com/morinim/ultra/wiki/bibliography#2)].
-* ALPS (Age-Layered Population Structure) [[9](https://github.com/morinim/ultra/wiki/bibliography#9)].
-* Brood recombination [[6](https://github.com/morinim/ultra/wiki/bibliography#6)][[7](https://github.com/morinim/ultra/wiki/bibliography#7)]
+* Advanced linear genetic programming representation [[1](bibliography#1)][[2](bibliography#2)].
+* ALPS (Age-Layered Population Structure) [[9](bibliography#9)].
+* Brood recombination [[6](bibliography#6)][[7](bibliography#7)]
 * Cache for improving performance.
-* Demetic grouping - Trivial Geography in Genetic Programming [[3](https://github.com/morinim/ultra/wiki/bibliography#3)].
-* Differential evolution [[4](https://github.com/morinim/ultra/wiki/bibliography#4)][[5](https://github.com/morinim/ultra/wiki/bibliography#5)][[8](https://github.com/morinim/ultra/wiki/bibliography#8)].
-* Gaussian Distribution for multi-class classification [[13](https://github.com/morinim/ultra/wiki/bibliography#13)].
-* Self-adaptive crossover operator [[14](https://github.com/morinim/ultra/wiki/bibliography#14)].
+* Demetic grouping - Trivial Geography in Genetic Programming [[3](bibliography#3)].
+* Differential evolution [[4](bibliography#4)][[5](bibliography#5)][[8](bibliography#8)].
+* Gaussian Distribution for multi-class classification [[13](bibliography#13)].
+* Self-adaptive crossover operator [[14](wiki/bibliography#14)].
 * Steady state kernel.
-* STGP (Strongly Typed Genetic Programming) [[10](https://github.com/morinim/ultra/wiki/bibliography#10)].
-* Team support [[16](https://github.com/morinim/ultra/wiki/bibliography#16)].
+* STGP (Strongly Typed Genetic Programming) [[10](bibliography#10)].
+* Team support [[16](bibliography#16)].
 
 ## Data
 
