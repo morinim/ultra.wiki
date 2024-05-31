@@ -85,7 +85,7 @@ Sample header:
  *  \file
  *  \remark This file is part of ULTRA.
  *
- *  \copyright Copyright (C) 20xx-20xx EOS.
+ *  \copyright Copyright (C) 20xx-20xx EOS di Manlio Morini.
  *
  *  \license
  *  This Source Code Form is subject to the terms of the Mozilla Public
