@@ -12,8 +12,8 @@ More or less the [GitHub flow](https://guides.github.com/introduction/flow/):
 - To work on something new, create a descriptively named branch off of `main`.
 - Commit to that branch locally.
 - Before opening a pull request:
-  - if you add new functionality, extend existing test cases or add new ones, **run the unit tests**;
-  - run a static code analysis tool (`scan-build cmake -B build/ src/ ; scan-build -v cmake --build build/`) to check your changes.
+    - if you add new functionality, extend existing test cases or add new ones, **run the unit tests**;
+    - run a static code analysis tool (`scan-build cmake -B build/ src/ ; scan-build -v cmake --build build/`) to check your changes.
 - When you think the branch is ready for merging, open a pull request.
 - After someone else has reviewed and signed off on the feature, you can merge it into `main`.
 - Once it's merged and pushed to `main`, your local branch can be deleted and `main` pulled again.
