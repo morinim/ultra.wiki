@@ -27,7 +27,7 @@ Be sure to read the [contributing] guide before opening a pull request.
 [anatomy]: anatomy
 [API]: https://morinim.github.io/ultra/
 [coding_style]: coding_style
-[contributing]: https://github.com/morinim/ultra/blob/master/CONTRIBUTING.md
+[contributing]: https://github.com/morinim/ultra/blob/main/CONTRIBUTING.md
 [dataframe]: dataframe
 [dataset_format]: dataset_format
 [dev_cycle]: development_cycle
@@ -36,5 +36,5 @@ Be sure to read the [contributing] guide before opening a pull request.
 [insights]: insights
 [migrating]: migrating
 [misc]: miscellaneous
-[README]: https://github.com/morinim/ultra/blob/master/README.md
+[README]: https://github.com/morinim/ultra/blob/main/README.md
 [tutorials]: tutorials
