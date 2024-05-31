@@ -34,9 +34,9 @@ For further details you can read [Github forking](https://gist.github.com/Chaser
 
 - **Include meaningful commit messages**.
 
-  ![https://xkcd.com/1296/](https://imgs.xkcd.com/comics/git_commit.png )
+    ![https://xkcd.com/1296/](https://imgs.xkcd.com/comics/git_commit.png )
 
-  Always include a commit message that explains as many of the changes you have introduced as possible. Someone will review your code, and it is much easier to interpret a commit if the commit includes a high level rationale for the changes. An example message is short and to the point (see also [Writing Good Changeset Comments](https://www.mercurial-scm.org/wiki/ChangeSetComments)).
+    Always include a commit message that explains as many of the changes you have introduced as possible. Someone will review your code, and it is much easier to interpret a commit if the commit includes a high level rationale for the changes. An example message is short and to the point (see also [Writing Good Changeset Comments](https://www.mercurial-scm.org/wiki/ChangeSetComments)).
 
     Don't end the summary line with a period - it's a title and titles don't end with a period. Always leave the second line blank. Line break the commit message (to make the commit message readable without having to scroll horizontally).
 
