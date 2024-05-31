@@ -30,25 +30,32 @@ We try to follow the [C++ Core Guidelines][core_guidelines]. Moreover consider t
 
 Also, please consider that *there are situations in which we prefer public data members*. Widespread opinion is that public data members are evil, because if you have to change the way the data is stored in your class you have to break the code accessing it.
 On the other hand code that uses:
+
 ```C++
 x = obj.data_get();
 ...
 obj.data_set(x);
 ```
+
 is uglier, longer to write and more difficult to read than
+
 ```C++
 x = obj.data;
 ...
 obj.data = x;
 ```
+
 Furthermore, chances that, in future, the implementation will need to be changed are in general rather small: probably less than 10% of classes with data elements will really need to be modified in the future by putting code in the place of raw data members. To avoid problems with that 10%, the current widespread practice is to use getters and setters.
 
 As [Jerry Coffin says](https://groups.google.com/d/msg/comp.lang.c++.moderated/98jefPpsXWY/JqvVLCWe_ooJ), when/if we run into situations in which the public variable must be changed (e.g. calculated or obtained from some database) there is a simple solution: turn the member variable into a class of its own.
 Provide that class with conversion operators to the original type, and voilà the code gets executed as necessary. E.g.:
+
 ```C++
 struct whatever { int x; };
 ```
+
 turns into:
+
 ```C++
 class X
 {
@@ -72,6 +79,7 @@ Here are the standards for Ultra headers. Many of these are also reasonable guid
   * The preferred ordering for class definitions is public members, protected members and finally private members.
 
 Sample header:
+
 ```C++
 /**
  *  \file
@@ -107,6 +115,7 @@ namespace ultra
 ```
 
 Template source code is similarly organized:
+
 ```C++
 /* ... */
 
@@ -231,7 +240,7 @@ int func(int arg0, int arg1, int *param)
 
 # General recommendations
 
-_Before all use common sense and BE CONSISTENT_.
+*Before all use common sense and BE CONSISTENT*.
 
 If you are editing code, take a few minutes to look at the code around you and determine its style. If they use spaces around their `if` clauses, you should, too. If their comments have little boxes of stars around them, make your comments have little boxes of stars around them too.
 
