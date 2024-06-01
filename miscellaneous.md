@@ -2,13 +2,13 @@
 
 ![https://xkcd.com/1597/](https://imgs.xkcd.com/comics/git.png )
 
-### Create a branch from unstaged/uncommitted changes on master
+### Create a branch from unstaged/uncommitted changes on main
 
 > Context: I'm working on master adding a simple feature. After a few minutes I realize it was not so simple and it should have been better to work into a new branch.
 >
 > This always happens to me and I have no idea how to switch to another branch and take all these uncommited changes with me leaving the master branch clean.
 
-See https://stackoverflow.com/q/2569459/3235496 (if the changes are already staged you have to unstage them via `git restore --staged filename` or `git restore --staged .` for all files at once).
+See [this question on Stackoverflow][so1] (if the changes are already staged you have to unstage them via `git restore --staged filename` or `git restore --staged .` for all files at once).
 
 The usual sequence is:
 
@@ -92,7 +92,7 @@ The `-p` option let git generate the patches for each log entry.
 
 ### Using `ediff` as `git mergetool`
 
-Add the following sections to the `.gitconfig` file (code from https://stackoverflow.com/a/1818855/3235496):
+Add the following sections to the `.gitconfig` file (code from [here][so2]):
 
 ```
 [merge]
@@ -134,7 +134,7 @@ C-x C-s
 
 - To generate the required `compile_commands.json` file use `$ cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -B build/ src/`
 - After CLang / Irony-package upgrades re-run `M-x irony-install-server RET`
-- Insights: https://cachestocaches.com/2015/8/c-completion-emacs/ and https://github.com/CachesToCaches/emacs_cpp_completion
+- Insights: [C/C++ Completion in Emacs][c_completion_emacs] and [Github emacs_cpp_completion][emacs_cpp_completion]
 
 ## Other areas
 
@@ -171,3 +171,9 @@ and for Debug:
 $ cmake -B build/ src/
 $ cmake --build build/ --config Debug
 ```
+
+
+[c_completion_emacs]: https://cachestocaches.com/2015/8/c-completion-emacs/
+[emacs_cpp_completion]: https://github.com/CachesToCaches/emacs_cpp_completion
+[so1]: https://stackoverflow.com/q/2569459/3235496
+[so2]: https://stackoverflow.com/a/1818855/3235496
