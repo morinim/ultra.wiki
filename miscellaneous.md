@@ -134,7 +134,7 @@ C-x C-s
 
 - To generate the required `compile_commands.json` file use `$ cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -B build/ src/`
 - After CLang / Irony-package upgrades re-run `M-x irony-install-server RET`
-- Insights: http://cachestocaches.com/2015/8/c-completion-emacs/ and https://github.com/CachesToCaches/emacs_cpp_completion
+- Insights: [https://cachestocaches.com/2015/8/c-completion-emacs/] and [https://github.com/CachesToCaches/emacs_cpp_completion]
 
 ## Other areas
 
