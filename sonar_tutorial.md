@@ -1,6 +1,6 @@
 # Sonar
 
-<img src="img/sonar.jpg" width="400" style="max-width:100%">
+<img src="img/sonar.jpg" style="max-width:100%; width:400px">
 
 ## Dataset
 
