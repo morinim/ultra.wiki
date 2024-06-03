@@ -13,6 +13,8 @@ You can see a nice example from [Randy Olson's website][randy_olson]:
 
 *The average fitness of both algorithms over several replicates. From this graph, we would conclude that our algorithm performs better than the current best algorithm on average.*
 
+
+
 ![average fitness with conficende interval](blog/img/randy_olson_average_fitness_ci.png)
 
 *The average fitness with a 95% confidence interval for each algorithm. This graph shows us that our algorithm does not actually perform better than the current best algorithm, and only appeared to perform better on average due to chance.*
