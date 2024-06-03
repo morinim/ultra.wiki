@@ -25,7 +25,7 @@ The basic breakdown of how to calculate a confidence interval for a population m
 
 1. Identify the sample mean $\bar{x}$. While $\bar{x}$ differs from $\mu$, population mean, they are still calculated the same way: $$\bar x = \sum {x_{i} \over n}$$
 
-2. Identify the (corrected) sample standard deviation $s$: $$s = \sqrt{\frac{\sum_{i=1}^{n}{(x_i - \bar{x})^2}} {n-1}}$$ $s$ is an [estimation] of the population standard deviation $\sigma$.
+2. Identify the (corrected) sample standard deviation $s$: $$s = \sqrt{\frac{\sum_{i=1}^{n}(x_i - \bar{x})^2} {n-1}}$$ $s$ is an [estimation] of the population standard deviation $\sigma$.
 
 3. Calculate the critical value, $t^*$, of the Student-t distribution. This value is dependent on the confidence level, $C$, and the number of observations, $n$.
 
