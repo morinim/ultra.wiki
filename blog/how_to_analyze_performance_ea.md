@@ -7,8 +7,8 @@ A good rule of thumb is performing a minimum of 30 runs (of course 50-100 runs i
 
 The average performance is better than the best-value-achieved-in-a-set-of-runs but variance should also be taken into account.
 
-You can see two nice examples from [Randy Olson's website][randy_olson]:
-
+You can see a nice example from [Randy Olson's website][randy_olson]:
+![Average fitness](blog/img/randy_olson_average_fitness.png)
 ![Average fitness](./img/randy_olson_average_fitness.png)
 *The average fitness of both algorithms over several replicates. From this graph, we would conclude that our algorithm performs better than the current best algorithm on average.*
 
