@@ -13,7 +13,7 @@ Be sure to read the [contributing] guide before opening a pull request.
 | [FAQ]                        | [Tutorials][tutorials]      | [Coding style][coding_style]   |
 | [Features][features]         | [Anatomy of Ultra][anatomy] | [Development cycle][dev_cycle] |
 | [Contributing][contributing] | [API]                       | [Miscellaneous][misc]          |
-| [Insights][insights]         |                             |                                |
+
 
 ## Hot topics
 
@@ -33,7 +33,6 @@ Be sure to read the [contributing] guide before opening a pull request.
 [dev_cycle]: development_cycle
 [FAQ]: faq
 [features]: features
-[insights]: insights
 [migrating]: migrating
 [misc]: miscellaneous
 [tutorials]: tutorials
