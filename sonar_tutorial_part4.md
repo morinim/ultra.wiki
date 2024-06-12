@@ -1,6 +1,6 @@
 ## Choosing a different evaluator
 
-Ultra comes with different pre-packaged evaluators: for classification tasks the default one is based on Gaussian distributions.
+Ultra comes with different pre-packaged evaluators: for classification tasks the default one is based on [Gaussian distributions][gaussian_dist].
 
 Usually, it's a good and versatile evaluator since it can handle multiclass classification problems.
 
@@ -27,4 +27,5 @@ Here we use the `src::basic_search` class (instead of the usual `src::search`) b
 `src::basic_search` also allows specifying the evolution strategy. In this case, we use `alps_es`, which is the same strategy used by `src::search` and generally shouldn't be altered.
 
 
+[gaussian_dist]: https://github.com/morinim/ultra/wiki/bibliography#13
 [sonar05.cc]: https://github.com/morinim/ultra/blob/main/src/examples/sonar/sonar05.cc
