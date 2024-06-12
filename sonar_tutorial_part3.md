@@ -4,7 +4,7 @@
 
 Tweaking the search parameters is the usual first approach.
 
-Searching longer (more generations), increasing the number of runs, increasing the population size are some ways of trading time for quality (this can be done via the [parameters][parameters] class):
+Increasing the search duration (more generations), running more iterations, and enlarging the population size are some ways to balance time and quality (this can be done via the [parameters][parameters] class):
 
 ```C++
 int main()
@@ -39,25 +39,28 @@ int main()
 
 1. `prob.params.population.init_subgroups = 3;`
 
-   The search starts with `3` distinct sub-populations evolving **in parallel**. Ultra uses an algorithm called [ALPS][ALPS]  and can take advantage of multithreading / multiprocessing architecture.
+    The search starts with `3` distinct sub-populations evolving **in parallel**. Ultra uses an algorithm called [ALPS][ALPS]  and can take advantage of multithreading / multiprocessing architecture.
 
 2. `prob.params.population.individuals = 3000;`
 
-   A larger population permits a broader exploration of the search space (large populations require more computing power / memory).
+    A larger population permits a broader exploration of the search space (large populations require more computing power / memory).
 
 3. `prob.params.evolution.generations = 200;`
 
-   More *time* to improve a candidate solution but a possible waste of resources in case of [premature convergence](https://en.wikipedia.org/wiki/Premature_convergence).
+    Allowing more *time* to refine a candidate solution increases the likelihood of improvement but may also lead to resource wastage in cases of [premature convergence](https://en.wikipedia.org/wiki/Premature_convergence).
 
 4. `s.run(5)`
 
-   We want a five-runs search (i.e. independent evolution cycles). The solution of every run is checked against the validation set and the best of the candidate solutions is selected as "winner".
+    We want a search consisting of five runs, each representing an independent evolution cycle. The solution of each run is compared against the validation set, and the best candidate solution is chosen as the *winner*.
 
 
-### Changing algorithms
+### Evolution customization
+(full example in [examples/sonar04.cc][sonar04.cc])
 
-- ```prob.params.evolution.brood_recombination = 3```. [Brood recombination crossover][brood_crossover] is an effective technique to explore the possibilities of the crossover operator in greater depth. Sometimes it can lead to to premature convergence but it's worth a try.
-- ```prob.params.team.individuals = 3```. The cooperative [team][team] approach results in an improved training and generalization performance compared to the standard GP. Even in this case you need to proceed carefully: a team that is too large achieves the opposite effect of overfitting.
+Changing some aspects of the evolution process can be beneficial. Two interesting changes can be:
+
+- ```prob.params.evolution.brood_recombination = 3```. [Brood recombination crossover][brood_crossover] is an effective technique for exploring the potential of the crossover operator in greater depth. While it may occasionally lead to premature convergence, it's worth experimenting with.
+- ```prob.params.team.individuals = 3```. The cooperative [team] approach results in an improved training and generalization performance compared to the standard GP. However, caution is necessary even in this scenario: an excessively large team may lead to overfitting.
 
 ```
 [INFO] Importing dataset...
@@ -72,27 +75,27 @@ int main()
 [INFO] Holdout validation settings: 70% training (144), 30% validation (64), 0% test (0)
 [INFO] Number of layers set to 1
 [INFO] Population size set to 736
-   0.592       0:     -43.8549                    
-   1.063       1:     -39.3506                    
+   0.592       0:     -43.8549
+   1.063       1:     -39.3506
    1.520       2:     -35.7575
 
 ...
 
-   03:04     386:     -19.8824                            
-   03:06     390:      -19.605                            
-   03:07     392:     -19.3401                    
-   03:08     393:     -19.0378                    
-   03:10     396:      -18.913                    
-   03:13     401:     -18.1754                            
-   03:17     407:     -18.1338                            
-   03:18     408:     -18.1247                    
-   03:20     411:     -17.9289                    
-   03:23     415:     -17.9113                            
-   05:11     578:     -17.5204                            
-   05:17     586:     -17.4367                            
-   05:19     589:     -17.1784                    
-   05:22     593:     -17.1744                            
-   05:22     594:     -17.1669                    
+   03:04     386:     -19.8824
+   03:06     390:      -19.605
+   03:07     392:     -19.3401
+   03:08     393:     -19.0378
+   03:10     396:      -18.913
+   03:13     401:     -18.1754
+   03:17     407:     -18.1338
+   03:18     408:     -18.1247
+   03:20     411:     -17.9289
+   03:23     415:     -17.9113
+   05:11     578:     -17.5204
+   05:17     586:     -17.4367
+   05:19     589:     -17.1784
+   05:22     593:     -17.1744
+   05:22     594:     -17.1669
 [INFO] Evolution completed at generation: 602. Elapsed time: 05:27
 Run 4 TRAINING. Fitness: -17.1669  Accuracy: 93.055556%
 Run 4 VALIDATION. Fitness: -19.4064  Accuracy: 75.000000%
@@ -106,11 +109,15 @@ fmod(X42,(X19*X18))
 ACCURACY
 89.0625%
 ```
-(full example in [examples/sonar04.cc][sonar04.cc])
+
+
+**[PROCEED TO PART 4 →][part4]**
+
 
 [ALPS]: bibliography#9
 [brood_crossover]: bibliography#7
 [parameters]: https://github.com/morinim/ultra/blob/main/src/kernel/parameters.h
+[part4]: sonar_tutorial_part4
 [sonar03.cc]: https://github.com/morinim/ultra/blob/main/src/examples/sonar/sonar03.cc
 [sonar04.cc]: https://github.com/morinim/ultra/blob/main/src/examples/sonar/sonar04.cc
 [team]: bibliography#16
