@@ -61,7 +61,7 @@ We minimize:
 
 Our map is actually a maze:
 
-![A simple maze](img/maze01.png)
+![A simple maze](img/pathfinding_maze01.png)
 
 encoded as a 2D grid (a vector of strings):
 
@@ -119,7 +119,7 @@ As you can see, a small population can find a good solution in a few generations
 
 We can try with a more challenging maze:
 
-![A more complex maze](img/maze02.png)
+![A more complex maze](img/pathfinding_maze02.png)
 
 The maze is larger and has a peculiarity: the previous best path now leads to a *local optimum* (a dead end very near the goal cell).
 
