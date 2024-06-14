@@ -46,9 +46,9 @@ std::tie(final_cell, length_of_path) = run(individual, maze, start, goal)
 The fitness function is:
 
 ```C++
-auto f = [maze, start, goal](const i_ga &x)
+auto f = [m, start, goal](const ga::individual &x)
 {
-  const auto final(run(x, maze, start, goal));
+  const auto final(run(x, m, start, goal));
 
   return -distance(final.first, goal) - final.second / 1000.0;
 };
@@ -89,7 +89,7 @@ const maze m =
 };
 ```
 
-The full source for this example is contained in the [examples/pathfinding01.cc](https://github.com/morinim/vita/blob/master/src/examples/pathfinding01.cc) file.
+The full source for this example is contained in the [examples/pathfinding01.cc][pathfinding01] file.
 
 As you can see a small population can find, in a few generations, a good solution (in the example it isn't the best one since there is a small detour):
 
@@ -129,7 +129,6 @@ As always a full spectrum of general approaches can be experimented:
 
 - bigger population / more generations
 - higher mutation rate
-- different evolutionary strategy (e.g. `vita::alps_es` instead of `vita::std_es`)
 - specific crossover / mutation operator
 - a *gene repair operator* which erases bad moves (instead of ignoring them) and fills up the individual.
 
@@ -169,7 +168,9 @@ The modification is very effective:
 
 As before the solution could be sub-optimal one but it's often quite good.
 
-The full source code for the improved example is contained in the [examples/pathfinding02.cc](https://github.com/morinim/vita/blob/master/src/examples/pathfinding02.cc) file.
+The full source code for the improved example is contained in the [examples/pathfinding02.cc][pathfinding02] file.
 
 
 [A*]: https://www.redblobgames.com/pathfinding/a-star/introduction.html
+[pathfinding01]: https://github.com/morinim/ultra/blob/main/src/examples/pathfinding01.cc
+[pathfinding02]: https://github.com/morinim/ultra/blob/main/src/examples/pathfinding02.cc
