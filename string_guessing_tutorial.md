@@ -2,11 +2,11 @@
 
 <img align="left" width="100" src="img/weasel.png" alt="String guessing with Genetic Algorithms" />
 
-We want to guess a secret phrase by evolving a random set of initial guesses.
+The goal is to guess a secret phrase by evolving an initial set of random guesses.
 
 ---
 
-The problem is somewhat similar to:
+This problem is similar to:
 
 - [Hangman]: you pass a letter sequence to the person who knows the target word and the only feedback you get is how many of your letters are correct
 - [Mastermind] / [Bulls and Cows][bulls_cows] using only the white key pegs
@@ -58,7 +58,7 @@ double fitness(const ultra::ga::individual &x)
 }
 ```
 
-It takes an individual (`ga::individual`) and calculates the number of matching characters (its fitness).
+It evaluates an individual (`ga::individual`) by calculating the number of matching characters (its fitness).
 
 Now just start the evolution:
 
