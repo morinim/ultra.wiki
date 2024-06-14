@@ -87,5 +87,5 @@ Further readings:
 [Hangman]: https://en.wikipedia.org/wiki/Hangman_(game)
 [Mastermind]: https://en.wikipedia.org/wiki/Mastermind_(board_game)
 [parameters]: https://github.com/morinim/ultra/blob/main/src/kernel/parameters.h
-[string_guess]: https://github.com/morinim/vita/blob/master/src/examples/string_guess.cc
+[string_guess]: https://github.com/morinim/vita/blob/main/src/examples/string_guess.cc
 [string_guessing_doesnt_work]: https://github.com/morinim/documents/blob/master/ga_string_guessing/article.md
