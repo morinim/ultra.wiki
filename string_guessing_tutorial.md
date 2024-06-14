@@ -2,7 +2,7 @@
 
 <img align="left" width="100" src="img/weasel.png" alt="String guessing with Genetic Algorithms" />
 
-The goal is to guess a secret phrase by evolving an initial set of random guesses.
+The goal is to identify a secret phrase by evolving initial random guesses.
 
 ---
 
