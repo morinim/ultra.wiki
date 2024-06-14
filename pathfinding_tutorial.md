@@ -2,15 +2,15 @@
 
 ![Pathfinding via genetic algorithms](img/pathfinding.png)
 
-The problem we want to solve is to get from a starting point to a goal point avoiding obstacles.
+The problem we want to solve is to get from a starting point to a goal point while avoiding obstacles..
 
 ---
 
-**NOTE**. There are many efficient, *ad-hoc* algorithms (e.g. [A*]) that should be preferred for real pathfinding tasks, but this is a good example of the flexibility of GA.
+**NOTE**. There are many efficient, *ad-hoc* algorithms (e.g. [A*]) that should be preferred for real pathfinding tasks, but this is a good example of the flexibility of Genetic Algorithms (GA).
 
 ---
 
-The general idea is to consider an individual as a sequence of moves an a grid:
+The general idea is to consider an individual as a sequence of moves on a grid:
 
 ```
 individual = {north, north, west, south, east, south... }
@@ -26,7 +26,7 @@ The chromosome/individual will contain a sequence of `cardinal_dir`s (with a one
 
 Now the question is: what is the maximum path length?
 
-The answer has a direct impact on the size of an individual / chromosome. The optimal solution cannot be longer than the number of cells on the grid (`m.size() * m[0].size()`).
+The answer has a direct impact on the size of an individual/chromosome. The optimal solution cannot be longer than the number of cells on the grid (`m.size() * m[0].size()`).
 
 That, despite being a rough approximation, it's enough for an example:
 
@@ -41,7 +41,7 @@ The `run` function performs, on the map/grid, the moves encoded in an individual
 std::tie(final_cell, length_of_path) = run(individual, maze, start, goal)
 ```
 
-`run` simply ignores slamming-into-the-wall-moves.
+`run` simply ignores moves that slam into walls.
 
 The fitness function is:
 
@@ -91,7 +91,7 @@ const maze m =
 
 The full source for this example is contained in the [examples/pathfinding01.cc][pathfinding01] file.
 
-As you can see a small population can find, in a few generations, a good solution (in the example it isn't the best one since there is a small detour):
+As you can see, a small population can find a good solution in a few generations (in the example, it isn't the best one since there is a small detour):
 
 ```
 -----------
@@ -125,22 +125,22 @@ The maze is larger and has a peculiarity: the previous best path now leads to a 
 
 Executing multiple runs, it becomes clear that, in the current form, it's very difficult for the GA to reach the goal.
 
-As always a full spectrum of general approaches can be experimented:
+As always a full spectrum of general approaches can be experimented with:
 
 - bigger population / more generations
 - higher mutation rate
 - specific crossover / mutation operator
 - a *gene repair operator* which erases bad moves (instead of ignoring them) and fills up the individual.
 
-However a simple observation is very clarifying: increasing the maximum length of a path up to (at least):
+However, a simple observation is very clarifying: increasing the maximum length of a path up to (at least):
 
 ```C++
 const auto length(m.size() * m[0].size() * 4);
 ```
 
-allows to consistently find a solution. So the real problem is in the adopted encoding scheme.
+allows a consistent solution. So the real problem is in the adopted encoding scheme
 
-To take advantage of the nature of the maze we change the meaning of `cardinal_dir`. Now (to the `run` function) `west` will mean: *walk westbound till hitting a wall / reaching a crossing*. This allows to store in a single *locus* what previously required multiple steps (*loci*).
+To take advantage of the nature of the maze, we change the meaning of `cardinal_dir`. Now (to the `run` function) `west` will mean: *walk westbound till hitting a wall or reaching a crossing*. This allows soring in a single *locus* what previously required multiple steps (*loci*).
 
 The modification is very effective:
 
@@ -166,7 +166,7 @@ The modification is very effective:
 -------------------
 ```
 
-As before the solution could be sub-optimal one but it's often quite good.
+As before, the solution could be sub-optimal but it's often quite good.
 
 The full source code for the improved example is contained in the [examples/pathfinding02.cc][pathfinding02] file.
 
