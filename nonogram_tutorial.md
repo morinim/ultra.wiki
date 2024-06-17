@@ -324,6 +324,102 @@ and the final placing is:
 2
 ```
 
+### Fitness function
 
-[nonograms]: http://en.wikipedia.org/wiki/Nonogram
+The individuals of the population always "automatically" satisfy the column clues but they have different "performance" regarding the row clues.
+
+Consider this puzzle:
+
+```
+Solution:                Candidate solution:
+                         {1,2,0,2,0,0,0,0,4,4,2,0}
+
+. # # # . . . .  3       . # # # . . . #  3 1    <-- ERROR
+# # . # . . . .  2 1     # # . # . . . #  2 1 1  <-- ERROR
+. # # # . . # #  3 2     . # # # . . # #  3 2
+. . # # . . # #  2 2     . . # # . . # .  2 1    <-- ERROR
+. . # # # # # #  6       . . # # # # # .  5      <-- ERROR
+# . # # # # # .  1 5     # . # # # # # .  1 5
+# # # # # # . .  6       # # # # # # . .  6
+. . . . # . . .  1       . . . . # . . .  1
+. . . # # . . .  2       . . . # # . . .  2
+1 3 1 7 5 3 4 3          1 3 1 7 5 3 4 3
+2 1 5 1                  2 1 5 1
+```
+
+the block on the last column is misplaced:
+
+```
+ROW  CORRECT  WRONG     DELTA
+0     [3]     [3,1]     |3-3| + |0-1| = 1
+1     [2,1]   [2,1,1]   |2-2| + |1-1| + |0-1| = 1
+3     [2,2]   [2,1]     |2-2| + |2-1| = 1
+4     [6]     [5]       |6-5| = 1
+
+FITNESS = -sum(delta_i) = -4
+```
+
+The fitness function computes the distance between the correct and wrong sequences, matching elements by order and taking their absolute difference.
+
+Since the framework tries to maximize the fitness, we have to take the opposite of the sum.
+
+## Source code
+
+- [nonogram01.cc][example1] deal with a basic problem;
+- [nonogram02.cc][example2] contains a more complex problem. Try to swap column / row clues to discover the performance difference.
+
+## Conclusion
+
+GAs tend to produce good but sub-optimal solutions and this behaviour is acceptable only for some combinatorial optimization problems.
+
+In this case we have a good enough GA representation that correctly detects biases in low-order schemas and, combining information, eventually converges.
+
+There are further improvements and other (probably better?) approaches (e.g. see the [this question on Stackoverflow][stackoverflow] and the CSP appendix).
+
+---
+
+## Appendix - Nonograms as CSPs
+
+Nonograms admit many possible representations as [CSP][csp]s, though framing all of the important logic as constraints can be difficult. What follows are several suggestions for possible CSP formulations.
+
+As shown in the following figure
+
+<img src="img/nonogram01.png" alt="A 10-cell row with 3 segment clues" />
+
+the segment sizes for a row (or column) provide the basis for variables, domains and constraints. In this row of size 10, there are three segments (A, B and C) of sizes 2, 1 and 3, respectively – in that order going left to right. Adding in the mandatory blank(s) between each segment, the distance (in terms of the total number of tiles) from the start of A to the end of B is a minimum of 8 (2 + 1 + 1 + 1 + 3).  Hence, A must begin in column 2 or earlier, and C must end in column 7 or later (using zero-based indexing).
+
+This type of analysis hints at one potential CSP formulation:
+
+- **variables** are the start cells of a row (and column) segments;
+- **domains** are the feasible values for those variables, with some simple arithmetic providing very helpful initial restrictions: very few variables will have domains containing all integers from 0 to row / column size minus 1;
+- **constraints** embody relationships between adjacent segments, capturing the fact that segment `S+1` cannot start until at least `L+1` spots after segment `S` begins, where `L` is the length of segment `S`.
+
+By creating variables, domains and constraints for each set of row and column segments, you can capture a good deal of the vital information in a nonogram in the explicit components of a CSP. Unfortunately, this doesn't capture all of the essential information. The interactions between row segments and column segments also require constraints. There are probably several ways to do this. One is to include one constraint per cell that embodies the following relationship:
+
+*If any row segment intersects this cell, then a column segment must also intersect it; and, if any column segment intersects it, then a row segment must also intersect it.*
+
+### Using an Aggregate Representation
+
+Another approach to solving nonograms involves variables and constraints that capture a higher level of representation. Instead of looking at segments and how they interact, this one considers whole rows and columns and their relationships.
+
+Returning to the previous figure, note that, when given a set of segment sizes, we can easily calculate all possible linear patterns that fill the row and satisfy the segment specification. Similarly, all viable patterns for any column can also be calculated. This extra little bit of pre-processing has huge benefits.
+
+If each row and column is a variable in a CSP, then these sets of viable patterns constitute their domains. Now all we need are some constraints.
+
+<img src="img/nonogram02.png" alt="When each variable is an entire row or column, and the domains are all possible fill patterns of the row or column (that are compatible with the segment clues), then the shared cell between a row and column provides the basis for domain filtering." />
+
+The above figure hints at the origins of some useful constraints. Every pairing of a row and a column will have one cell in common, and the row and column patterns must agree on the value of that cell: filled or unfilled. It also shows how the possible patterns of the row variable are filtered against those of the column variable. This leads to a 60% reduction in the row patterns due to the simple fact that in ALL of the 6 column patterns, the shared cell (C) is filled. So any row pattern with an unfilled cell C can be removed. Note that the opposite filtering (of the column patterns based on the row patterns) would fail to constrict the column patterns, since at least one row pattern fills the shared cell; and thus, all column patterns are consistent with at least one row pattern.
+
+However, this approach can produce very large domains for certain variables (in certain puzzles), and this, in turn, can lead to computational bottlenecks.
+
+## References
+
+- **A Reasoning Framework for Solving Nonograms** by K.Joost Batenburg and Walter A. Kosters.
+
+
+[csp]: https://en.wikipedia.org/wiki/Constraint_satisfaction_problem
+[example1]: https://github.com/morinim/vita/blob/main/src/examples/nonogram01.cc
+[example2]: https://github.com/morinim/vita/blob/main/src/examples/nonogram02.cc
+[nonograms]: https://en.wikipedia.org/wiki/Nonogram
+[stackoverflow]: https://stackoverflow.com/q/22966277/3235496
 [tomography]: https://en.wikipedia.org/wiki/Discrete_tomography
