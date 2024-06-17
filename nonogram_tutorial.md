@@ -146,6 +146,7 @@ nonogram_problem np;
 // A candidate solution is a sequence of `np.blocks()` integers in the
 // `[0, np.rows()[` interval.
 ga::problem prob(np.blocks(), {0, np.rows()});
+```
 
 Note that the representation allows *invalid individuals*. Consider the following column:
 
