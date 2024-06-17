@@ -58,7 +58,7 @@ Problem:
 
 The problem above can be represented by two lists of lists:
 
-```
+```Python
 row_clues = [[3], [2,1], [3,2], [2,2], [6], [1,5], [6], [1], [2]]
 col_clues = [[1,2], [3,1], [1,5], [7,1], [5], [3], [4], [3]]
 ```
