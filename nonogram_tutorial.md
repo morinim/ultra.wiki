@@ -418,8 +418,8 @@ However, this approach can produce very large domains for certain variables (in 
 
 
 [csp]: https://en.wikipedia.org/wiki/Constraint_satisfaction_problem
-[example1]: https://github.com/morinim/vita/blob/main/src/examples/nonogram01.cc
-[example2]: https://github.com/morinim/vita/blob/main/src/examples/nonogram02.cc
+[example1]: https://github.com/morinim/ultra/blob/main/src/examples/nonogram/nonogram01.cc
+[example2]: https://github.com/morinim/ultra/blob/main/src/examples/nonogram/nonogram02.cc
 [nonograms]: https://en.wikipedia.org/wiki/Nonogram
 [stackoverflow]: https://stackoverflow.com/q/22966277/3235496
 [tomography]: https://en.wikipedia.org/wiki/Discrete_tomography
