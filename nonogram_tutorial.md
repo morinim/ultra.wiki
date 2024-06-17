@@ -176,6 +176,154 @@ To "keep it simple" invalid integers can be mapped to a valid range (e.g. via th
 
 This is very similar to the Grammatical Evolution scheme in which the objects the search algorithm operates on and what the fitness evaluation function interprets are distinct.
 
+### Decoding the genotype
+
+The `nonogram_problem::board` function decodes an individual producing a filled `true`/`false` matrix:
+
+```C++
+ultra::matrix<bool> board(const ultra::ga::individual &x) const
+```
+
+For each block it calculates:
+
+- the first allowed starting position (`start`) which depends on the already placed blocks;
+- the number of allowed positions (`allowed`) considering the already placed and the remaining blocks;
+- where to place the current block (`placed`): `placed = start + encoded_distance % allowed`.
+
+A simple example should help. Given the column
+
+```
+.
+.
+.
+.
+.
+.
+.
+.
+.
+1
+2
+2
+```
+
+and the `{1,7,6}` genome, the algorithm starts considering the position of the first block (`1`), supposing the remaining blocks placed "as far as possible":
+
+```
+start   = 0
+allowed = 3
+placed  = 1  // start + 1 % allowed
+```
+```
+.  <-- start, allowed position
+.  <-- allowed position
+.  <-- allowed position
+.
+#
+#
+.
+#
+#
+1
+2
+2
+```
+
+The first block is placed on the second cell:
+
+```
+.
+#
+.
+.
+.
+.
+.
+.
+.
+1
+2
+2
+```
+
+Now we have:
+
+```
+start   = 3
+allowed = 3
+placed  = 4  // start + 7 % 3
+```
+```
+.
+#
+.
+.  <-- start, allowed position
+.  <-- allowed position
+.  <-- allowed position
+.
+#
+#
+1
+2
+2
+```
+
+The second block is placed on the fourth cell:
+
+```
+.
+#
+.
+.
+#
+#
+.
+.
+.
+1
+2
+2
+```
+
+Note how the `%` operator is used to fix / map the genotype to a correct phenotype. For the last block:
+
+```
+start   = 7
+allowed = 1
+placed  = 7  // 7 + 6 % 1
+```
+```
+.
+#
+.
+.
+#
+#
+.
+.  <-- start, allowed position
+.
+1
+2
+2
+```
+
+and the final placing is:
+
+```
+.
+#
+.
+.
+#
+#
+.
+#
+#
+1
+2
+2
+```
+
 
 [nonograms]: http://en.wikipedia.org/wiki/Nonogram
 [tomography]: https://en.wikipedia.org/wiki/Discrete_tomography
