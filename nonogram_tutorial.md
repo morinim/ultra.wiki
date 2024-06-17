@@ -6,5 +6,137 @@
 
 ---
 
+## Introduction
+
+Each row and column of a rectangular grid is annotated with the lengths of its distinct runs of occupied cells (clues). Using only these lengths you should find one valid configuration of empty and occupied cells, or show a failure message.
+
+**Example**
+```
+Problem:                 Solution:
+
+. . . . . . . .  3       . # # # . . . .  3
+. . . . . . . .  2 1     # # . # . . . .  2 1
+. . . . . . . .  3 2     . # # # . . # #  3 2
+. . . . . . . .  2 2     . . # # . . # #  2 2
+. . . . . . . .  6       . . # # # # # #  6
+. . . . . . . .  1 5     # . # # # # # .  1 5
+. . . . . . . .  6       # # # # # # . .  6
+. . . . . . . .  1       . . . . # . . .  1
+. . . . . . . .  2       . . . # # . . .  2
+1 3 1 7 5 3 4 3          1 3 1 7 5 3 4 3
+2 1 5 1                  2 1 5 1
+```
+
+---
+
+Nonograms can be considered as a generalization of a well-known problem in [Discrete Tomography][tomography]: reconstructing hv-convex sets (where the black pixels in each row and column must be consecutive). For this Discrete Tomography problem, the description for each line consists of a single number, indicating the length of the segment of black pixels along that line. The problem of reconstructing hv-convex polyominoes can be solved in polynomial time, whereas the reconstruction problem for general hv-convex sets is NP-hard. Therefore, the reconstruction problem for Nonograms is also NP-hard (and, clearly, NP-complete).
+
+The Nonogram problem can also be related to several job scheduling problems, where each row corresponds to a single processor and the jobs for the processors are indicated by the row descriptions. In such scheduling problems, the type of constraints that occur in Nonograms only apply to the rows, or the columns, but not both.
+
+---
+
+There can be considerable differences in the difficulty level of Nonograms. On the one hand, the Nonograms that appear in newspapers can typically be solved by applying a series of simple logical rules, each of which considers only a single
+horizontal or vertical line. These *simple* puzzles will always have a unique solution. On the other hand, large random puzzles can be very difficult to solve, even using a computer, and may have many different solutions. Clearly, the fact that solving Nonograms is NP-hard indicates that not all puzzles can be solved using simple logic reasoning.
+
+## Start coding
+
+```
+Problem:
+
+. . . . . . . .  3
+. . . . . . . .  2 1
+. . . . . . . .  3 2
+. . . . . . . .  2 2
+. . . . . . . .  6
+. . . . . . . .  1 5
+. . . . . . . .  6
+. . . . . . . .  1
+. . . . . . . .  2
+1 3 1 7 5 3 4 3
+2 1 5 1
+```
+
+The problem above can be represented by two lists of lists:
+
+```
+row_clues = [[3], [2,1], [3,2], [2,2], [6], [1,5], [6], [1], [2]]
+col_clues = [[1,2], [3,1], [1,5], [7,1], [5], [3], [4], [3]]
+```
+
+or, using C++ syntax:
+
+```C++
+std::vector<std::vector<unsigned>> row_clues =
+{
+  {3}, {2,1}, {3,2}, {2,2}, {6}, {1,5}, {6}, {1}, {2}
+};
+std::vector<std::vector<unsigned>> col_clues =
+{
+  {1,2}, {3,1}, {1,5}, {7,1}, {5}, {3}, {4}, {3}
+};
+```
+
+These two data structures are the base of the `nonogram_problem` struct (which also offers various useful functions).
+
+### Genome
+
+A *candidate solution* (i.e. an *individual* of the GAs population) can be encoded as a sequence of integers.
+
+Consider the following problem:
+
+```
+. # # # . . . .  3
+# # . # . . . .  2 1
+. # # # . . # #  3 2
+. . # # . . # #  2 2
+. . # # # # # #  6
+# . # # # # # .  1 5
+# # # # # # . .  6
+. . . . # . . .  1
+. . . # # . . .  2
+1 3 1 7 5 3 4 3
+2 1 5 1
+```
+
+the pattern can be encoded (column-order) as:
+
+```
+COLUMN (zero-based indexing)
+| 0  |  1  |  2  |  3  | 4| 5| 6| 7|
+
+{1, 2, 0, 2, 0, 0, 0, 0, 4, 4, 2, 2}
+
+ ^  ^                          ^  ^
+ |  |                          |  +-- last block (size 3)
+ |  |                          +----- second to last block (size 4)
+ .  .                          .  .
+ .  .                          .  .
+ .  .                          .  .
+ |  +-------------------------------- second block (size 2)
+ +----------------------------------- first block (size 1)
+```
+
+where each number represents the distance of a block from the first **allowed** placing position. In total there are 12 blocks on 8 columns.
+
+The encoding *by column* is an arbitrary choice (adopted in the source code). The same pattern could be represented (*row-order*) as:
+
+```C++
+{1, 0, 0, 1, 1, 2, 1, 2, 0, 0, 0, 4, 3}
+```
+
+This time there are 13 blocks on 9 rows.
+
+Depending on the problem structure (i.e. number and type of the clues) one approach could be better than the other (from a performance point of view).
+
+Anyway it's always possible to:
+
+1. swap row and column clues
+2. solve the resulting problem
+3. transpose the solution matrix to get the solution of the original problem
+
+---
+
+
 
 [nonograms]: http://en.wikipedia.org/wiki/Nonogram
+[tomography]: https://en.wikipedia.org/wiki/Discrete_tomography
