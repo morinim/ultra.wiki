@@ -136,6 +136,44 @@ Anyway it's always possible to:
 
 ---
 
+In C++ we can write:
+
+```C++
+nonogram_problem np;
+
+// ...
+
+// A candidate solution is a sequence of `np.blocks()` integers in the
+// `[0, np.rows()[` interval.
+ga::problem prob(np.blocks(), {0, np.rows()});
+
+Note that the representation allows *invalid individuals*. Consider the following column:
+
+```
+.
+.
+.
+.
+1
+2
+```
+
+The only solution is `{0,0}`:
+
+```
+#
+.
+#
+#
+1
+2
+```
+
+but our representation also allows `{0,1}`, `{0,2}`, `{0,3}`, ... `{3,2}`, `{3,3}`.
+
+To "keep it simple" invalid integers can be mapped to a valid range (e.g. via the *modulo operator*) thus creating a separation between the genotype (the list of integers) and the phenotype (the real position of the blocks).
+
+This is very similar to the Grammatical Evolution scheme in which the objects the search algorithm operates on and what the fitness evaluation function interprets are distinct.
 
 
 [nonograms]: http://en.wikipedia.org/wiki/Nonogram
