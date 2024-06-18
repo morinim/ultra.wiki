@@ -174,7 +174,7 @@ but our representation also allows `{0,1}`, `{0,2}`, `{0,3}`, ... `{3,2}`, `{3,3
 
 To "keep it simple" invalid integers can be mapped to a valid range (e.g. via the *modulo operator*) thus creating a separation between the genotype (the list of integers) and the phenotype (the real position of the blocks).
 
-This is very similar to the Grammatical Evolution scheme in which the objects the search algorithm operates on and what the fitness evaluation function interprets are distinct.
+This is very similar to the [Grammatical Evolution][grammatical_evolution] scheme in which the objects the search algorithm operates on and what the fitness evaluation function interprets are distinct.
 
 ### Decoding the genotype
 
@@ -420,6 +420,7 @@ However, this approach can produce very large domains for certain variables (in 
 [csp]: https://en.wikipedia.org/wiki/Constraint_satisfaction_problem
 [example1]: https://github.com/morinim/ultra/blob/main/src/examples/nonogram/nonogram01.cc
 [example2]: https://github.com/morinim/ultra/blob/main/src/examples/nonogram/nonogram02.cc
+[grammatical_evolution]: https://en.wikipedia.org/wiki/Grammatical_evolution
 [nonograms]: https://en.wikipedia.org/wiki/Nonogram
 [stackoverflow]: https://stackoverflow.com/q/22966277/3235496
 [tomography]: https://en.wikipedia.org/wiki/Discrete_tomography
