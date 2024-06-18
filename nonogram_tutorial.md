@@ -188,7 +188,7 @@ For each block it calculates:
 
 - the first allowed starting position (`start`) which depends on the already placed blocks;
 - the number of allowed positions (`allowed`) considering the already placed and the remaining blocks;
-- where to place the current block (`placed`): `placed = start + encoded_distance % allowed`.
+- where to place the current block (`where_to_place`): `where_to_place = start + encoded_distance % allowed`.
 
 A simple example should help. Given the column
 
@@ -210,9 +210,9 @@ A simple example should help. Given the column
 and the `{1,7,6}` genome, the algorithm starts considering the position of the first block (`1`), supposing the remaining blocks placed "as far as possible":
 
 ```
-start   = 0
-allowed = 3
-placed  = 1  // start + 1 % allowed
+start          = 0
+allowed        = 3
+where_to_place = 1  // where_to_place = start + length_of_block % allowed = 0 + 1 % 3
 ```
 ```
 .  <-- start, allowed position
@@ -249,9 +249,9 @@ The first block is placed on the second cell:
 Now we have:
 
 ```
-start   = 3
-allowed = 3
-placed  = 4  // start + 7 % 3
+start          = 3
+allowed        = 3
+where_to_place = 4  // start + 7 % 3
 ```
 ```
 .
@@ -288,9 +288,9 @@ The second block is placed on the fourth cell:
 Note how the `%` operator is used to fix / map the genotype to a correct phenotype. For the last block:
 
 ```
-start   = 7
-allowed = 1
-placed  = 7  // 7 + 6 % 1
+start          = 7
+allowed        = 1
+where_to_place = 7  // 7 + 6 % 1
 ```
 ```
 .
