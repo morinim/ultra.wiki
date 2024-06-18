@@ -212,7 +212,7 @@ and the `{1,7,6}` genome, the algorithm starts considering the position of the f
 ```
 start          = 0
 allowed        = 3
-where_to_place = 1  // where_to_place = start + length_of_block % allowed = 0 + 1 % 3
+where_to_place = 1  // where_to_place = start + encoded_position_of_current_block % allowed = 0 + 1 % 3
 ```
 ```
 .  <-- start, allowed position
