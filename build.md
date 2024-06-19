@@ -21,7 +21,7 @@ cd ultra
 cmake -B build/ src/
 ```
 
-is enough. Take a look at [Platform specific details](#Platform_specific_details) for additional information.
+is enough. Take a look at [platform specific details](#platform-specific-details) for additional information.
 
 You're now ready to build using the underlying build system tool:
 
@@ -73,8 +73,7 @@ Visual Studio doesn't require special tricks. See the general instructions for s
 
 Now see the general instructions for setting up the build.
 
-
-## MinGW and CMake
+##### MinGW and CMake
 
 1. [Download][1] the full distribution (including `git`) of MinGW. Install MinGW in a non-system folder (e.g. `C:\MinGW\`).
 2. Download and install [CMake][2] (when asked select the checkbox to add CMake to the system path).
