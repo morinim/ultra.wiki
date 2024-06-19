@@ -63,19 +63,22 @@ Visual Studio doesn't require special tricks. See the general instructions for s
 
 1. [Install][3] the [Windows Subsystem for Linux][5]. Choose the Ubuntu distribution and install only the command-line.
 2. Update your WSL environment to make sure it's pointing to the latest catalog of software:
-   ```Shell
-    sudo apt update
-    sudo apt upgrade
-    ```
+   
+     ```Shell
+     sudo apt update
+     sudo apt upgrade
+     ```
 3. Install the developer tools:
-   ```Shell
-   sudo apt install build-essential g++
-   sudo apt install cmake
-   ```
+
+     ```Shell
+     sudo apt install build-essential g++
+     sudo apt install cmake
+     ```
 4. Clone Ultra:
-   ```Shell
-   git clone https://github.com/morinim/ultra.git
-   ```
+
+     ```Shell
+     git clone https://github.com/morinim/ultra.git
+     ```
 
 Now see the general instructions for setting up the build.
 
@@ -84,10 +87,12 @@ Now see the general instructions for setting up the build.
 1. [Download][1] the full distribution (including `git`) of MinGW. Install MinGW in a non-system folder (e.g. `C:\MinGW\`).
 2. Download and install [CMake][2] (when asked select the checkbox to add CMake to the system path).
 3. Run CMake:
-   ```PowerShell
-   cd C:\ultra
-   cmake -G "MinGW Makefiles" -B build/ src/
-   ```
+
+     ```PowerShell
+     cd C:\ultra
+     cmake -G "MinGW Makefiles" -B build/ src/
+     ```
+
      The default generator for Windows is set to `NMake`. The `"MinGW Makefiles"` generator produces makefiles that use `cmd.exe` as shell and don't require a Unix shell (see [cmake command line `-G` option][cmake_g]).
 
 Some additional information:
