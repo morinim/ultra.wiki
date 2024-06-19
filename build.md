@@ -68,15 +68,17 @@ Visual Studio doesn't require special tricks. See the general instructions for s
      sudo apt update
      sudo apt upgrade
      ```
+
 3. Install the developer tools:
 
      ```
      sudo apt install build-essential g++
      sudo apt install cmake
      ```
+
 4. Clone Ultra:
 
-     ```
+     ```Shell
      git clone https://github.com/morinim/ultra.git
      ```
 
