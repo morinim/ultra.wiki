@@ -39,7 +39,7 @@ The output files are stored in sub-directories of `build/` (out-of-source build)
 
 To suggest a specific compiler, you can write:
 
-```shell
+```Shell
 CXX=clang++ cmake -B build/ src/
 ```
 
@@ -64,19 +64,19 @@ Visual Studio doesn't require special tricks. See the general instructions for s
 1. [Install][3] the [Windows Subsystem for Linux][5]. Choose the Ubuntu distribution and install only the command-line.
 2. Update your WSL environment to make sure it's pointing to the latest catalog of software:
    
-     ```Shell
+     ```
      sudo apt update
      sudo apt upgrade
      ```
 3. Install the developer tools:
 
-     ```Shell
+     ```
      sudo apt install build-essential g++
      sudo apt install cmake
      ```
 4. Clone Ultra:
 
-     ```Shell
+     ```
      git clone https://github.com/morinim/ultra.git
      ```
 
@@ -88,7 +88,7 @@ Now see the general instructions for setting up the build.
 2. Download and install [CMake][2] (when asked select the checkbox to add CMake to the system path).
 3. Run CMake:
 
-     ```PowerShell
+     ```
      cd C:\ultra
      cmake -G "MinGW Makefiles" -B build/ src/
      ```
