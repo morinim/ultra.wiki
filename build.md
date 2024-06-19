@@ -21,7 +21,7 @@ cd ultra
 cmake -B build/ src/
 ```
 
-is enough. Take a look at the end of the guide for platform specific details.
+is enough. Take a look at [Platform specific details](#Platform_specific_details) for additional information.
 
 You're now ready to build using the underlying build system tool:
 
