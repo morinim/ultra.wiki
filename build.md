@@ -23,7 +23,7 @@ cmake -B build/ src/
 
 is enough. Take a look at [platform specific details](#platform-specific-details) for additional information.
 
-You're now ready to build using the underlying build system tool:
+You're now ready to build using the underlying system tool:
 
 - everything: `cmake --build build/`
 - kernel library (`libultra.a`): `cmake --build build/ --target ultra`
