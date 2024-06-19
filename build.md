@@ -37,6 +37,12 @@ The output files are stored in sub-directories of `build/` (out-of-source build)
 
 ### Unix
 
+To suggest a specific compiler, you can write:
+
+```shell
+CXX=clang++ cmake -B build/ src/
+```
+
 ### Windows
 
 #### Prerequisites
