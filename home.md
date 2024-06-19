@@ -27,6 +27,7 @@ Be sure to read the [contributing] guide before opening a pull request.
 
 [anatomy]: anatomy
 [API]: https://morinim.github.io/ultra/
+[build]: build
 [coding_style]: coding_style
 [contributing]: https://github.com/morinim/ultra/blob/main/CONTRIBUTING.md
 [dataframe]: dataframe
