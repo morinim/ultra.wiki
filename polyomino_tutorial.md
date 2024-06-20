@@ -400,7 +400,7 @@ With this change the fitness function becomes more informative and almost correc
 
 Last but not least we observe that identifying when a restart is appropriate is a difficult task. It happens that the evolution get caught in a local optimum (near the absolute optimum) and a sequence of mutations could be enough to move on. Unfortunately also local optima far from the absolute one(s) are frequent (and they're without hope).
 
-In this situation ALPS meta-heuristics helps to avoid premature convergence (see [[2]](https://github.com/morinim/ultra/wiki/bibliography#2)).
+In this situation ALPS meta-heuristics helps to avoid premature convergence (see [9]).
 
 (the source code of the improved example is contained in the [examples/polyomino02.cc][polyomino02] file)
 
@@ -412,6 +412,8 @@ There are better approaches and further improvements (e.g. see the [original que
 
 Anyway the last example proposed finds a solution almost always (often in a short time) and GAs prove themselves a general, viable path especially when previous knowledge isn't available.
 
+
+[9]: https://github.com/morinim/ultra/wiki/bibliography#9
 [polyomino]: https://en.wikipedia.org/wiki/Polyomino
 [polyomino00]: https://github.com/morinim/ultra/blob/main/src/examples/polyomino/polyomino00.cc
 [polyomino01]: https://github.com/morinim/ultra/blob/main/src/examples/polyomino/polyomino01.cc
