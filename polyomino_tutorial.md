@@ -12,15 +12,15 @@ The puzzle in the picture comes from a [Stackoverflow's question][stackoverflow]
 
 A **polyomino** is a simply connected tile obtained by gluing together rookwise connected unit squares.
 
-<img src="img/polyomino01.png" width="400" alt="Examples of polyomino" />
+<img src="img/polyomino01.png" width="400" alt="Examples of polyominoes" />
 
 ---
 
 A **tiling** of a region by a set of polyominoes is a partition of the region into images of the tiles by isometries.
 
-<img src="img/polyomino02.png" width="200" alt="Examples of tiling" />
+<img src="img/polyomino02.png" width="200" alt="Examples of tilings" />
 
-A **tiling by transposition** is a tiling where isometries are restricted to translations.
+A **tiling by translation** is a tiling where isometries are restricted to translations.
 
 ---
 
@@ -30,15 +30,15 @@ A **tiling by transposition** is a tiling where isometries are restricted to tra
 
 <img src="img/polyomino.jpg" width="200" alt="Solving polyomino puzzle via genetic algorithms" />
 
-Our reference puzzle has `13` polyominoes (which can be rotated and reflected) and a 8x8 board.
+Our reference puzzle has 13 polyominoes (which can be rotated and reflected) and a 8x8 board.
 
-In this case the classical binary encoding is quite straight. A piece can be:
+In this case, the classical binary encoding is quite straightforward. A piece can be:
 
 - the original way or flipped left-right (1 bit);
 - rotated counterclockwise by 0 (i.e. none), 90, 180 or 270 degrees (2 bits);
 - at position `(x, y)`, where `x` and `y` go from `0` to `7` (3 bits for each coordinate).
 
-It sums up to 9 bits for a piece. Because we have 13 pieces, a total of `117` bits is required.
+This sums up to 9 bits for a piece. Because we have 13 pieces, a total of 117 bits is required.
 
 ```
       ***           ***
@@ -83,20 +83,20 @@ The model is simple but there are some questionable aspects:
 
 2. Considering the full range of coordinates (`[0;7] x [0;7]`) for every piece is too much (and somewhat misleading for fitness evaluation).
 
-We can make up for these issues by:
+We can address these issues by:
 
 - enumerating the valid configurations of a single piece;
 - giving up the binary encoding (which doesn't offer any advantage) and using a vector of shapes.
 
 ## Start coding
 
-A **piece** as well as a **piece-on-board** or a **full configuration** of the board can be represented using integer matrices:
+A **piece**, a **piece-on-board**, or a **full configuration** of the board can be represented using integer matrices:
 
 ```C++
 using shape = ultra::matrix<int>;
 ```
 
-For instance (*piece*):
+For instance, a *piece* can be represented as:
 
 ```C++
 // `0` marks an empty square
@@ -113,7 +113,7 @@ shape t_tetromino = { {'T', 'T', 'T'},
 
 (using different characters/values allows piece recognition when pieces are placed side by side on the board).
 
-The same piece at `(2, 2)` is (*piece-on-board*):
+The same piece at `(2, 2)` can be represented as a *piece-on-board*:
 
 ```C++
 { {0, 0,  0 ,  0 ,  0 , 0  0, 0},
@@ -127,7 +127,7 @@ The same piece at `(2, 2)` is (*piece-on-board*):
 ```
 
 
-The configuration in the first picture could be expressed as (*full configuration*):
+The configuration in the first picture could be expressed as a *full configuration*:
 
 ```C++
 shape solution = { {'T', 'T', 'T', 'C', 'C', 'C', 'Q', 'Q'},
@@ -140,7 +140,7 @@ shape solution = { {'T', 'T', 'T', 'C', 'C', 'C', 'Q', 'Q'},
                    {'R', 'R', 'R', '>', 't', 't', 't', 't'} };
 ```
 
-The code for the enumeration of valid configurations is:
+The code for enumerating valid configurations is:
 
 ```C++
 
@@ -187,7 +187,7 @@ piece_masks[i][j] = /* j-th configuration of the i-th piece */
 
 This setup reduces the search space from $2^{117}$ to about $6.19E28 ≈ 2^{96}$ elements.
 
-### GAs related coding
+### Genetic Algoritms (GA) related coding
 
 The `for` loop defines the chromosome format:
 
@@ -210,7 +210,7 @@ Graphically:
 [ integer in range R0 | integer in range R1 | ... | integer in range R12 ]
 ```
 
-The other essential element of a GA is the fitness function:
+The other essential element of a GA is the fitness function, which simply counts the non-empty locations:
 
 ```C++
 auto f = [](const ga::individual &ind)
@@ -228,9 +228,7 @@ auto f = [](const ga::individual &ind)
 };
 ```
 
-which simply counts the non-empty locations.
-
-Finally, to start the search:
+Finally, to start the search, use the following code:
 
 ```C++
 ga::search search(prob, f);
@@ -318,7 +316,7 @@ It's a legal but illogical placement. Given our set of pieces, every surrounded 
 
 Excluding this kind of placement, we obtain a smaller `piece_masks` data structure and a slightly smaller search space of $2.86E28 ≈ 2^{95}$ elements.
 
-Even so, after many hours, the best result obtained is a board with 57 locations filled (a blind brute force search is even worse). The basic GAs-based example reaches a better configuration (62 filled locations) in a few seconds. 
+Even so, after many hours, the best result obtained is a board with 57 locations filled (a blind brute force search is even worse). The basic GA-based example reaches a better configuration (62 filled locations) in a few seconds. 
 
 The source code of this test is contained in the [examples/polyomino00.cc][polyomino00] file.
 
@@ -326,7 +324,7 @@ There are two new functions: `circled` checks if a location/square is surrounded
 
 ## Improving the search
 
-Of course the "circled location" trick can be embedded in the GAs code. Clearly it's a just a small improvement.
+Of course the "circled location" trick can be embedded in the GA code. Clearly it's a just a small improvement.
 
 We could look for circled locations not only during the initial enumeration, but even during the evolution. The "circled location" can be used as a effective heuristics:
 
@@ -358,7 +356,7 @@ Other equally valid options are:
     return filled - n_circled;
     ```
 
-Indeed we're improving but a lot of (long) runs are required to find a solution. This kind of combinatorial problem can be very hard to solve with GAs (because of the many local optima).
+Indeed we're improving but a lot of (long) runs are required to find a solution. This kind of combinatorial problem can be very hard to solve with GA (because of the many local optima).
 
 All right, we still have a few tricks up our sleeve.
 
@@ -419,11 +417,11 @@ In this situation ALPS meta-heuristics helps to avoid premature convergence (see
 
 ## Conclusion
 
-GAs aren't the most appropriate tool for this kind of puzzle. GAs tend to produce good but sub-optimal solutions and this behaviour is acceptable only for some combinatorial optimization problems.
+GA aren't the most appropriate tool for this kind of puzzle. GA tend to produce good but sub-optimal solutions and this behaviour is acceptable only for some combinatorial optimization problems.
 
 There are better approaches and further improvements (e.g. see the [original question on Stackoverflow][stackoverflow] and @TodorBalabanov's answer).
 
-Anyway the last example proposed finds a solution almost always (often in a short time) and GAs prove themselves a general, viable path especially when previous knowledge isn't available.
+Anyway the last example proposed finds a solution almost always (often in a short time) and GA prove themselves a general, viable path especially when previous knowledge isn't available.
 
 
 [9]: https://github.com/morinim/ultra/wiki/bibliography#9
