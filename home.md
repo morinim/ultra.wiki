@@ -13,7 +13,7 @@ Be sure to read the [contributing] guide before opening a pull request.
 | ❔ [FAQ]                        | 🔧 [Build][build]             | ⌨ [Coding style][coding_style]  |
 | 🗱 [Features][features]         | 📚 [Tutorials][tutorials]     | [Development cycle][dev_cycle] |
 | 🚀 [Contributing][contributing] | 🔬 [Anatomy of Ultra][anatomy] | [Miscellaneous][misc]          |
-|                                 | [API]                         |                                |
+|                                 | ⎔ [API]                       |                                |
 
 
 ## Hot topics
