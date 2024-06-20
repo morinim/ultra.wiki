@@ -185,7 +185,7 @@ There are two interesting points:
 piece_masks[i][j] = /* j-th configuration of the i-th piece */ 
 ```
 
-This setup reduces the search space from $2^117$ to about $6.19E28 ≈ 2^96$ elements.
+This setup reduces the search space from $2^{117}$ to about $6.19E28 ≈ 2^{96}$ elements.
 
 ### GAs related coding
 
@@ -303,7 +303,7 @@ Only a small improvement has been introduced. Consider the following situation:
 
 It's a legal but illogical placement. Given our set of pieces, every surrounded single square cannot be filled. Every time we place a piece in such a way, we're giving away our winning chances.  
 
-Excluding this kind of placement, we obtain a smaller `piece_masks` data structure and a slightly smaller search space of $2.86E28 ≈ 2^95$ elements.
+Excluding this kind of placement, we obtain a smaller `piece_masks` data structure and a slightly smaller search space of $2.86E28 ≈ 2^{95}$ elements.
 
 Even so, after many hours, the best result obtained is a board with 57 locations filled (a blind brute force search is even worse). The basic GAs-based example reaches a better configuration (62 filled locations) in a few seconds. 
 
