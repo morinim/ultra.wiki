@@ -66,20 +66,20 @@ The model is simple but there are some questionable aspects:
    >
    > (Genetic Algorithms - David E. Goldberg - chapter about Codings)
 
-   Unfortunately, the same configuration can be expressed in multiple ways. E.g.
+     Unfortunately, the same configuration can be expressed in multiple ways. E.g.
 
-   ```
-   PIECE   EQUIVALENT CODINGS
+     ```
+     PIECE   EQUIVALENT CODINGS
 
-   ***     0 00 ... ...
-    *      1 00 ... ...
+     ***     0 00 ... ...
+      *      1 00 ... ...
 
-   ---
+     ---
 
-   **      0 00 ... ...
-   *       1 10 ... ...
-   **
-   ```
+     **      0 00 ... ...
+     *       1 10 ... ...
+     **
+     ```
 
 2. Considering the full range of coordinates (`[0;7] x [0;7]`) for every piece is too much (and somewhat misleading for fitness evaluation).
 
