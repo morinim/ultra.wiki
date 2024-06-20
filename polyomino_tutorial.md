@@ -243,6 +243,19 @@ How does it work?
 
 ```
 ...
+   0.000       0:           50                    
+   0.001       1:           52                    
+   0.002       2:           53                    
+   0.003       3:           54                    
+   0.005       5:           55                    
+   0.006       7:           56                    
+   0.009      10:           57                    
+   0.015      15:           58                    
+   0.019      18:           59                    
+   0.025      21:           60                    
+   0.086      43:           61                    
+   0.139      56:           62                    
+[INFO] Evolution completed at generation: 1002. Elapsed time: 6.494
 Run 9 TRAINING. Fitness: 62
 
 Best result:
