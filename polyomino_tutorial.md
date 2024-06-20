@@ -401,7 +401,7 @@ auto f = [](const ga::individual &ind)
   double filled(std::ranges::count_if(board,
                                       [](auto v) { return v != 0; }));
 
-  return {filled - n_circled};
+  return filled - n_circled;
 };
 ```
 
