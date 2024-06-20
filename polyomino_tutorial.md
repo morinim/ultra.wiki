@@ -355,7 +355,7 @@ Other equally valid options are:
 - Combine the values
 
     ```C++
-    return {filled + n_circled};
+    return filled - n_circled;
     ```
 
 Indeed we're improving but a lot of (long) runs are required to find a solution. This kind of combinatorial problem can be very hard to solve with GAs (because of the many local optima).
