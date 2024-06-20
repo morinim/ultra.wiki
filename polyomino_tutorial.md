@@ -84,6 +84,7 @@ The model is simple but there are some questionable aspects:
 2. Considering the full range of coordinates (`[0;7] x [0;7]`) for every piece is too much (and somewhat misleading for fitness evaluation).
 
 We can make up for these issues by:
+
 - enumerating the valid configurations of a single piece;
 - giving up the binary encoding (which doesn't offer any advantage) and using a vector of shapes.
 
@@ -92,7 +93,7 @@ We can make up for these issues by:
 A **piece** as well as a **piece-on-board** or a **full configuration** of the board can be represented using integer matrices:
 
 ```C++
-using shape = vita::matrix<int>;
+using shape = ultra::matrix<int>;
 ```
 
 For instance (*piece*):
@@ -159,8 +160,8 @@ std::size_t add_piece_variants(const shape &piece)
       for (unsigned y(0); y < board_height; ++y)
         for (unsigned x(0); x < board_width; ++x)
         {
-          shape flipped(reflection ? vita::fliplr(piece) : piece);
-          shape flip_rot(vita::rot90(flipped, rotation));
+          shape flipped(reflection ? ultra::fliplr(piece) : piece);
+          shape flip_rot(ultra::rot90(flipped, rotation));
 
           shape piece_on_board(put(flip_rot, y, x));
           if (piece_on_board != empty)
@@ -174,6 +175,7 @@ std::size_t add_piece_variants(const shape &piece)
 ```
 
 There are two interesting points:
+
 - configurations are initially inserted in a set (`std::set<shape> ms`) and then in the final data structure (`piece_masks`). The set filters out duplicates;
 - the `put` function tries to place a piece on the board at position `(y, x)`. If parts of the piece lie out of the frame (`put` returns `empty`), the placement is not considered.
 
@@ -183,21 +185,21 @@ There are two interesting points:
 piece_masks[i][j] = /* j-th configuration of the i-th piece */ 
 ```
 
-This setup reduces the search space from `2^117` to about `6.19E28 ≈ 2^96` elements.
+This setup reduces the search space from $2^117$ to about $6.19E28 ≈ 2^96$ elements.
 
 ### GAs related coding
 
 The `for` loop defines the chromosome format:
 
 ```C++
-  ga_problem prob;
-  prob.env.individuals = 500;
-  prob.env.generations = 1000;
+ga::problem prob;
+prob.params.population.individuals =  500;
+prob.params.evolution.generations  = 1000;
 
-  // The chromosome is a sequence of bounded integers (indices) used to access
-  // the `piece_masks` data structure.
-  for (const auto &piece : piece_masks)
-    prob.insert( range(0, piece.size()) );
+// The chromosome is a sequence of bounded integers (indices) used to access
+// the `piece_masks` data structure.
+for (const auto &piece : piece_masks)
+  prob.insert( interval(0, piece.size()) );
 ```
 
 Graphically:
@@ -211,18 +213,18 @@ Graphically:
 The other essential element of a GA is the fitness function:
 
 ```C++
-auto f = [](const i_ga &ind) -> fitness_t
+auto f = [](const ga::individual &ind)
 {
   shape board(board_height, board_width);
 
-  for (std::size_t i(0); i < ind.size(); ++i)
+  for (std::size_t i(0); i < ind.parameters(); ++i)
     board += piece_masks[i][ind[i]];
 
   // Number of non-empty squares.
-  double filled(std::count_if(board.begin(), board.end(),
-                              [](unsigned v) { return v != 0; }));
+  double filled(std::ranges::count_if(board,
+                                      [](auto v) { return v != 0; }));
 
-  return {filled};
+  return filled;
 };
 ```
 
@@ -231,7 +233,7 @@ which simply counts the non-empty locations.
 Finally, to start the search:
 
 ```C++
-ga_search<decltype(f)> search(prob, f);
+ga::search search(prob, f);
 auto result = search.run(10);
 ```
 
@@ -241,38 +243,19 @@ How does it work?
 
 ```
 ...
-Run 9.     0 (  0%): fitness (39)
-Run 9.     0 (  0%): fitness (40)
-Run 9.     0 (  1%): fitness (41)
-Run 9.     0 (  3%): fitness (43)
-Run 9.     0 (  5%): fitness (47)
-Run 9.     0 ( 46%): fitness (48)
-Run 9.     0 ( 85%): fitness (50)
-Run 9.     1 ( 18%): fitness (51)
-Run 9.     3 ( 34%): fitness (52)
-Run 9.     4 ( 98%): fitness (53)
-Run 9.     5 ( 88%): fitness (54)
-Run 9.     7 ( 51%): fitness (55)
-Run 9.     9 ( 81%): fitness (56)
-Run 9.    13 ( 36%): fitness (57)
-Run 9.    20 ( 99%): fitness (58)
-Run 9.    38 ( 11%): fitness (59)
-Run 9.    42 (  4%): fitness (61)
-Run 9.    58 ( 23%): fitness (62)
-[INFO] Elapsed time: 2.674s
-[INFO] Training fitness: (62)
+Run 9 TRAINING. Fitness: 62
 
 Best result:
-154 149 47 22 147 65 89 103 3 141 78 71 15
-  fitness (62)
-J C C A B B L L
-J C C A A B L L
-J J J A B B + L
-G G F F H E E E
-D G + F H H K E
-D D D F F H K .
-D M D . I H K K
-M M M M I I I I
+150 48 21 61 43 0 84 8 181 131 26 83 123
+  fitness 62
+L L L J A D D D
+L L L J A A D .
+I + J J A D D D
+I G M M M M C C
+I G G B M B C C
+I E G B B B K F
+E E E H H F + F
+E H H H . F K K
 ```
 
 Seems good, but
@@ -280,7 +263,7 @@ Seems good, but
 - how to be sure? 
 - can it be improved?
 
-(the full source code of the example is contained in the [examples/polyomino01.cc](https://github.com/morinim/vita/blob/master/src/examples/polyomino01.cc) file)
+(the full source code of the example is contained in the [examples/polyomino01.cc][polyomino01] file)
 
 ## Random search
 
@@ -296,11 +279,11 @@ void random_put(const shape &base)
     shape board(base);
 
     for (const auto &piece : piece_masks)
-      board += vita::random::element(piece);
+      board += ultra::random::element(piece);
 
     // Number of non-empty squares.
-    int filled(std::count_if(board.begin(), board.end(),
-                             [](unsigned v) { return v != 0; }));
+    int filled(std::ranges::count_if(board,
+                                     [](auto v) { return v != 0; }));
 
     if (filled > max)
     {
@@ -320,11 +303,11 @@ Only a small improvement has been introduced. Consider the following situation:
 
 It's a legal but illogical placement. Given our set of pieces, every surrounded single square cannot be filled. Every time we place a piece in such a way, we're giving away our winning chances.  
 
-Excluding this kind of placement, we obtain a smaller `piece_masks` data structure and a slightly smaller search space of `2.86E28 ≈ 2^95` elements.
+Excluding this kind of placement, we obtain a smaller `piece_masks` data structure and a slightly smaller search space of $2.86E28 ≈ 2^95$ elements.
 
-Even so, after many hours (Xeon E3-1230v3), the best result obtained is a board with 57 locations filled (a blind brute force search is even worse). The basic GAs-based example reaches a better configuration (62 filled locations) in a few seconds. 
+Even so, after many hours, the best result obtained is a board with 57 locations filled (a blind brute force search is even worse). The basic GAs-based example reaches a better configuration (62 filled locations) in a few seconds. 
 
-The source code of this test is contained in the [examples/polyomino00.cc](https://github.com/morinim/vita/blob/master/src/examples/polyomino00.cc) file.
+The source code of this test is contained in the [examples/polyomino00.cc][polyomino00] file.
 
 There are two new functions: `circled` checks if a location/square is surrounded (locations at North, South, East and West are occupied or out of the frame), while the `circled_zero` counts how many surrounded empty locations are present on the board.
 
@@ -338,8 +321,8 @@ We could look for circled locations not only during the initial enumeration, but
 auto n_circled(static_cast<double>(circled_zero(board)));
 
 // Number of non-empty squares.
-double filled(std::count_if(board.begin(), board.end(),
-                            [](unsigned v) { return v != 0; }));
+double filled(std::ranges::count_if(board,
+                                    [](auto v) { return v != 0; }));
 
 return {-n_circled, filled};
 ```
@@ -350,15 +333,17 @@ Other equally valid options are:
 
 - Invert the terms
 
-  ```C++
-  return {filled, -n_circled};
-  ```
-  (strangely works well);
+    ```C++
+    return {filled, -n_circled};
+    ```
+
+    (strangely works well);
+
 - Combine the values
 
-  ```C++
-  return {filled + n_circled};
-  ```
+    ```C++
+    return {filled + n_circled};
+    ```
 
 Indeed we're improving but a lot of (long) runs are required to find a solution. This kind of combinatorial problem can be very hard to solve with GAs (because of the many local optima).
 
@@ -386,7 +371,7 @@ The fitness function prefers an illegal variant (placing the rectangle with a pa
 The fitness function is misleading: an illegal position shouldn't be scored more than a legal one. It's not a difficult change to code:
 
 ```C++
-auto f = [](const i_ga &ind) -> fitness_t
+auto f = [](const ga::individual &ind)
 {
   shape board(board_height, board_width);
 
@@ -400,8 +385,8 @@ auto f = [](const i_ga &ind) -> fitness_t
 
   auto n_circled(static_cast<double>(circled_zero(board)));
 
-  double filled(std::count_if(board.begin(), board.end(),
-                              [](unsigned v) { return v != 0; }));
+  double filled(std::ranges::count_if(board,
+                                      [](auto v) { return v != 0; }));
 
   return {filled - n_circled};
 };
@@ -415,9 +400,9 @@ With this change the fitness function becomes more informative and almost correc
 
 Last but not least we observe that identifying when a restart is appropriate is a difficult task. It happens that the evolution get caught in a local optimum (near the absolute optimum) and a sequence of mutations could be enough to move on. Unfortunately also local optima far from the absolute one(s) are frequent (and they're without hope).
 
-In this situation ALPS meta-heuristics helps to avoid premature convergence (see [[2]](https://github.com/morinim/vita/wiki/bibliography#2)).
+In this situation ALPS meta-heuristics helps to avoid premature convergence (see [[2]](https://github.com/morinim/ultra/wiki/bibliography#2)).
 
-(the source code of the improved example is contained in the [examples/polyomino02.cc](https://github.com/morinim/vita/blob/master/src/examples/polyomino02.cc) file)
+(the source code of the improved example is contained in the [examples/polyomino02.cc][polyomino02] file)
 
 ## Conclusion
 
@@ -428,4 +413,7 @@ There are better approaches and further improvements (e.g. see the [original que
 Anyway the last example proposed finds a solution almost always (often in a short time) and GAs prove themselves a general, viable path especially when previous knowledge isn't available.
 
 [polyomino]: https://en.wikipedia.org/wiki/Polyomino
+[polyomino00]: https://github.com/morinim/ultra/blob/main/src/examples/polyomino/polyomino00.cc
+[polyomino01]: https://github.com/morinim/ultra/blob/main/src/examples/polyomino/polyomino01.cc
+[polyomino02]: https://github.com/morinim/ultra/blob/main/src/examples/polyomino/polyomino02.cc
 [stackoverflow]: https://stackoverflow.com/q/47858717/3235496
