@@ -22,7 +22,7 @@ The global population is implemented in the [`layered_population`][layered_popul
 - upper layers contain progressively older individuals;
 - the last layer contains the oldest individual (without an age limit).
 
-In contrast, the standard [evolutionary strategy][evolutionary_strategy] treats each layer in the same way.
+In contrast, the standard [`evolutionary strategy`][evolutionary_strategy] treats each layer in the same way.
 
 Regardless of the evolutionary strategy, layers / subgroups are evolved in parallel. Possible interactions among layers depend on the strategy. For example, using the *standard evolutionary strategy* and the *differential evolutionary strategy*, there is no direct interaction; with ALPS the `i`-th layer may sometimes access the `i-1`-th layer for selection / recombination and upper layers for replacement.
 
@@ -32,7 +32,7 @@ The `linear_population` class contains a mutex (```[[nodiscard]] auto &mutex() c
 [3]: bibliography#3
 [9]: bibliography#9
 [default_population]: img/default_population.svg
-[evolutionary_strategy]: https://github.com/morinim/ultra/blob/main/src/kernel/evolutionary_strategy.h
+[evolutionary_strategy]: https://github.com/morinim/ultra/blob/main/src/kernel/evolution_strategy.h
 [layer_trivial_geography]: img/trivial_geography_scheme.svg
 [layered_population]: https://github.com/morinim/ultra/blob/main/src/kernel/layered_population.h
 [linear_population]: https://github.com/morinim/ultra/blob/main/src/kernel/linear_population.h
