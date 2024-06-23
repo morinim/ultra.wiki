@@ -2,13 +2,13 @@
 
 ---
 
-**Abstract**. *This paper presents an extended specification for Ultra evolutionary framework. Architectural choices will be detailed and their conceptual significance underlined. Implementation detail will be discussed.*
+**Abstract**: *this paper presents an extended specification for the Ultra evolutionary framework. Architectural choices will be detailed and their conceptual significance underlined. Implementation details will be discussed.*
 
 ---
 
 # Logical view
 
-Ultra implements an object oriented layered architecture, built on the base of five classes:
+Ultra implements an object-oriented layered architecture, built on the base of five classes:
 
 - `basic_search` and `evolution`;
 - `problem`;
@@ -26,7 +26,7 @@ ultra::basic_search<a_given_evolutionary_strategy> s(a_problem_instance, a_fitne
 s.run();
 ```
 
-The `basic_search` class allows the selection of the evolutionary strategy to be used during evolution and offers a similar interface for all type of searches. Often users can take up the `ultra::search`, the instantiation of `ultra::basic_search` a good, general evolutionary strategy:
+The `basic_search` class allows the selection of the evolutionary strategy to be used during evolution and offers a similar interface for all type of searches. Often, users can take up the `ultra::search`, the instantiation of `ultra::basic_search`, which provides a good, general evolutionary strategy:
 
 ```C++
 ultra::search s(a_problem_instance, a_fitness_function);
@@ -35,7 +35,7 @@ s.run();
 
 There are various specializations of the `ultra::basic_search` for different tasks (`de::search` for Differential Evolution, `ga::search` for Genetic Algorithms and `src::search` for Symbolic Regression and Classification).
 
-Whatever the search class, it uses `ultra::problem` to access parameters/constraints of the problem to be tackled.
+Whatever the search class, it uses `ultra::problem` to access the parameters and constraints of the problem to be tackled.
 
 Being an evolutionary framework, Ultra performs its work with the help of the `ultra::evolution` and `ultra::population` classes.
 
@@ -44,13 +44,13 @@ Being an evolutionary framework, Ultra performs its work with the help of the `u
 
 ![Default population: layered structure][default_population]
 
-The default population is organized in multiple subgroups / layers. In the picture each subgroup is represented as a *torus* to mark the fact that many evolutionary strategies may use a [Trivial Geography scheme][3] in which individuals are viewed as having a 1-dimensional spatial structure, actually a circle, as we consider the first and last locations to be adjacent; the production of an individual for location `i` is permitted to involve only parents from `i`'s local neighborhood.
+The default population is organized in multiple subgroups or layers. In the picture, each subgroup is represented as a *torus* to mark the fact that many evolutionary strategies may use a [Trivial Geography scheme][3], where individuals are viewed as having a 1-dimensional spatial structure, essentially a circle, considering the first and last locations to be adjacent. The production of an individual for location `i` is permitted to involve only parents from `i`'s local neighborhood.
 
 ![A subgroup/layer with trivial geography scheme][layer_trivial_geography]
 
 This is not fixed and can be turned off by setting the parameter `parameters::population::mate_zone` to a large enough value. Each layer is implemented in the [`linear_population`][linear_population] class.
 
-The global population is implemented in the [`layered_population`][layered_population] class. The first and the last layer are highlighted in different colors because some algorithms handle them in a specific manner. Notably the ALPS algorithm segregates individuals based on their ages:
+The global population is implemented in the [`layered_population`][layered_population] class. The first and the last layer are highlighted in different colors because some algorithms handle them in a specific manner. Notably, the ALPS algorithm segregates individuals based on their ages:
 
 - the first layer contains the youngest individuals;
 - upper layers contain progressively older individuals;
@@ -58,7 +58,7 @@ The global population is implemented in the [`layered_population`][layered_popul
 
 In contrast, the standard [`evolutionary strategy`][evolutionary_strategy] treats each layer in the same way.
 
-Regardless of the evolutionary strategy, layers / subgroups are evolved in parallel. Possible interactions among layers depend on the strategy. For example, using the *standard evolutionary strategy* and the *differential evolutionary strategy*, there is no direct interaction; with ALPS the `i`-th layer may sometimes access the `i-1`-th layer for selection / recombination and upper layers for replacement.
+Regardless of the evolutionary strategy, layers or subgroups **are evolved in parallel**. Possible interactions among layers depend on the strategy. For example, using the *standard evolutionary strategy* and the *differential evolutionary strategy*, there is no direct interaction; with ALPS the `i`-th layer may sometimes access the `i-1`-th layer for selection / recombination and upper layers for replacement.
 
 The `linear_population` class contains a mutex (```[[nodiscard]] auto &mutex() const```) that the user must use to coordinate accesses in a multi-threaded environment.
 
