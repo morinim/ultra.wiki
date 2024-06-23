@@ -6,6 +6,18 @@
 
 ---
 
+# Logical view
+
+Vita implements an object oriented layered architecture, built on the base of five classes:
+
+- `basic_search` and `evolution`;
+- `problem`;
+- `layered_population`;
+- `parameters`.
+
+![UML very high level logical view][uml01]
+
+
 # Population
 
 ![Default population: layered structure][default_population]
@@ -36,3 +48,4 @@ The `linear_population` class contains a mutex (```[[nodiscard]] auto &mutex() c
 [layer_trivial_geography]: img/trivial_geography_scheme.svg
 [layered_population]: https://github.com/morinim/ultra/blob/main/src/kernel/layered_population.h
 [linear_population]: https://github.com/morinim/ultra/blob/main/src/kernel/linear_population.h
+[uml01]: img/uml_lv_01.png
