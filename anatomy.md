@@ -8,7 +8,7 @@
 
 # Logical view
 
-Vita implements an object oriented layered architecture, built on the base of five classes:
+Ultra implements an object oriented layered architecture, built on the base of five classes:
 
 - `basic_search` and `evolution`;
 - `problem`;
@@ -16,6 +16,28 @@ Vita implements an object oriented layered architecture, built on the base of fi
 - `parameters`.
 
 ![UML very high level logical view][uml01]
+
+The goal of a layered architecture is to neatly divide base concepts, such as the internal structure of individuals, from higher level concepts, more directly relating to the evolutionary method.
+
+This is the skeleton of a program using the Ultra framework:
+
+```C++
+ultra::basic_search<a_given_evolutionary_strategy> s(a_problem_instance, a_fitness_function);
+s.run();
+```
+
+The `basic_search` class allows the selection of the evolutionary strategy to be used during evolution and offers a similar interface for all type of searches. Often users can take up the `ultra::search`, the instantiation of `ultra::basic_search` a good, general evolutionary strategy:
+
+```C++
+ultra::search s(a_problem_instance, a_fitness_function);
+s.run();
+```
+
+There are various specializations of the `ultra::basic_search` for different tasks (`de::search` for Differential Evolution, `ga::search` for Genetic Algorithms and `src::search` for Symbolic Regression and Classification).
+
+Whatever the search class, it uses `ultra::problem` to access parameters/constraints of the problem to be tackled.
+
+Being an evolutionary framework, Ultra performs its work with the help of the `ultra::evolution` and `ultra::population` classes.
 
 
 # Population
