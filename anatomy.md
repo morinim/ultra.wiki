@@ -26,6 +26,8 @@ On the contrary the standard [evolutionary strategy][evolutionary_strategy] thre
 
 Regardless of the evolutionary strategy, layers / subgroups are evolved in parallel. Possible interactions among layers depends on the strategy, e.g. using the standard evolutionary strategy and the differential evolution strategy there isn't any direct interaction; with ALPS the `i`-th layer may sometimes access the `i-1`-th layer for selection / recombination and upper layers for replacement.
 
+The `linear_population` class contains a mutex (```[[nodiscard]] auto &mutex() const;```) that the user must use to coordinate accesses in a multi-thread environment.
+
 
 [3]: bibliography#3
 [9]: bibliography#9
