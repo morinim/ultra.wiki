@@ -7,7 +7,7 @@ Yes, it's possible using a team.
 # (Not so) toy problem
 
 $$
-\begin{pmatrix}a1 \cr a2 \\\ \vdots \\\ a_N\end{pmatrix}
+\begin{pmatrix}a1 \cr a2 \cr \vdots \cr a_N\end{pmatrix}
 $$
 
 
