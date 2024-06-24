@@ -7,7 +7,7 @@ Yes, it's possible using a team.
 # (Not so) toy problem
 
 $$
-model[i] = \sum^{N}_{j=0} b_{ij} \cdot f_j(c)
+model[i] = \sum_{j=0}^{N} b_{ij} \cdot f_j(c)
 $$
 
 $$
