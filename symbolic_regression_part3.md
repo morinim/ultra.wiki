@@ -2,7 +2,7 @@
 
 A custom evaluator is nice but not enough. What I really need is a way to evolve multiple programs at the same time and then apply my evaluator. Can it be done?
 
-Yes, it's possible using a team.
+Yes, it's possible using a [team].
 
 # (Not so) toy problem
 
@@ -58,7 +58,7 @@ using candidate_solution = ultra::gp::team<ultra::gp::individual>;
 }
 ```
 
-The `candidate_solution` is a [team][team] of individuals/programs. The members of a team are always selected, evaluated and varied simultaneously, so they undergo a co-evolutionary process.
+The `candidate_solution` is a team of individuals/programs. The members of a team are always selected, evaluated and varied simultaneously, so they undergo a co-evolutionary process.
 
 A line by line description of the evaluation process follows:
 
