@@ -1,4 +1,4 @@
-# Symbolic regression - Custom evaluator and teams
+# Symbolic Regression - Custom Evaluator and Teams
 
 A custom evaluator is nice but not enough. What I really need is a way to evolve multiple programs at the same time and then apply my evaluator. Can it be done?
 
@@ -7,7 +7,7 @@ Yes, it's possible using a [team].
 # (Not so) toy problem
 
 $$
-\begin{pmatrix} a1 \\\\ a2 \\\\ \vdots \\\\ a_N \end{pmatrix} = \begin{pmatrix} b_{11} & b_{12} & \ldots & b_{1N} \\\\ b_{21} & b_{22} & \ldots & b_{2N} \\\\ \vdots & \vdots & \vdots & \vdots \\\\ b_{N1} & b_{N2} & \ldots & b_{NN} \end{pmatrix} \cdot \begin{pmatrix} f_1(c) \\\\ f_2(c) \\\\ \vdots \\\\ f_N(c) \end{pmatrix}
+\begin{pmatrix} a_1 \\\\ a_2 \\\\ \vdots \\\\ a_N \end{pmatrix} = \begin{pmatrix} b_{11} & b_{12} & \ldots & b_{1N} \\\\ b_{21} & b_{22} & \ldots & b_{2N} \\\\ \vdots & \vdots & \vdots & \vdots \\\\ b_{N1} & b_{N2} & \ldots & b_{NN} \end{pmatrix} \cdot \begin{pmatrix} f_1(c) \\\\ f_2(c) \\\\ \vdots \\\\ f_N(c) \end{pmatrix}
 $$
 
 This is similar to the previous problem but requires the evolution of multiple candidate solutions at the same time.
@@ -23,7 +23,7 @@ This time `a` and `b` aren't scalar. We use two support functions to generate a 
 
 ---
 
-Once again the evaluator needs various changes:
+Once again, the evaluator needs various changes:
 
 ```C++
 using candidate_solution = ultra::gp::team<ultra::gp::individual>;
@@ -60,9 +60,9 @@ using candidate_solution = ultra::gp::team<ultra::gp::individual>;
 }
 ```
 
-The `candidate_solution` is a team of individuals/programs. The members of a team are always selected, evaluated and varied simultaneously, so they undergo a co-evolutionary process.
+The `candidate_solution` is a team of individuals/programs. The members of a team are always selected, evaluated, and varied simultaneously, so they undergo a co-evolutionary process.
 
-A line by line description of the evaluation process follows:
+A line-by-line description of the evaluation process follows:
 
 ```C++
 std::vector<double> f(N);
@@ -76,7 +76,7 @@ std::ranges::transform(
   });
 ```
 
-This time `f` is a vector (where we store the results of the components of the team/candidate_solution).
+This time `f` is a vector (where we store the results of the components of the team/candidate solution).
 
 ```C++
 std::vector<double> model(N, 0.0);
@@ -102,7 +102,7 @@ double delta(std::inner_product(a.begin(), a.end(), model.begin(), 0.0,
                                 }));
 ```
 
-[`std::inner_product`][stdinner_product] performs ordered map/reduce operation on `a` and `model`. Mathematically:
+[`std::inner_product`][stdinner_product] performs an ordered map/reduce operation on `a` and `model`. Mathematically:
 
 $$
 delta = \sum_{i=0}^{N} \left\lvert a_i - model[i] \right\rvert
@@ -119,7 +119,7 @@ prob.params.team.individuals = N;
 
 to inform the search engine of the team size.
 
-*(for your ease all the code is in the [examples/symbolic_regression04.cc][source04] file)*
+*(for your ease, all the code is in the [examples/symbolic_regression04.cc][source04] file)*
 
 ---
 
