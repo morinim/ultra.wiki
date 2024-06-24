@@ -28,6 +28,8 @@ Once again the evaluator needs various changes:
 ```C++
 using candidate_solution = ultra::gp::team<ultra::gp::individual>;
 
+// Given a team (i.e. a candidate solution of the problem), returns a score
+// measuring how good it is.
 [[nodiscard]] double my_evaluator(const candidate_solution &x)
 {
   using namespace ultra;
@@ -48,7 +50,7 @@ using candidate_solution = ultra::gp::team<ultra::gp::individual>;
       model[i] += b(i, j) * f[j];
 
   double delta(std::inner_product(a.begin(), a.end(), model.begin(), 0.0,
-                                  std::plus<>(),
+                                  std::plus{},
                                   [](auto v1, auto v2)
                                   {
                                     return std::fabs(v1 - v2);
