@@ -85,7 +85,9 @@ for (unsigned i(0); i < N; ++i)
 
 Mathematically the code is equivalent to:
 
-$$model[i] = \sum^{N}_{j=0} b_{ij} \cdot f_j(c)$$
+$$
+\sum^{N}_{j=0} b_{ij} \cdot f_j(c)
+$$
 
 fdsdf
 
@@ -117,7 +119,7 @@ to inform the search engine of the team size.
 
 ---
 
-**[PROCEED →][part4]**
+**[PROCEED TO PART 4→][part4]**
 
 
 [equation03]: img/symbolic_regression05.svg "delta = \sum^{N}_{i=0} \left\lvert a_i - model[i] \right\rvert"
