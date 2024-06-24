@@ -87,10 +87,11 @@ Mathematically the code is equivalent to:
 
 $$model[i] = \sum^{N}_{j=0} b_{ij} \cdot f_j(c)$$
 
+fdsdf
 
 ```C++
 double delta(std::inner_product(a.begin(), a.end(), model.begin(), 0.0,
-                                std::plus<>(),
+                                std::plus{},
                                 [](auto v1, auto v2)
                                 {
                                   return std::fabs(v1 - v2);
@@ -107,18 +108,20 @@ Only one line of the `main()` function varies:
 
 
 ```C++
-prob.env.team.individuals = N;
+prob.params.team.individuals = N;
 ```
 
 to inform the search engine of the team size.
 
 *(for your ease all the code is in the [examples/symbolic_regression04.cc][source04] file)*
 
-### [GO ON ON TO PART 4 →][part4]
+---
+
+**[PROCEED →][part4]**
 
 
 [equation03]: img/symbolic_regression05.svg "delta = \sum^{N}_{i=0} \left\lvert a_i - model[i] \right\rvert"
 [part4]: symbolic_regression_part4
 [stdinner_product]: https://en.cppreference.com/w/cpp/algorithm/inner_product
-[source04]: https://github.com/morinim/vita/blob/master/src/examples/symbolic_regression04.cc
+[source04]: https://github.com/morinim/ultra/blob/main/src/examples/symbolic_regression04.cc
 [team]: https://github.com/morinim/ultra/blob/main/src/kernel/gp/team.h
