@@ -6,9 +6,7 @@ Yes, it's possible using a team.
 
 # (Not so) toy problem
 
-$$
-\begin{pmatrix}a1 \\\\ a2 \\\\ \vdots \\\\ a_N\end{pmatrix} = \begin{pmatrix} b_{11} & b_{12} & \ldots & b_{1N} \\\\ b_{21} & b_{22} & \ldots & b_{2N} \\\\ \vdots & \vdots & \vdots & \vdots \\\\ b_{N1} & b_{N2} & \ldots & b_{NN} \end{pmatrix} \cdot \begin{pmatrix} f_1(c) \\\\ f_2(c) \\\\ \vdots \\\\ f_N(c) \end{pmatrix}
-$$
+$$\begin{pmatrix}a1 \\ a2 \\ \vdots \\ a_N\end{pmatrix} = \begin{pmatrix} b_{11} & b_{12} & \ldots & b_{1N} \\\\ b_{21} & b_{22} & \ldots & b_{2N} \\\\ \vdots & \vdots & \vdots & \vdots \\\\ b_{N1} & b_{N2} & \ldots & b_{NN} \end{pmatrix} \cdot \begin{pmatrix} f_1(c) \\\\ f_2(c) \\\\ \vdots \\\\ f_N(c) \end{pmatrix}$$
 
 This is similar to the previous problem but requires the evolution of multiple candidate solutions at the same time.
 
