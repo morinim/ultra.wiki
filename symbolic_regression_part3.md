@@ -89,6 +89,8 @@ $$
 model[i] = \sum_{j=0}^{N} b_{ij} \cdot f_j(c)
 $$
 
+As before `delta` is a measure of the error based on the absolute value:
+
 ```C++
 double delta(std::inner_product(a.begin(), a.end(), model.begin(), 0.0,
                                 std::plus{},
@@ -98,9 +100,11 @@ double delta(std::inner_product(a.begin(), a.end(), model.begin(), 0.0,
                                 }));
 ```
 
-As before `delta` is a measure of the error based on the absolute value ([`std::inner_product`][stdinner_product] performs ordered map/reduce operation on `a` and `model`) . Mathematically:
+[`std::inner_product`][stdinner_product] performs ordered map/reduce operation on `a` and `model`. Mathematically:
 
-![delta][equation03]
+$$
+delta = \sum_{i=0}^{N} \left\lvert a_i - model[i] \right\rvert
+$$
 
 ---
 
@@ -120,7 +124,6 @@ to inform the search engine of the team size.
 **[PROCEED TO PART 4→][part4]**
 
 
-[equation03]: img/symbolic_regression05.svg "delta = \sum^{N}_{i=0} \left\lvert a_i - model[i] \right\rvert"
 [part4]: symbolic_regression_part4
 [stdinner_product]: https://en.cppreference.com/w/cpp/algorithm/inner_product
 [source04]: https://github.com/morinim/ultra/blob/main/src/examples/symbolic_regression04.cc
