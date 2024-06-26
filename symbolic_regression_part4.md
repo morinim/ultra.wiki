@@ -11,7 +11,7 @@ In general try to use `src::search` because it directly supports model metrics a
 # Complex problem
 
 $$
-\begin{pmatrix} a_1 \\\\ a_2 \\\\ \vdots \\\\ a_n \end{pmatrix} = \begin{bmatrix} b_{11} & b_{12} & \cdots & b_{1n} \\\\ b_{21} & b_{22} & \cdots & b_{2n} \\\\ \vdots & \vdots & \vdots & \vdots \\\\ b_{n1} & b_{n2} & \cdots & b_{nn} \end{bmatrix} \cdot \begin{pmatrix} f_1(x_1,x_2,x_3) \\\\ f_2(x_1,x_2,x_3) \\\\ \vdots \\\\ f_n(x_1,x_2,x_3) \end{pmatrix}
+\begin{pmatrix} a_1 \\\\ a_2 \\\\ \vdots \\\\ a_n \end{pmatrix} = \begin{bmatrix} b_{11} & b_{12} & \cdots & b_{1n} \\\\ b_{21} & b_{22} & \cdots & b_{2n} \\\\ \vdots & \vdots & \vdots & \vdots \\\\ b_{n1} & b_{n2} & \cdots & b_{nn} \end{bmatrix} \cdot \begin{pmatrix} \boldsymbol{f_1}(x_1,x_2,x_3) \\\\ \boldsymbol{f_2}(x_1,x_2,x_3) \\\\ \vdots \\\\ \boldsymbol{f_n}(x_1,x_2,x_3) \end{pmatrix}
 $$
 
 The case of multiple variables **and** multiple programs cannot be supported in a unique way and the user is forced to customize the generic `search` class to match his requirements.
