@@ -120,7 +120,7 @@ public:
     using namespace ultra;
 
     std::vector<double> f(N);
-    std::ranges::transform(s, f.begin(),
+    std::ranges::transform(s_, f.begin(),
                    [&ex](const auto &prg)
                    {
                      const auto ret(run(prg, ex.x));
