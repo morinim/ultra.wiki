@@ -78,26 +78,23 @@ Almost every iterable container could be used (e.g. `std::list` instead of `std:
 
 ---
 
-Now we can take advantage of the existing `sum_of_errors_evaluator` (see [`src/evaluator.h`][src_evaluator]) class to quickly write our evaluator.
+Now we can take advantage of the existing `sum_of_errors_evaluator` (see [`src/evaluator.h`][src_evaluator]) class to quickly write your evaluator.
 
-`sum_of_errors_evaluator` is a template class that, given an error [functor][functor] (`ERRF`) and a training set (`DAT`):
+`sum_of_errors_evaluator` is a template class that, given an error [functor] (`ERRF`) and a training set (`DAT`):
 
 - calculates the sum of the errors of a model/program over the training set;
 - converts the total error in a standardized fitness.
 
 ```C++
-template<class T, class ERRF, class DAT>
-class sum_of_errors_evaluator : public src_evaluator<T, DAT>
+template<Individual P, template<class> class ERRF, class DAT = dataframe>
+requires ErrorFunction<ERRF<P>, DAT>
+class sum_of_errors_evaluator : public evaluator<DAT>
 {
 public:
-  static_assert(std::is_class_v<ERRF>);
-  static_assert(detail::is_iterable_v<DAT>);
-  static_assert(detail::is_error_functor_v<ERRF, DAT>);
+  explicit sum_of_errors_evaluator(multi_dataset<DAT> &);
 
-  explicit sum_of_errors_evaluator(DAT &);
-
-  fitness_t operator()(const T &) override;
-
+  [[nodiscard]] auto operator()(const P &) const;
+  
   // ...
 };
 ```
@@ -105,15 +102,9 @@ public:
 The error functor object (`ERRF`) acquires a program via its constructor and calculates the error on a specific example:
 
 ```C++
-class error_functor
-{
-public:
-  error_functor(const PROGRAM &);
+const ERRF<P> err_fctr(prg);
 
-  double operator()(const EXAMPLE &) const;
-
-  // ...
-};
+auto error(err_fctr(example));
 ```
 
 Implementing `ERRF::operator()` isn't hard since the code from the previous example is already good:
@@ -126,14 +117,15 @@ public:
 
   double operator()(const example &ex) const
   {
-    std::vector<double> f(N);
-    std::transform(s_.begin(), s_.end(), f.begin(),
-                   [&ex](const auto &i)
-                   {
-                     const auto ret(vita::run(i, ex.x));
+    using namespace ultra;
 
-                     return vita::has_value(ret) ? std::get<vita::D_DOUBLE>(ret)
-                                                 : 0.0;
+    std::vector<double> f(N);
+    std::ranges::transform(s, f.begin(),
+                   [&ex](const auto &prg)
+                   {
+                     const auto ret(run(prg, ex.x));
+
+                     return has_value(ret) ? std::get<D_DOUBLE>(ret) : 0.0;
                    });
 
     std::vector<double> model(N, 0.0);
@@ -143,7 +135,7 @@ public:
 
     double delta(std::inner_product(ex.a.begin(), ex.a.end(),
                                     model.begin(), 0.0,
-                                    std::plus<>(),
+                                    std::plus{},
                                     [](auto v1, auto v2)
                                     {
                                       return std::fabs(v1 - v2);
@@ -157,10 +149,7 @@ private:
 };
 ```
 
-Two important remarks are:
-
-- `vita::run(i)` has been changed with `vita::run(i, ex.x)` thus enabling the passage of values from the training case to the variables;
-- the functor returns `delta` directly, leaving to `sum_of_errors_evaluator` the burden of the conversion to a standardized fitness.
+Note that `run(prg)` has been changed with `run(prg, ex.x)` thus enabling the passage of values from the training case to the variables.
 
 *(for your ease all the code is in the [examples/symbolic_regression05.cc][source05] file)*
 
