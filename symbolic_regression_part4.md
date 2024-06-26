@@ -4,13 +4,15 @@ Evolving multiple programs at the same time is great but my problem requires mul
 
 # Preliminary note
 
-If you *only* need multiple variables (**without** multiple programs) `src::search` is enough. Stop reading and turn back to [wiki][part1bis] / [source][source01].
+If you *only* need multiple variables (**without** multiple programs) `src::search` is enough. Stop reading and turn back to [wiki][part1] / [source][source01].
 
-In general try to use `src_search` because it directly supports model metrics and validation strategies.
+In general try to use `src::search` because it directly supports model metrics and validation strategies.
 
 # Complex problem
 
-![Complex problem][equation06]
+$$
+\begin{bmatrix} a_1 \\\\ a_2 \\\\ \vdots \\\\ a_n \end{bmatrix} = \begin{bmatrix} b_{11} & b_{12} & \cdots & b_{1n} \\\\ b_{21} & b_{22} & \cdots & b_{2n} \\\\ \vdots & \vdots & \vdots & \vdots \\\\ b_{n1} & b_{n2} & \cdots & b_{nn} \end{bmatrix} \cdot \begin{bmatrix} f_1(x_1,x_2,x_3) \\\\ f_2(x_1,x_2,x_3) \\\\ \vdots \\\\ f_n(x_1,x_2,x_3) \end{bmatrix}
+$$
 
 The case of multiple variables **and** multiple programs cannot be supported in a unique way and the user is forced to customize the generic `search` class to match his requirements.
 
@@ -167,7 +169,7 @@ Two important remarks are:
 [copy]: https://en.cppreference.com/w/cpp/algorithm/copy
 [equation06]: img/symbolic_regression07.svg "\begin{bmatrix} a_1 \\ a_2 \\ \vdots \\ a_n \end{bmatrix} = \begin{bmatrix} b_{11} & b_{12} & \cdots & b_{1n} \\ b_{21} & b_{22} & \cdots & b_{2n} \\ \vdots & \vdots & \vdots & \vdots \\ b_{n1} & b_{n2} & \cdots & b_{nn} \end{bmatrix} \cdot \begin{bmatrix} f_1(x_1,x_2,x_3) \\ f_2(x_1,x_2,x_3) \\ \vdots \\ f_n(x_1,x_2,x_3) \end{bmatrix}"
 [functor]: https://en.wikipedia.org/wiki/Function_object
-[part1bis]: symbolic_regression_part1
+[part1]: symbolic_regression_part1
 [source01]: https://github.com/morinim/ultra/blob/main/src/examples/symbolic_regression/symbolic_regression01.cc
 [source04]: https://github.com/morinim/ultra/blob/main/src/examples/symbolic_regression/symbolic_regression04.cc
 [source05]: https://github.com/morinim/ultra/blob/main/src/examples/symbolic_regression/symbolic_regression05.cc
