@@ -14,13 +14,13 @@ $$
 \begin{pmatrix} a_1 \\\\ a_2 \\\\ \vdots \\\\ a_n \end{pmatrix} = \begin{bmatrix} b_{11} & b_{12} & \cdots & b_{1n} \\\\ b_{21} & b_{22} & \cdots & b_{2n} \\\\ \vdots & \vdots & \vdots & \vdots \\\\ b_{n1} & b_{n2} & \cdots & b_{nn} \end{bmatrix} \cdot \begin{pmatrix} \boldsymbol{f_1}(x_1,x_2,x_3) \\\\ \boldsymbol{f_2}(x_1,x_2,x_3) \\\\ \vdots \\\\ \boldsymbol{f_n}(x_1,x_2,x_3) \end{pmatrix}
 $$
 
-The case of multiple variables **and** multiple programs cannot be supported in a unique way and the user is forced to customize the generic `search` class to match his requirements.
+The case of multiple variables **and** multiple programs cannot be supported in a unique way and the user is forced to customize the generic `ultra::search` class to match his requirements.
 
 # Setting up code
 
 A painstaking extension of the [previous example][source04] is technically viable but we have a better option.
 
-Instead of a user-defined terminal (`c`), we can use the predefined [`vita::variable`][variable] terminal. Variables are convenient placeholders filled at the beginning of program/individual execution with user-provided values.
+Instead of a user-defined terminal (`c`), we can use the predefined [`ultra::variable`][variable] terminal. Variables are convenient placeholders filled at the beginning of program/individual execution with user-provided values.
 
 In the `main()` function:
 
@@ -31,42 +31,40 @@ prob.sset.insert<c>();
 has been replaced with:
 
 ```C++
-prob.sset.insert<vita::variable>("x1", 0);
-prob.sset.insert<vita::variable>("x2", 1);
-prob.sset.insert<vita::variable>("x3", 2);
+prob.sset.insert<vita::variable>(0, "x1");
+prob.sset.insert<vita::variable>(1, "x2");
+prob.sset.insert<vita::variable>(2, "x3");
 ```
 
 The constructor of a variable takes two parameters:
-1. the name of the variable (e.g. `"x1"`);
-2. an index used to retrieve the value of the variable at execution time (e.g. `0`). More about this point follows below.
+
+1. an index used to retrieve the value of the variable at execution time (e.g. `0`). More about this point follows below.
+2. the name of the variable (e.g. `"x1"`);
 
 ---
 
 A training case / example can be represented with a simple structure:
 
 ```C++
-struct example
+example(const std::vector<double> &ex_a, const ultra::matrix<double> &ex_b,
+        const std::vector<double> &ex_x)
+  : a(ex_a), b(ex_b)
 {
-  example(const std::vector<double> &ex_a, const vita::matrix<double> &ex_b,
-          const std::vector<double> &ex_x)
-    : a(ex_a), b(ex_b), x()
-  {
-    std::copy(ex_x.begin(), ex_x.end(), std::back_inserter(x));
-  }
+  std::ranges::copy(ex_x, std::back_inserter(x));
+}
 
-  std::vector<double>        a;
-  vita::matrix<double>       b;
-  std::vector<vita::value_t> x;
-};
+std::vector<double>         a;
+ultra::matrix<double>       b;
+std::vector<ultra::value_t> x {};
 ```
 
 `x` contains the value of the variables for a given example (`x[i]` is the value of the `i`-th variable).
 
 Our problem crunches real numbers so the constructor takes vectors of `double`s.
 
-Vita however tries to support many use-cases adopting `vita::value_t` for storing / passing values. This forces a conversion from a vector of `double`s (`ex_x`) to a vector of `value_t`s (`x`).
+Ultra, however, tries to support many use-cases adopting `ultra::value_t` for storing / passing values. This forces a conversion from a vector of `double`s (`ex_x`) to a vector of `value_t`s (`x`).
 
-[`std::copy`][copy] performs the conversion once and for all (delaying the conversion at parameter-passing-time is less efficient).
+[`std::ranges::copy`][copy] performs the conversion once and for all (delaying the conversion at parameter-passing-time is less efficient).
 
 ---
 
@@ -166,8 +164,7 @@ Two important remarks are:
 
 *(for your ease all the code is in the [examples/symbolic_regression05.cc][source05] file)*
 
-[copy]: https://en.cppreference.com/w/cpp/algorithm/copy
-[equation06]: img/symbolic_regression07.svg "\begin{bmatrix} a_1 \\ a_2 \\ \vdots \\ a_n \end{bmatrix} = \begin{bmatrix} b_{11} & b_{12} & \cdots & b_{1n} \\ b_{21} & b_{22} & \cdots & b_{2n} \\ \vdots & \vdots & \vdots & \vdots \\ b_{n1} & b_{n2} & \cdots & b_{nn} \end{bmatrix} \cdot \begin{bmatrix} f_1(x_1,x_2,x_3) \\ f_2(x_1,x_2,x_3) \\ \vdots \\ f_n(x_1,x_2,x_3) \end{bmatrix}"
+[copy]: https://en.cppreference.com/w/cpp/algorithm/ranges/copy
 [functor]: https://en.wikipedia.org/wiki/Function_object
 [part1]: symbolic_regression_part1
 [source01]: https://github.com/morinim/ultra/blob/main/src/examples/symbolic_regression/symbolic_regression01.cc
