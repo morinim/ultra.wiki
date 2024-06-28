@@ -17,7 +17,7 @@
 [1]: sonar_tutorial
 [2]: pathfinding_tutorial
 [3]: scheduling_tutorial
-[4]: 
+[4]: #
 [5]: string_guessing_tutorial
 [6]: polyomino_tutorial
 [7]: nonogram_tutorial
