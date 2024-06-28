@@ -86,12 +86,12 @@ Now we can take advantage of the existing `sum_of_errors_evaluator` (see [`src/e
 - converts the total error in a standardized fitness.
 
 ```C++
-template<Individual P, template<class> class ERRF, class DAT = dataframe>
-requires ErrorFunction<ERRF<P>, DAT>
-class sum_of_errors_evaluator : public evaluator<DAT>
+template<Individual P, class F, class D = multi_dataset<dataframe>>
+requires ErrorFunction<F, D>
+class sum_of_errors_evaluator : public evaluator<D>
 {
 public:
-  explicit sum_of_errors_evaluator(multi_dataset<DAT> &);
+  explicit sum_of_errors_evaluator(D &);
 
   [[nodiscard]] auto operator()(const P &) const;
   
@@ -99,15 +99,15 @@ public:
 };
 ```
 
-The error functor object (`ERRF`) acquires a program via its constructor and calculates the error on a specific example:
+The error functor object (`F`) acquires a program via its constructor and calculates the error on a specific example:
 
 ```C++
-const ERRF<P> err_fctr(prg);
+const F err_fctr(prg);
 
 auto error(err_fctr(example));
 ```
 
-Implementing `ERRF::operator()` isn't hard since the code from the previous example is already good:
+Implementing `F::operator()` isn't hard since the code from the previous example is already good:
 
 ```C++
 class error_functor
