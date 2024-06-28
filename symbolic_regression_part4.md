@@ -1,6 +1,6 @@
 # Symbolic regression - Custom evaluator and teams
 
-Evolving multiple programs at the same time is great but my problem requires multiple variables. How should I proceed?
+Evolving multiple programs at the same time is great, but my problem requires multiple variables. How should I proceed?
 
 # Preliminary note
 
@@ -14,11 +14,11 @@ $$
 \begin{pmatrix} a_1 \\\\ a_2 \\\\ \vdots \\\\ a_n \end{pmatrix} = \begin{bmatrix} b_{11} & b_{12} & \cdots & b_{1n} \\\\ b_{21} & b_{22} & \cdots & b_{2n} \\\\ \vdots & \vdots & \vdots & \vdots \\\\ b_{n1} & b_{n2} & \cdots & b_{nn} \end{bmatrix} \cdot \begin{pmatrix} \boldsymbol{f_1}(x_1,x_2,x_3) \\\\ \boldsymbol{f_2}(x_1,x_2,x_3) \\\\ \vdots \\\\ \boldsymbol{f_n}(x_1,x_2,x_3) \end{pmatrix}
 $$
 
-The case of multiple variables **and** multiple programs cannot be supported in a unique way and the user is forced to customize the generic `ultra::search` class to match his requirements.
+The case of multiple variables **and** multiple programs cannot be supported in a unique way. The user must customize the generic `ultra::search` class to match his requirements.
 
 # Setting up code
 
-A painstaking extension of the [previous example][source04] is technically viable but we have a better option.
+A painstaking extension of the [previous example][source04] is technically viable, but we have a better option.
 
 Instead of a user-defined terminal (`c`), we can use the predefined [`ultra::variable`][variable] terminal. Variables are convenient placeholders filled at the beginning of program/individual execution with user-provided values.
 
@@ -38,7 +38,7 @@ prob.sset.insert<vita::variable>(2, "x3");
 
 The constructor of a variable takes two parameters:
 
-1. an index used to retrieve the value of the variable at execution time (e.g. `0`). More about this point follows below.
+1. an index used to retrieve the value of the variable at execution time (e.g. `0`). More about this point follows below;
 2. the name of the variable (e.g. `"x1"`);
 
 ---
@@ -62,7 +62,7 @@ std::vector<ultra::value_t> x {};
 
 Our problem crunches real numbers so the constructor takes vectors of `double`s.
 
-Ultra, however, tries to support many use-cases adopting `ultra::value_t` for storing / passing values. This forces a conversion from a vector of `double`s (`ex_x`) to a vector of `value_t`s (`x`).
+Ultra, however, tries to support many use-cases by adopting `ultra::value_t` for storing / passing values. This necessitates a conversion from a vector of `double`s (`ex_x`) to a vector of `value_t`s (`x`).
 
 [`std::ranges::copy`][copy] performs the conversion once and for all (delaying the conversion at parameter-passing-time is less efficient).
 
@@ -80,10 +80,10 @@ Almost every iterable container could be used (e.g. `std::list` instead of `std:
 
 Now we can take advantage of the existing `sum_of_errors_evaluator` (see [`src/evaluator.h`][src_evaluator]) class to quickly write your evaluator.
 
-`sum_of_errors_evaluator` is a template class that, given an error [functor] (`ERRF`) and a training set (`DAT`):
+`sum_of_errors_evaluator` is a template class that, given an error [functor] (`F`) and a training set (`T`):
 
 - calculates the sum of the errors of a model/program over the training set;
-- converts the total error in a standardized fitness.
+- converts the total error in a [standardized fitness][fitness].
 
 ```C++
 template<Individual P, class F, class D = multi_dataset<dataframe>>
@@ -149,11 +149,12 @@ private:
 };
 ```
 
-Note that `run(prg)` has been changed with `run(prg, ex.x)` thus enabling the passage of values from the training case to the variables.
+Note that `run(prg)` has been changed to `run(prg, ex.x)`, thus enabling the passage of values from the training case to the variables.
 
 *(for your ease all the code is in the [examples/symbolic_regression05.cc][source05] file)*
 
 [copy]: https://en.cppreference.com/w/cpp/algorithm/ranges/copy
+[fitness]: anatomy#fitness
 [functor]: https://en.wikipedia.org/wiki/Function_object
 [part1]: symbolic_regression_part1
 [source01]: https://github.com/morinim/ultra/blob/main/src/examples/symbolic_regression/symbolic_regression01.cc
