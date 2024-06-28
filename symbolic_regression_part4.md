@@ -1,4 +1,4 @@
-# Symbolic regression - Custom evaluator and teams
+# Symbolic regression - Custom Evaluator and Teams
 
 Evolving multiple programs at the same time is great, but my problem requires multiple variables. How should I proceed?
 
@@ -6,7 +6,7 @@ Evolving multiple programs at the same time is great, but my problem requires mu
 
 If you *only* need multiple variables (**without** multiple programs) `src::search` is enough. Stop reading and turn back to [wiki][part1] / [source][source01].
 
-In general try to use `src::search` because it directly supports model metrics and validation strategies.
+In general, try to use `src::search` because it directly supports model metrics and validation strategies.
 
 # Complex problem
 
@@ -43,7 +43,7 @@ The constructor of a variable takes two parameters:
 
 ---
 
-A training case / example can be represented with a simple structure:
+A training case/example can be represented with a simple structure:
 
 ```C++
 example(const std::vector<double> &ex_a, const ultra::matrix<double> &ex_b,
@@ -62,7 +62,7 @@ std::vector<ultra::value_t> x {};
 
 Our problem crunches real numbers so the constructor takes vectors of `double`s.
 
-Ultra, however, tries to support many use-cases by adopting `ultra::value_t` for storing / passing values. This necessitates a conversion from a vector of `double`s (`ex_x`) to a vector of `value_t`s (`x`).
+Ultra, however, tries to support many use cases by adopting `ultra::value_t` for storing/passing values. This necessitates a conversion from a vector of `double`s (`ex_x`) to a vector of `value_t`s (`x`).
 
 [`std::ranges::copy`][copy] performs the conversion once and for all (delaying the conversion at parameter-passing-time is less efficient).
 
@@ -74,7 +74,7 @@ The training set is a collection of examples:
 using training_set = std::vector<example>;
 ```
 
-Almost every iterable container could be used (e.g. `std::list` instead of `std::vector`).
+Almost any iterable container could be used (e.g. `std::list` instead of `std::vector`).
 
 ---
 
