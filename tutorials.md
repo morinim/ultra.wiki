@@ -6,7 +6,7 @@
 |                 |                                   | [Pathfinding][2]     |                                |
 |**Intermediate** | [Classification - Sonar][1]       | [Polyomino][6]       | [Scheduling][3]                |
 |                 |                                   | [Nonogram][7]        |                                |
-|**Advanced**     |                                   |                      |                                |
+|**Advanced**     | [Minimal Military Simulator][4]   |                      |                                |
 
 ## Also consider
 
@@ -17,6 +17,7 @@
 [1]: sonar_tutorial
 [2]: pathfinding_tutorial
 [3]: scheduling_tutorial
+[4]: 
 [5]: string_guessing_tutorial
 [6]: polyomino_tutorial
 [7]: nonogram_tutorial
