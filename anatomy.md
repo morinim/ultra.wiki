@@ -40,6 +40,30 @@ Whatever the search class, it uses `ultra::problem` to access the parameters and
 Being an evolutionary framework, Ultra performs its work with the help of the `ultra::evolution` and `ultra::population` classes.
 
 
+# Fitness
+
+**Fitness** is a scalar/vector value assigned to an individual which reflects how well the individual solves the task.
+
+In the literature there are (at least) four measures of fitness:
+
+* raw fitness
+* standardized fitness
+* adjusted fitness
+* normalized fitness
+
+but we are mostly interested in the first two.
+
+The **raw fitness** is the measurement of fitness that is stated in the natural terminology of the problem itself, so the better value may be either smaller or larger.
+
+For example in an optimal control problem, one may be trying to minimize some cost measure, so a lesser value of raw fitness is better.
+
+Because raw fitness is so loosely-defined, what is calculated and used in Ultra is the **standardized fitness**. The only requirement for standardized fitness is that **bigger values represent better individuals** (this may differ in other frameworks).
+
+Many of the fitness functions available in Ultra (see class `src::evaluator` and the many specializations) define the optimal fitness as scalar value `0` / vector `(0, ... 0)` and use negative values for sub-optimal solutions but this is not mandatory.
+
+Often, excluding the simplest cases, fitness alone is not enough to understand goodness and flaws of the candidate solution.
+
+
 # Population
 
 ![Default population: layered structure][default_population]
