@@ -37,7 +37,7 @@ There are various specializations of the `ultra::basic_search` for different tas
 
 Whatever the search class, it uses `ultra::problem` to access the parameters and constraints of the problem to be tackled.
 
-![UML very high level logical view][uml_problem]
+![UML problem logical view][uml_problem]
 
 Being an evolutionary framework, Ultra performs its work with the help of the `ultra::evolution` and `ultra::population` classes.
 
