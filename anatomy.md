@@ -15,7 +15,7 @@ Ultra implements an object-oriented layered architecture, built on the base of f
 - `layered_population`;
 - `parameters`.
 
-![UML very high level logical view][uml01]
+![UML very high level logical view][uml_kernel]
 
 The goal of a layered architecture is to neatly divide base concepts, such as the internal structure of individuals, from higher level concepts, more directly relating to the evolutionary method.
 
@@ -36,6 +36,8 @@ s.run();
 There are various specializations of the `ultra::basic_search` for different tasks (`de::search` for Differential Evolution, `ga::search` for Genetic Algorithms and `src::search` for Symbolic Regression and Classification).
 
 Whatever the search class, it uses `ultra::problem` to access the parameters and constraints of the problem to be tackled.
+
+![UML very high level logical view][uml_problem]
 
 Being an evolutionary framework, Ultra performs its work with the help of the `ultra::evolution` and `ultra::population` classes.
 
@@ -94,4 +96,5 @@ The `linear_population` class contains a mutex (```[[nodiscard]] auto &mutex() c
 [layer_trivial_geography]: img/trivial_geography_scheme.svg
 [layered_population]: https://github.com/morinim/ultra/blob/main/src/kernel/layered_population.h
 [linear_population]: https://github.com/morinim/ultra/blob/main/src/kernel/linear_population.h
-[uml01]: img/uml_lv_01.png
+[uml_kernel]: img/uml_lv_kernel.png
+[uml_problem]: img/uml_lv_problem.png
