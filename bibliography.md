@@ -1,5 +1,5 @@
 #### 1
-- **Straight Line Programs: A New Linear Genetic Programming Approach**[&rarr;](https://www.researchgate.net/profile/Jorge-Puente-Peinador/publication/221416492_Straight_Line_Programs_A_New_Linear_Genetic_Programming_Approach/links/570fdd9808aefb6cadaaa134/Straight-Line-Programs-A-New-Linear-Genetic-Programming-Approach.pdf)
+##### **Straight Line Programs: A New Linear Genetic Programming Approach**[&rarr;](https://www.researchgate.net/profile/Jorge-Puente-Peinador/publication/221416492_Straight_Line_Programs_A_New_Linear_Genetic_Programming_Approach/links/570fdd9808aefb6cadaaa134/Straight-Line-Programs-A-New-Linear-Genetic-Programming-Approach.pdf)
 - *C. L. Alonso, J. Puente, J. L. Montaña; 2008 20th IEEE International Conference on Tools with Artificial Intelligence, Dayton, OH, USA, 2008, pp. 517-524*
 - DOI: https://doi.org/10.1109/ICTAI.2008.14
 
