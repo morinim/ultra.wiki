@@ -110,3 +110,8 @@
 #### 17
 - **A Course in Machine Learning** [&rarr;](http://ciml.info/)
 - *[Hal Daumé III](http://hal3.name/)*
+
+#### 18
+- **Adaptation in Natural and Artificial Systems - An Introductory Analysis with Applications to Biology, Control, and Artificial Intelligence**
+- *[John H. Holland](https://en.wikipedia.org/wiki/John_Henry_Holland); 1992, MIT Press*
+- ISBN: 978-0-262-08213-6
