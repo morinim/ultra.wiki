@@ -109,7 +109,7 @@
 
 #### 17
 - **A Course in Machine Learning** [&rarr;](http://ciml.info/)
-- *[Hal Daumé III](http://hal3.name/)*
+- *[Hal Daumé III](http://hal3.name/); 2013-2017*
 
 #### 18
 - **Adaptation in Natural and Artificial Systems - An Introductory Analysis with Applications to Biology, Control, and Artificial Intelligence**
