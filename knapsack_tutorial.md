@@ -1,5 +1,7 @@
 # Yet another knapsack problem
 
+<img align="left" width="200" src="img/knapsack.png">
+
 > Given the files in a directory, by what method can I receive the list of the files that in size is closest to, but not larger than, an arbitrary `x` value, given in bytes? Each file can be listed at most once.
 
 (communicated by Peter Sisak, on the Usenet forum *comp.soft−sys.math.mathematic*)
