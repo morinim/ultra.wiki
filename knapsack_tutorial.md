@@ -79,4 +79,4 @@ The full source for this example can be found in the [examples/knapsack.cc][knap
 
 
 [parameters]: https://github.com/morinim/ultra/blob/main/src/kernel/parameters.h
-[knapsack]: https://github.com/morinim/vita/blob/main/src/examples/knapsack.cc
+[knapsack]: https://github.com/morinim/ultra/blob/main/src/examples/knapsack.cc
