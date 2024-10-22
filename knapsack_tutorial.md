@@ -10,8 +10,6 @@
 
 This is readily recognised as a traditional knapsack problem. One might attempt to solve it using standard integer linear programming methods, such as a branch-and-bound strategy. Unfortunately, the actual file sizes make this quite challenging.
 
-We will instead use Evolutionary Algorithms to find a reasonable approximation.
-
 Instead, we will use Evolutionary Algorithms to find a reasonable approximation.
 
 The given data are as follows:
