@@ -77,9 +77,9 @@ The full source for this example can be found in the [examples/knapsack.cc][knap
 
 ## Differential evolution and integer variables
 
-In its canonical form, the Differential Evolution algorithm is only capable of handling continuous variables.
+In its canonical form, the Differential Evolution (DE) algorithm is designed to handle continuous variables only. However, extending it for the optimization of integer variables is relatively easy and requires only minor modifications.
 
-Extending it for optimization of integer variables, however, is rather easy. Only simple modifications are required. First, for evaluation of fitness, integer values should be used. Despite of that the DE itself may still work internally with continuous floating-point values. Thus,
+First, for the evaluation of fitness, integer values should be used. Despite this, DE can still internally operate with continuous floating-point values:
 
 ```C++
 double fitness(const ultra::de::individual &x)
@@ -93,19 +93,16 @@ double fitness(const ultra::de::individual &x)
 }
 ```
 
-uses the `x[i] > 0.0` comparison for converting a real value (`x[i]`) to an integer value in the $[0;1]$ range.
+The comparison `x[i] > 0.0` is used to map a real value (`x[i]`) to an integer value in the range $[0;1]$. This mapping is performed only for the purpose of evaluating the fitness value. The mapped values are not assigned elsewhere. Thus, DE works with a population of continuous variables, regardless of whether the corresponding object variable is actually integer-based. This is essential for maintaining population diversity and the algorithm's robustness.
 
-This mapping is performed only for purposes of fitness value evaluation. Mapped values are not elsewhere assigned. Thus, DE works with a population of continuous variables regardless of the corresponding object variable type. This is essential for maintaining the diversity of the population and the robustness of the algorithm.
-
-Additionally we change the `problem` / `search` classes:
+Additionally, we modify the `problem` and `search` classes:
 
 ```C++
 de::problem prob(file_sizes.size(), {-1.0, 1.0});
 de::search search(prob, fitness);
 ```
 
-Pay attention to the different initialization range for variables: `{-1.0, 1.0}`. It is important to notice that the reproduction operation of DE is able to extend the search outside of the initialized range of the search space, however the initialization range plays a critical role in shaping the early stages of the search process, influencing exploration, diversity, and convergence:
-search extension beyond the initialized range happens gradually as the algorithm evolves. If the initialization is poor, even the exploration might lead to suboptimal areas or slower convergence.
+Note the different initialization range for variables: `{-1.0, 1.0}`. It is important to emphasize that while the reproduction operation in DE can extend the search beyond the initialized range of the search space, the initialization range plays a critical role in shaping the early stages of the search process, influencing exploration, diversity, and convergence. The search extends beyond the initialized range gradually as the algorithm evolves. Poor initialization can lead to exploration in suboptimal areas or cause slower convergence.
 
 [parameters]: https://github.com/morinim/ultra/blob/main/src/kernel/parameters.h
 [knapsack_example]: https://github.com/morinim/ultra/blob/main/src/examples/knapsack.cc
