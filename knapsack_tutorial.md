@@ -8,7 +8,7 @@
 
 ---
 
-This is readily recognised as a traditional knapsack problem. One might attempt to solve it using standard integer linear programming methods, such as a branch-and-bound strategy. Unfortunately, the actual file sizes make this quite challenging.
+This is readily recognised as a traditional [knapsack problem][knapsack_problem]. One might attempt to solve it using standard integer linear programming methods, such as a branch-and-bound strategy. Unfortunately, the actual file sizes make this quite challenging.
 
 Instead, we will use Evolutionary Algorithms to find a reasonable approximation.
 
@@ -73,8 +73,9 @@ As with any stochastic algorithm, we could encounter a poor initial random setup
 
 ---
 
-The full source for this example can be found in the [examples/knapsack.cc][knapsack] file.
+The full source for this example can be found in the [examples/knapsack.cc][knapsack_example] file.
 
 
 [parameters]: https://github.com/morinim/ultra/blob/main/src/kernel/parameters.h
-[knapsack]: https://github.com/morinim/ultra/blob/main/src/examples/knapsack.cc
+[knapsack_example]: https://github.com/morinim/ultra/blob/main/src/examples/knapsack.cc
+[knapsack_problem]: https://en.wikipedia.org/wiki/Knapsack_problem
