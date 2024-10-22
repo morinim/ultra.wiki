@@ -75,6 +75,37 @@ As with any stochastic algorithm, we could encounter a poor initial random setup
 
 The full source for this example can be found in the [examples/knapsack.cc][knapsack_example] file.
 
+## Differential evolution and integer variables
+
+In its canonical form, the Differential Evolution algorithm is only capable of handling continuous variables.
+
+Extending it for optimization of integer variables, however, is rather easy. Only simple modifications are required. First, for evaluation of fitness, integer values should be used. Despite of that the DE itself may still work internally with continuous floating-point values. Thus,
+
+```C++
+double fitness(const ultra::de::individual &x)
+{
+  std::intmax_t sum(0);
+  for (std::size_t i(0); i < x.parameters(); ++i)
+    if (x[i] > 0.0 && sum + file_sizes[i] <= target_size)
+      sum += file_sizes[i];
+
+  return sum;
+}
+```
+
+uses the `x[i] > 0.0` comparison for converting a real value (`x[i]`) to an integer value in the $[0;1]$ range.
+
+This mapping is performed only for purposes of fitness value evaluation. Mapped values are not elsewhere assigned. Thus, DE works with a population of continuous variables regardless of the corresponding object variable type. This is essential for maintaining the diversity of the population and the robustness of the algorithm.
+
+Additionally we change the `problem` / `search` classes:
+
+```C++
+de::problem prob(file_sizes.size(), {-1.0, 1.0});
+de::search search(prob, fitness);
+```
+
+Pay attention to the different initialization range for variables: `{-1.0, 1.0}`. It is important to notice that the reproduction operation of DE is able to extend the search outside of the initialized range of the search space, however the initialization range plays a critical role in shaping the early stages of the search process, influencing exploration, diversity, and convergence:
+search extension beyond the initialized range happens gradually as the algorithm evolves. If the initialization is poor, even the exploration might lead to suboptimal areas or slower convergence.
 
 [parameters]: https://github.com/morinim/ultra/blob/main/src/kernel/parameters.h
 [knapsack_example]: https://github.com/morinim/ultra/blob/main/src/examples/knapsack.cc
