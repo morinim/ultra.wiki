@@ -73,7 +73,7 @@ As with any stochastic algorithm, we could encounter a poor initial random setup
 
 ---
 
-The full source for this example can be found in the [examples/knapsack.cc][knapsack_example] file.
+The full source for this example can be found in the [examples/knapsack/knapsack.cc][knapsack_example] file.
 
 ## Differential evolution and integer variables
 
@@ -103,6 +103,10 @@ de::search search(prob, fitness);
 ```
 
 Note the different initialization range for variables: `{-1.0, 1.0}`. It is important to emphasize that while the reproduction operation in DE can extend the search beyond the initialized range of the search space, the initialization range plays a critical role in shaping the early stages of the search process, influencing exploration, diversity, and convergence. The search extends beyond the initialized range gradually as the algorithm evolves. Poor initialization can lead to exploration in suboptimal areas or cause slower convergence.
+
+---
+
+The full source for this example can be found in the [examples/knapsack/knapsack02.cc][knapsack_example02] file.
 
 ## Brute force approach
 
@@ -140,6 +144,8 @@ knapsack(Solution, SolutionSum, Files, Target) :-
 ... and then take a long vacation.
 
 [branch_bound]: https://en.wikipedia.org/wiki/Branch_and_bound
-[knapsack_example]: https://github.com/morinim/ultra/blob/main/src/examples/knapsack.cc
+[knapsack_example]: https://github.com/morinim/ultra/blob/main/src/examples/knapsack/knapsack.cc
+[knapsack_example02]: https://github.com/morinim/ultra/blob/main/src/examples/knapsack/knapsack02.cc
+[knapsack_prolog]: https://github.com/morinim/ultra/blob/main/src/examples/knapsack/knapsack.pl
 [knapsack_problem]: https://en.wikipedia.org/wiki/Knapsack_problem
 [parameters]: https://github.com/morinim/ultra/blob/main/src/kernel/parameters.h
