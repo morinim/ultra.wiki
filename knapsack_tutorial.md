@@ -141,7 +141,7 @@ knapsack(Solution, SolutionSum, Files, Target) :-
   1408100352], 8547993600).
 ```
 
-... and then take a long vacation.
+... and then take a long vacation 🏖.
 
 [branch_bound]: https://en.wikipedia.org/wiki/Branch_and_bound
 [knapsack_example]: https://github.com/morinim/ultra/blob/main/src/examples/knapsack/knapsack.cc
