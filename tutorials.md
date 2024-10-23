@@ -3,6 +3,7 @@
 |Level            | Genetic Programming               | Genetic Algorithms   | Differential Evolution         |
 | ---             | ---                               | ---                  | ---                            |
 |**Introductory** | [Symbolic regression][8]          | [String guessing][5] | [Mathematical optimization][9] |
+|                 |                                   | [Knapsack][10]       | [Knapsack][10]                 |
 |                 |                                   | [Pathfinding][2]     |                                |
 |**Intermediate** | [Classification - Sonar][1]       | [Polyomino][6]       | [Scheduling][3]                |
 |                 |                                   | [Nonogram][7]        |                                |
@@ -23,5 +24,6 @@
 [7]: nonogram_tutorial
 [8]: symbolic_regression
 [9]: rastrigin_tutorial
+[10]: knapsack_tutorial
 [bibliography]: bibliography
 [terminology]: terminology
