@@ -8,7 +8,7 @@
 
 ---
 
-This is readily recognised as a traditional [knapsack problem][knapsack_problem]. One might attempt to solve it using standard integer linear programming methods, such as a branch-and-bound strategy. Unfortunately, the actual file sizes make this quite challenging.
+This is readily recognised as a traditional [knapsack problem][knapsack_problem]. One might attempt to solve it using standard integer linear programming methods, such as a [branch-and-bound][branchbound] strategy. Unfortunately, the actual file sizes make this quite challenging.
 
 Instead, we will use Evolutionary Algorithms to find a reasonable approximation.
 
@@ -104,6 +104,7 @@ de::search search(prob, fitness);
 
 Note the different initialization range for variables: `{-1.0, 1.0}`. It is important to emphasize that while the reproduction operation in DE can extend the search beyond the initialized range of the search space, the initialization range plays a critical role in shaping the early stages of the search process, influencing exploration, diversity, and convergence. The search extends beyond the initialized range gradually as the algorithm evolves. Poor initialization can lead to exploration in suboptimal areas or cause slower convergence.
 
-[parameters]: https://github.com/morinim/ultra/blob/main/src/kernel/parameters.h
+[branchbound]: https://en.wikipedia.org/wiki/Branch_and_bound
 [knapsack_example]: https://github.com/morinim/ultra/blob/main/src/examples/knapsack.cc
 [knapsack_problem]: https://en.wikipedia.org/wiki/Knapsack_problem
+[parameters]: https://github.com/morinim/ultra/blob/main/src/kernel/parameters.h
