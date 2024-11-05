@@ -96,6 +96,14 @@ Concurrency is a great performance boost but makes evolution non-repeatable.
 
 There isn't anymore a fixed type for representing fitness. User can employ the type more appropriate for the specific task provided that it satisfies the [`Fitness`][fitness_h] concept. However a [`fitnd`][fitness_h] class is available for *filling the gap*.
 
+### Serialisation-related changes
+
+Serialisation of floating point values now uses hexadecimal format (`std::hexfloat`) for impreoved precision and performance:
+- no rounding occurs when writing or reading a value formatted in this way;
+- operations on such values can be faster with a well tuned I/O library;
+- fewer digits are required to represent values exactly.
+
+Existing serialisation files have to accomodate this change.
 
 [fitness_h]: https://github.com/morinim/ultra/blob/main/src/kernel/fitness.h
 [search_h]: https://github.com/morinim/ultra/blob/main/src/kernel/search.h
