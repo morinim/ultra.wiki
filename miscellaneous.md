@@ -14,6 +14,7 @@ The usual sequence is:
 
 - `git switch -c new-feature` (create a new development branch)
 - (do what you have to do)
+- `git commit`
 - `git switch main`
 - `git merge --no-ff new-feature` (merge the new feature)
 - `git push origin main`
