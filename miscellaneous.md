@@ -16,7 +16,7 @@ The usual sequence is:
 - (do what you have to do)
 - `git commit`
 - `git switch main`
-- `git merge --no-ff new-feature` (merge the new feature)
+- `git merge --squash new-feature` (merge the new feature)
 - `git push origin main`
 - `git branch -d new-feature` (delete the local development branch)
 - `git push origin --delete new-feature` (possibly delete the development branch from the central repository)
