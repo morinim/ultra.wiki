@@ -107,7 +107,7 @@ Existing serialisation files have to accommodate this change.
 
 ### Search logs
 
-As before data are written in a CSV-like fashion and are partitioned in blocks separated by two blank lines:
+As before, the data are written in a CSV-like fashion and are partitioned into blocks separated by two blank lines:
 ```
 [BLOCK_1]\n\n
 [BLOCK_2]\n\n
@@ -121,8 +121,10 @@ where each block is a set of lines such as this:
 data_1 [space] data_2 [space] ... [space] data_n
 ```
 
-The `data_x` fields are somewhat changed, they're less human readable but automatic parsing is simpler (see the WOPR tool).
+The `data_x` fields are somewhat changed, they're less human readable but automatic parsing is simpler (see the [WOPR][wopr] tool and the `search_log.tcc` file).
 
 [fitness_h]: https://github.com/morinim/ultra/blob/main/src/kernel/fitness.h
 [search_h]: https://github.com/morinim/ultra/blob/main/src/kernel/search.h
+[search_log_tcc]: https://github.com/morinim/ultra/blob/main/src/kernel/search_log.tcc
 [tutorials]: tutorials
+[wopr]: https://github.com/morinim/ultra/blob/main/src/wopr/wopr.cc
