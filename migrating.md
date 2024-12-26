@@ -121,7 +121,7 @@ where each block is a set of lines such as this:
 data_1 [space] data_2 [space] ... [space] data_n
 ```
 
-The `data_x` fields are somewhat changed, they're less human readable but automatic parsing is simpler (see the [WOPR][wopr] tool and the `search_log.tcc` file).
+The `data_x` fields are somewhat changed, they're less human readable but automatic parsing is simpler (see the [WOPR][wopr] tool and the [`search_log.tcc`][search_log_tcc] file).
 
 [fitness_h]: https://github.com/morinim/ultra/blob/main/src/kernel/fitness.h
 [search_h]: https://github.com/morinim/ultra/blob/main/src/kernel/search.h
