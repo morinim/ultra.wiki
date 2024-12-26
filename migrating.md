@@ -98,12 +98,30 @@ There isn't anymore a fixed type for representing fitness. User can employ the t
 
 ### Serialisation-related changes
 
-Serialisation of floating point values now uses hexadecimal format (`std::hexfloat`) for impreoved precision and performance:
+Serialisation of floating point values now uses hexadecimal format (`std::hexfloat`) for improved precision and performance:
 - no rounding occurs when writing or reading a value formatted in this way;
 - operations on such values can be faster with a well tuned I/O library;
 - fewer digits are required to represent values exactly.
 
-Existing serialisation files have to accomodate this change.
+Existing serialisation files have to accommodate this change.
+
+### Search logs
+
+As before data are written in a CSV-like fashion and are partitioned in blocks separated by two blank lines:
+```
+[BLOCK_1]\n\n
+[BLOCK_2]\n\n
+...
+[BLOCK_x]
+```
+
+where each block is a set of lines such as this:
+
+```
+data_1 [space] data_2 [space] ... [space] data_n
+```
+
+The `data_x` fields are somewhat changed, they're less human readable but automatic parsing is simpler (see the WOPR tool).
 
 [fitness_h]: https://github.com/morinim/ultra/blob/main/src/kernel/fitness.h
 [search_h]: https://github.com/morinim/ultra/blob/main/src/kernel/search.h
