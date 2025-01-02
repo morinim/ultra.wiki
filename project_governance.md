@@ -2,7 +2,7 @@
 
 Project Name: ULTRA
 
-Owner: [Manlio Morini](https://github.com/morinim)
+Owner: [Manlio Morini][morinim]
 
 ## 1. Purpose of this Document
 
@@ -52,7 +52,7 @@ All contributions must comply with the licensing terms.
 
 The primary method of communication is through the GitHub repository (e.g., issues, pull requests, and discussions).
 
-Updates and announcements will be posted in the repository's [README.md] and/or in the [project's site][site].
+Updates and announcements will be posted in the repository's [README.md][readme] and/or in the [project's site][site].
 
 ## 7. Amendments
 
@@ -66,4 +66,6 @@ Last Updated: 2025-01-02
 [contributing]: https://github.com/morinim/ultra/blob/main/CONTRIBUTING.md
 [MPLv2]: https://www.mozilla.org/MPL/2.0/
 [LICENSE]: https://github.com/morinim/ultra/blob/master/LICENSE
+[morinim]: https://github.com/morinim
+[readme]: https://github.com/morinim/ultra/blob/main/README.md
 [site]: https://www.ultraevolution.org
