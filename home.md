@@ -13,7 +13,7 @@ Be sure to read the [contributing] guide before opening a pull request.
 | ❔ [FAQ]                        | 🔧 [Build][build]              | ⌨ [Coding style][coding_style]    |
 | ⚡ [Features][features]         | 📚 [Tutorials][tutorials]      | 🌀 [Development cycle][dev_cycle] |
 | 🚀 [Contributing][contributing] | 🔬 [Anatomy of Ultra][anatomy] | ⓜ [Miscellaneous][misc]          |
-|                                 | ⎔ [API]                       |                                   |
+| [Project governance][governance]| ⎔ [API]                       |                                   |
 
 
 ## Hot topics
@@ -35,6 +35,7 @@ Be sure to read the [contributing] guide before opening a pull request.
 [dev_cycle]: development_cycle
 [FAQ]: faq
 [features]: features
+[governance]: project_governance
 [migrating]: migrating
 [misc]: miscellaneous
 [tutorials]: tutorials
