@@ -22,18 +22,18 @@ The tool employs several visualisation methods:
 
 - **Dynamic File**
 
-    WOPR uses the dynamic file to generate an error bars plot showing the mean and standard deviation of the population's fitness, alongside the best fitness achieved in each generation. A sequence list of the best individuals found is also maintained for reference.
+  WOPR uses the dynamic file to generate an error bars plot showing the mean and standard deviation of the population's fitness, alongside the best fitness achieved in each generation. A sequence list of the best individuals found is also maintained for reference.
 
 - **Population File**
 
-    Data from the population file is used to create a scatter plot showing the number of individuals clustered by fitness.
+  Data from the population file is used to create a scatter plot showing the number of individuals clustered by fitness.
 
 - **Layers File**
 
-    The layers file is used to produce:
+  The layers file is used to produce:
 
-        - a heat map where each row represents a layer and each column represents the fitness of an individual;
-        - an error bars diagram illustrating the range of ages encompassed by the individuals in each layer.
+  - a heat map where each row represents a layer and each column represents the fitness of an individual;
+  - an error bars diagram illustrating the range of ages encompassed by the individuals in each layer.
 
 
 [wargames]: https://en.wikipedia.org/wiki/WarGames
