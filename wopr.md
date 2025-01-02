@@ -1,6 +1,6 @@
 # WOPR - Visualisation Tool for ULTRA
 
-Analyzing the large amount of data produced by evolutionary algorithms is a challenging task.
+Analysing the large amount of data produced by evolutionary algorithms is a challenging task.
 
 WOPR is a visualisation tool designed to display such data at various levels, enabling a deeper understanding of the underlying evolutionary process.
 
@@ -16,7 +16,7 @@ ULTRA can be configured to produce several types of search logs:
 
 Once the evolution process begins, ULTRA continuously updates these files generation by generation. In parallel, WOPR polls the files and generates graphical representations of the current state and the *trajectory* of the system.
 
-## Methods of Visualization
+## Methods of Visualisation
 
 The tool employs several visualisation methods:
 
