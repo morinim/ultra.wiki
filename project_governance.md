@@ -34,9 +34,9 @@ This document outlines the governance structure, roles, and responsibilities for
 
 The Project Owner has the final say on all decisions regarding the repository.
 
-Contributions are accepted based on their alignment with the project’s goals and quality standards.
+Contributions are accepted based on their alignment with the project's goals and quality standards.
 
-Significant changes (e.g., introducing breaking changes or altering the project’s scope) will involve community input via discussions or issues.
+Significant changes (e.g., introducing breaking changes or altering the project's scope) will involve community input via discussions or issues.
 
 ## 4. Contribution Guidelines
 
