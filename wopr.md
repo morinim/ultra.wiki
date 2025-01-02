@@ -14,17 +14,26 @@ ULTRA can be configured to produce several types of search logs:
 - the **layers file** provides a snapshot of each layer in the population structure, detailing data such as ages and fitness levels;
 - the **population file** offers a detailed representation of the clustering of individuals during evolution.
 
-Once the evolution process is started, ULTRA pours, generation after generation, new data in these files. In parallel WOPR polls the files and produces a graphical representation of the situation and of the *trajectory* of the system.
+Once the evolution process begins, ULTRA continuously updates these files generation by generation. In parallel, WOPR polls the files and generates graphical representations of the current state and the *trajectory* of the system.
 
 ## Methods of Visualization
 
-There are several visualization methods adopted by the tool:
+The tool employs several visualisation methods:
 
-- the dynamic file feeds an error bars plot showing the mean and the standard deviation of the fitness of the population in addition to the best fitness reached per generation. A list of the sequence of best individuals found is maintained for reference;
-- the population file is used for a scattered plot of the number of individuals clustered by fitness;
-- the layers file produces:
-    - a heat map where every line represents a layer and every column the fitness of the individual;
-    - an error bars diagram with the range of ages the individuals of each layer encompass.
+- **Dynamic File**
+
+    WOPR uses the dynamic file to generate an error bars plot showing the mean and standard deviation of the population's fitness, alongside the best fitness achieved in each generation. A sequence list of the best individuals found is also maintained for reference.
+
+- **Population File**
+
+    Data from the population file is used to create a scatter plot showing the number of individuals clustered by fitness.
+
+- **Layers File**
+
+    The layers file is used to produce:
+
+        - a heat map where each row represents a layer and each column represents the fitness of an individual;
+        - an error bars diagram illustrating the range of ages encompassed by the individuals in each layer.
 
 
 [wargames]: https://en.wikipedia.org/wiki/WarGames
