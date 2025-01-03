@@ -13,6 +13,7 @@ Be sure to read the [contributing] guide before opening a pull request.
 | ❔ [FAQ]                           | 🔧 [Build][build]              | ⌨ [Coding style][coding_style]   |
 | ⚡ [Features][features]            | 📚 [Tutorials][tutorials]      | 🌀 [Development cycle][dev_cycle] |
 | 🚀 [Contributing][contributing]    | 🔬 [Anatomy of Ultra][anatomy] | ⓜ [Miscellaneous][misc]          |
+| 🧭 [Project governance][governance]| 📈 [WOPR]                      |                                   |
 | 🧭 [Project governance][governance]| ⎔ [API]                       |                                   |
 
 
@@ -20,9 +21,6 @@ Be sure to read the [contributing] guide before opening a pull request.
 
 - If you're coming from Vita, take a look at the [migrating from Vita][migrating] page.
 - Some notes about [csv datasets][dataset_format] and [dataframe] class.
-
-
-
 
 
 [anatomy]: anatomy
@@ -39,3 +37,4 @@ Be sure to read the [contributing] guide before opening a pull request.
 [migrating]: migrating
 [misc]: miscellaneous
 [tutorials]: tutorials
+[WOPR]: wopr
