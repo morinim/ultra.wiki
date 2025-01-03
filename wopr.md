@@ -1,5 +1,7 @@
 # WOPR - Visualisation Tool for ULTRA
 
+<img src="img/fictional_wopr.webp" width=400 alt="" />
+
 Analysing the large amount of data produced by evolutionary algorithms is a challenging task.
 
 WOPR is a visualisation tool designed to display such data at various levels, enabling a deeper understanding of the underlying evolutionary process.
