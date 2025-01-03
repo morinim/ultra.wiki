@@ -20,24 +20,26 @@ As the evolution process progresses, ULTRA continuously updates these files gene
 
 ## Methods of Visualisation
 
-WOPR employs a variety of visualisation methods to present data effectively:
+WOPR employs a variety of visualisation methods to present data effectively.
 
-- **Dynamic File**
+---
 
-  - Generates an error bars plot displaying the mean and standard deviation of the population's fitness, alongside the best fitness achieved in each generation.
-  - Maintains a sequence list of the best individuals found for reference.
+### Dynamic File
 
-- **Population File**
+- Generates an error bars plot displaying the mean and standard deviation of the population's fitness, alongside the best fitness achieved in each generation.
+- Maintains a sequence list of the best individuals found for reference.
 
-  - Creates a scatter plot showing the number of individuals clustered by fitness.
-  - Produces a shaded plot illustrating the trend of the entropy.
+### Population File
 
-- **Layers File**
+- Creates a scatter plot showing the number of individuals clustered by fitness.
+- Produces a shaded plot illustrating the trend of the entropy.
 
-  The layers file is used to produce:
+### Layers File
 
-  - Produces a heat map where each row represents a layer and each column corresponds to the fitness of an individual.
-  - Generates an error bars diagram illustrating the range of ages within each layer, with vertical lines marking the suprema (upper bounds) for ages of individuals in a given layer.
+- Produces a heat map where each row represents a layer and each column corresponds to the fitness of an individual.
+- Generates an error bars diagram illustrating the range of ages within each layer, with vertical lines marking the suprema (upper bounds) for ages of individuals in a given layer.
+
+---
 
 By transforming complex data into clear, visually intuitive formats, WOPR provides researchers with powerful tools to explore and understand the dynamics of evolutionary algorithms.
 
