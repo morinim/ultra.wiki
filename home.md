@@ -14,7 +14,7 @@ Be sure to read the [contributing] guide before opening a pull request.
 | ⚡ [Features][features]            | 📚 [Tutorials][tutorials]      | 🌀 [Development cycle][dev_cycle] |
 | 🚀 [Contributing][contributing]    | 🔬 [Anatomy of Ultra][anatomy] | ⓜ [Miscellaneous][misc]          |
 | 🧭 [Project governance][governance]| 📈 [WOPR]                      |                                   |
-| 🧭 [Project governance][governance]| ⎔ [API]                       |                                   |
+|                                    | ⎔ [API]                       |                                   |
 
 
 ## Hot topics
