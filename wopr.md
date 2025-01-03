@@ -37,7 +37,7 @@ WOPR employs a variety of visualisation methods to present data effectively.
 ### Layers File
 
 - Produces a heat map where each row represents a layer and each column corresponds to the fitness of an individual.
-- Generates an error bars diagram illustrating the range of ages within each layer, with vertical lines marking the suprema (upper bounds) for ages of individuals in a given layer.
+- Generates an error bars diagram illustrating the range of ages within each layer, with vertical lines marking the *suprema* (upper bounds) for ages of individuals in a given layer.
 
 ---
 
