@@ -24,20 +24,21 @@ WOPR employs a variety of visualisation methods to present data effectively.
 
 ---
 
-### Dynamic File
+### Plots depending on dynamic file
 
-- Generates an error bars plot displaying the mean and standard deviation of the population's fitness, alongside the best fitness achieved in each generation.
-- Maintains a sequence list of the best individuals found for reference.
+- Error bars plot displaying the mean and standard deviation of the population's fitness, alongside the best fitness achieved in each generation.
+- Error bars plot showing the mean, max and standard deviation of the population's age grouped by generation.
+- Combo box maintaining a sequence list of the best individuals found.
 
-### Population File
+### Plots depending on population file
 
-- Creates a scatter plot showing the number of individuals clustered by fitness.
-- Produces a shaded plot illustrating the trend of the entropy.
+- Histogram showing the number of individuals clustered by fitness bins.
+- Shaded plot illustrating the trend of the entropy.
 
-### Layers File
+### Plots depending on layers file
 
-- Produces a heat map where each row represents a layer and each column corresponds to the fitness of an individual.
-- Generates an error bars diagram illustrating the range of ages within each layer, with vertical lines marking the *suprema* (upper bounds) for ages of individuals in a given layer.
+- Heat map where each row represents a layer and each column corresponds to the fitness of an individual.
+- Error bars diagram illustrating the range of ages within each layer, with vertical lines marking the *suprema* (upper bounds) for ages of individuals in a given layer.
 
 ---
 
