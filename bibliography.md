@@ -135,3 +135,17 @@
 > This is an open set of lecture notes on metaheuristics algorithms, intended for undergraduate students, practitioners, programmers, and other non-experts. It was developed as a series of lecture notes for an undergraduate course I taught at GMU. The chapters are designed to be printable separately if necessary. As it's lecture notes, the topics are short and light on examples and theory. It's best when complementing other texts. With time, I might remedy this.
 >
 > What is a Metaheuristic? A common but unfortunate name for any stochastic optimization algorithm intended to be the last resort before giving up and using random or brute-force search. Such algorithms are used for problems where you don't know how to find a good solution, but if shown a candidate solution, you can give it a grade. The algorithmic family includes genetic algorithms, hill-climbing, simulated annealing, ant colony optimization, particle swarm optimization, and so on.
+
+#### 20
+- **Alleles, loci, and the traveling salesman problem**
+- *David E. Goldberg and Robert Lingle; 1985, Proceedings of the 1st International Conference on Genetic Algorithms pages 154-159*
+
+> We start this paper by making several seemingly not-too-related observations:
+>
+> Simple genetic algorithms work well in problems which can be coded so the underlying building blocks (highly fit, short defining length schemata) lead to improved performance.
+>
+> There are problems (more properly, codings for problems) that are GA-Hard - difficult for the normal reproduction+crossover+mutation processes of the simple genetic algorithm.
+>
+> Inversion is the conventional answer when genetic algorithmists are asked how they intend to find good string orderings, but inversion has never done much in empirical studies to date.
+>
+> Despite numerous rumored attempts, the traveling salesman problem has not succumbed to genetic algorithm-like solution.
