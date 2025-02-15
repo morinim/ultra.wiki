@@ -11,6 +11,7 @@
 ## Algorithms
 
 * Advanced linear genetic programming representation [[1](bibliography#1)][[2](bibliography#2)].
+* Multiple crossover operators: one-point, two-point, uniform crossover, PMX, tree crossover.
 * ALPS (Age-Layered Population Structure) [[9](bibliography#9)].
 * Brood recombination [[6](bibliography#6)][[7](bibliography#7)]
 * Cache for improving performance.
@@ -21,7 +22,6 @@
 * Steady state kernel.
 * STGP (Strongly Typed Genetic Programming) [[10](bibliography#10)].
 * Team support [[16](bibliography#16)].
-* Multiple crossover operators: one-point, two-point, uniform crossover, PMX, tree crossover.
 
 ## Data
 
