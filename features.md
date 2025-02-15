@@ -21,7 +21,7 @@
 * Steady state kernel.
 * STGP (Strongly Typed Genetic Programming) [[10](bibliography#10)].
 * Team support [[16](bibliography#16)].
-* Multiple crossover operators: one-point, two-point, uniform crossover for GAs/GP; uniform crossover, PMX for HGAs; tree crossover for GP.
+* Multiple crossover operators: one-point, two-point, uniform crossover, PMX, tree crossover.
 
 ## Data
 
