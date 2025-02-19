@@ -23,7 +23,7 @@ We will see that these two encodings behave differently. In Ultra we adopt the s
 ```C++
 const int NQUEENS(8);
 
-vita::ga_problem prob(NQUEENS, {0, NQUEENS});
+ga::problem prob(NQUEENS, {0, NQUEENS});
 ```
 
 which is a short cut for:
@@ -31,10 +31,10 @@ which is a short cut for:
 ```C++
 const int NQUEENS(8);
 
-vita::ga_problem prob;
+ga::problem prob;
 
 for (int i(0): i < NQUEENS; ++i)
-  prob.insert(range(0, 8));
+  prob.insert({0, 8});
 ```
 
 ## Fitness function
@@ -50,7 +50,7 @@ Figure shows a state with `h = 17`. The figure also shows the values of all its 
 A fitness function should return higher values for better states, so for this task we use `f = -h` (in general [minimizing a function `g` is equivalent to maximizing `-g`][minmax]). The code is quite straight:
 
 ```C++
-auto f = [](const vita::i_ga &x) -> vita::fitness_t
+auto f = [](const ga::invividual &x)
 {
   double attacks(0);
 
@@ -68,18 +68,18 @@ auto f = [](const vita::i_ga &x) -> vita::fitness_t
     }
   }
 
-  return {-attacks};
+  return -attacks;
 };
 ```
 
 ## Evolution
 
 ```C++
-vita::ga_search<decltype(f)> search(prob, f);
+ga::search search(prob, f);
 auto result = search.run();
 ```
 
-The `ga_search` class drives the evolution.
+The `ga::search` class drives the evolution.
 
 It's interesting to note the crossover operator depends on the encoding. If a 24-bit encoding is used instead of 8-numbers, then the crossover point has a change (2/3 in case of one point crossover) of being in the middle of a digit, which results in an essentially arbitrary mutation of that digit.
 
