@@ -6,7 +6,7 @@ The [eight queens puzzle](https://en.wikipedia.org/wiki/Eight_queens_puzzle) is 
 
 ---
 
-**NOTE**. The following example is derived from [Artificial Intelligence: A Modern Approach](https://github.com/morinim/vita/wiki/bibliography#11).
+**NOTE**. The following example is derived from [Artificial Intelligence: A Modern Approach](https://github.com/morinim/ultra/wiki/bibliography#21).
 
 ---
 
