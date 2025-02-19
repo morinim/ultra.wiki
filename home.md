@@ -8,21 +8,19 @@ Be sure to read the [contributing] guide before opening a pull request.
 
 ## Overview table
 
-| EVERYONE                        | USERS                          | DEV-CONTRIBUTORS                 |
-| ---                             | ---                            | ---                              |
-| ❔ [FAQ]                        | 🔧 [Build][build]              | ⌨ [Coding style][coding_style]    |
-| ⚡ [Features][features]         | 📚 [Tutorials][tutorials]      | 🌀 [Development cycle][dev_cycle] |
-| 🚀 [Contributing][contributing] | 🔬 [Anatomy of Ultra][anatomy] | ⓜ [Miscellaneous][misc]          |
-|                                 | ⎔ [API]                       |                                   |
+| EVERYONE                           | USERS                         | DEV-CONTRIBUTORS                 |
+| ---                                | ---                           | ---                              |
+| ❔ [FAQ]                           | 🔧 [Build][build]              | ⌨ [Coding style][coding_style]   |
+| ⚡ [Features][features]            | 📚 [Tutorials][tutorials]      | 🌀 [Development cycle][dev_cycle] |
+| 🚀 [Contributing][contributing]    | 🔬 [Anatomy of Ultra][anatomy] | ⓜ [Miscellaneous][misc]          |
+| 🧭 [Project governance][governance]| 📈 [WOPR]                      |                                  |
+|                                    | 🧩 [API]                       |                                  |
 
 
 ## Hot topics
 
 - If you're coming from Vita, take a look at the [migrating from Vita][migrating] page.
 - Some notes about [csv datasets][dataset_format] and [dataframe] class.
-
-
-
 
 
 [anatomy]: anatomy
@@ -35,6 +33,8 @@ Be sure to read the [contributing] guide before opening a pull request.
 [dev_cycle]: development_cycle
 [FAQ]: faq
 [features]: features
+[governance]: project_governance
 [migrating]: migrating
 [misc]: miscellaneous
 [tutorials]: tutorials
+[WOPR]: wopr
