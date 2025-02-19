@@ -18,7 +18,7 @@ Classical GAs represent a state (here called chromosome or individual) with a st
 
 Alternatively each individual can be represented as an eight-numbers (in the `[1,8]` interval) vector.
 
-We will see that these two encodings behave differently. In Vita we adopt the second representation (with the difference that, as usual in C/C++, the interval is `[0,7]` instead of `[1,8]`):
+We will see that these two encodings behave differently. In Ultra we adopt the second representation (with the difference that, as usual in C/C++, the interval is `[0,7]` instead of `[1,8]`):
 
 ```C++
 const int NQUEENS(8);
