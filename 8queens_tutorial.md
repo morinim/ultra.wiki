@@ -35,7 +35,7 @@ const int NQUEENS(8);
 
 ga::problem prob;
 
-for (int i(0): i < NQUEENS; ++i)
+for (int i(0); i < NQUEENS; ++i)
   prob.insert({0, 8});
 ```
 
@@ -47,12 +47,12 @@ The global minimum of this function is `0`, which occurs only at perfect solutio
 
 ![Heuristic cost function](img/8queens02.png)
 
-The figure shows a state with `h = 17`. It also displayss the values of all its successors, with the best successors having `h = 12`.
+The figure shows a state with `h = 17`. It also displays the values of all its successors, with the best successors having `h = 12`.
 
 A fitness function should return higher values for better states, Thus, for this task, we use `f = -h` (in general [minimizing a function `g` is equivalent to maximizing `-g`][minmax]). The implementation is quite straight:
 
 ```C++
-auto f = [](const ga::invividual &x)
+auto f = [](const ga::individual &x)
 {
   double attacks(0);
 
@@ -83,7 +83,7 @@ auto result = search.run();
 
 The `ga::search` class drives the evolution.
 
-It's interesting to note that the crossover operator depends on the encoding. If a 24-bit encoding is used instead of eight-numbers encoding, the the crossover point has a change (2/3 in case of one point crossover) of being in the middle of a digit, which results in an essentially arbitrary mutation of that digit.
+It's interesting to note that the crossover operator depends on the encoding. If a 24-bit encoding is used instead of eight-numbers encoding, the crossover point has a change (2/3 in case of one point crossover) of being in the middle of a digit, which results in an essentially arbitrary mutation of that digit.
 
 The source code of the complete example is contained in the [examples/8queens/8queens.cc](https://github.com/morinim/ultra/blob/main/src/examples/8queens/8queens.cc) file.
 
@@ -101,6 +101,10 @@ The gene type definitions also contain information on the permissible value rang
 We're going to use a `hga::permutation` gene:
 
 ```C++
+hga::problem prob;
+prob.insert<hga::permutation>(NQUEENS);
 ```
+
+This means that our problem can be tackled by an individual based on a single gene of `hga::permutation` type; the parameter `NQUEENS` specifies the length of the permutation.
 
 [minmax]: https://math.stackexchange.com/q/333623
