@@ -92,7 +92,7 @@ This is a quite trivial puzzle for GAs (indeed brute-force algorithms to count t
 
 ## Eight Queens Puzzle with (heterogeneous) Genetic Algorithms
 
-Here the heterogeneous genetic algorithms (HGA) implementation comes to the rescue. The `ga::individual`s presented above are well-suited for processing tasks involving continuous, mixed-integer, pure-integer, or combinatorial optimization. However, for a combination of these optimization areas, mapping them to simple strings of values becomes increasingly difficult, depending on the task. The a `hga::individual` (`hga` stands for heterogeneous GA) extends the gene concept.
+Here the heterogeneous genetic algorithms (HGA) implementation comes to the rescue. The `ga::individual`s presented above are well-suited for processing tasks involving continuous, mixed-integer, pure-integer, or combinatorial optimization. However, for a combination of these optimization areas, mapping them to simple strings of values becomes increasingly difficult, depending on the task. The `hga::individual` (`hga` stands for heterogeneous GA) extends the gene concept.
 
 A gene is considered to be the description of an element or elementary trait of the phenotype, which may have multiple parameters. For this purpose, gene types are defined, containing as many parameters of the appropriate data type as are required to describe the particular element of the phenotype. A chromosome now consists of genes as data objects of the gene types, whereby, depending on the application, each gene type occurs exactly once as a gene or can be contained in the chromosome any number of times.
 
