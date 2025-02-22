@@ -7,7 +7,7 @@
 |                 |                                   | [Pathfinding][2]     |                                |
 |**Intermediate** | [Classification - Sonar][1]       | [Polyomino][6]       | [Scheduling][3]                |
 |                 |                                   | [Nonogram][7]        |                                |
-|**Advanced**     | [Minimal Military Simulator][4]   |                      |                                |
+|**Advanced**     |                                   |                      |                                |
 
 ## Also consider
 
