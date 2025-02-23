@@ -87,7 +87,7 @@ It's interesting to note that the crossover operator depends on the encoding. If
 
 The source code of the complete example is contained in the [examples/8queens/8queens.cc](https://github.com/morinim/ultra/blob/main/src/examples/8queens/8queens.cc) file.
 
-This is a quite trivial puzzle for GAs (indeed brute-force algorithms to count the number of solutions are computationally manageable for `NQUEENS = 8`), but it becomes intractable for problems where $n ≥ 20$, as $20! = 2.433 × 1018$.
+This is a quite trivial puzzle for GAs (indeed brute-force algorithms to count the number of solutions are computationally manageable for `NQUEENS = 8`), but it becomes rapidly intractable for problems with larger boards.
 
 
 ## Eight Queens Puzzle with (heterogeneous) Genetic Algorithms
@@ -107,4 +107,7 @@ prob.insert<hga::permutation>(NQUEENS);
 
 This means that our problem can be tackled by an individual based on a single gene of `hga::permutation` type; the parameter `NQUEENS` specifies the length of the permutation.
 
+Using permutations we effectively reduce the search space from $NQUEENS^NQUEENS$ to $NQUEENS!$. Also the crossover operator, by recognising, the state as a permutation will adopt a specific algorithm ([PMX]).
+
 [minmax]: https://math.stackexchange.com/q/333623
+[PMX]: https://ultraevolution.org/blog/pmx_crossover/
