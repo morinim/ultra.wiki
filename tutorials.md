@@ -1,13 +1,13 @@
 ## Overview
 
-|Level            | Genetic Programming               | Genetic Algorithms   | Differential Evolution         |
-| ---             | ---                               | ---                  | ---                            |
-|**Introductory** | [Symbolic regression][8]          | [String guessing][5] | [Mathematical optimization][9] |
-|                 |                                   | [Knapsack][10]       | [Knapsack][10]                 |
-|                 |                                   | [Pathfinding][2]     |                                |
-|**Intermediate** | [Classification - Sonar][1]       | [Polyomino][6]       | [Scheduling][3]                |
-|                 |                                   | [Nonogram][7]        |                                |
-|**Advanced**     |                                   |                      |                                |
+|Level            | Genetic Programming               | Genetic Algorithms   | Heterogeneous GAs | Differential Evolution         |
+| ---             | ---                               | ---                  | ---               | ---                            |
+|**Introductory** | [Symbolic regression][8]          | [String guessing][5] |                   | [Mathematical optimization][9] |
+|                 |                                   | [Knapsack][10]       |                   | [Knapsack][10]                 |
+|                 |                                   | [Pathfinding][2]     |                   |                                |
+|**Intermediate** | [Classification - Sonar][1]       | [Polyomino][6]       |                   | [Scheduling][3]                |
+|                 |                                   | [Nonogram][7]        |                   |                                |
+|**Advanced**     |                                   |                      |                   |                                |
 
 ## Also consider
 
