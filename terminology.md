@@ -1,8 +1,8 @@
-The following terms will come up repeatedly in other documents about Ultra.
+The following terms will come up repeatedly in Ultra-related documents.
 
 ## Class imbalance
 
-The class imbalance problem typically occurs when there are many more instances of some classes than others. In such cases, standard classifiers tend to be overwhelmed by the large classes and ignore the small ones.
+The class imbalance problem arises when certain classes have significantly more instances than others. In such cases, standard classifiers tend to favour the larger classes while neglecting the smaller ones.
 
 ## Example
 
@@ -10,57 +10,67 @@ An [instance](#instance) (with its features) and a [label](#label).
 
 In Ultra the class representing an example is `dataframe::example` (see [dataframe.h][1] and [dataframe.cc][2]).
 
+## Heterogeneous Genetic Algorithm (HGA)
+
+Expanding the problem domain of Genetic Algorithms is possible through more complex encoding of solution pools. This is achieved by concatenating multiple types of heterogeneously encoded genes into a single chromosome.
+
+This approach enables solving optimization problems that require vastly different definition domains for the problem parameters. For example, in cascaded controller tuning, the internal loop controller may be a conventional regulator with three parameters, while the external loop could implement a linguistic controller (such as a fuzzy system) with a fundamentally different structure. Such encoding requires a specialized crossover mechanism that recombines the chromosome by section. This technique is particularly useful for modelling and simulating complex adaptive systems, including evolutionary processes.
+
+In Ultra the class used for HGA chromosomes is `hga::individual` (see [hga/individual.h][1] and [hga/individual.cc][2]).
+
 ## Instance
 
-The thing about which you want to make a prediction. For example, the instance might be an image that you want to classify as either *hotdog* or *not hotdog* ([Silicon Valley: Season 4 Episode 4](https://www.youtube.com/watch?v=ACmydtFDTGs)).
+An entity for which a prediction is made. For example, an instance might be an image classified as either *hotdog* or *not hotdog* ([Silicon Valley: Season 4 Episode 4](https://www.youtube.com/watch?v=ACmydtFDTGs)).
 
 ## Feature
 
 A property of an [instance](#instance) used in a prediction task. For example, a car might have a feature *Mileage*.
 
-NOTE: in Machine Learning a feature has several meanings depending on the context. It can be a data type (e.g. *Mileage*) or a data type plus its value. Many people use the words *attribute* and *feature* interchangeably (it also happens in this wiki).
+NOTE: in Machine Learning a feature has several meanings depending on the context. It can refer to a data type (e.g. *Mileage*) or a data type along with its value. Many people use *attribute* and *feature* interchangeably (including in this wiki).
 
 ## Label
 
-An answer for a prediction task, either the answer produced by the machine learning system, or the right answer supplied in training data.
+An answer for a prediction task, either the machine learning system's output or the correct answer provided in the training data.
 
 For example, the label for an image might be *hotdog*.
 
-Consider that:
+Consider the following:
 
-- *symbolic regression* tasks have a number as label and it can be accessed via the `label_as` function;
-- although *classification* tasks might codify classes with different, problem-specific data types, Ultra always uses its own scheme encoding classes with an integer (`class_t`). This allows a simpler, uniform, manipulation.
+- in *symbolic regression* tasks, labels are numerical values and can be accessed via the `label_as` function;
+- in *classification* tasks, class labels may be encoded using different data types. However, Ultra employs a uniform scheme where classes are represented as integers (`class_t`). This simplifies data handling and manipulation.
 
-  The actual label can be accessed via the `label(example)` function and the original label via the `dataframe::class_name` method.
+  The actual label can be accessed via the `label(example)` function, while the original label can be retrieved using the `dataframe::class_name` method.
 
 ## Metric
 
-A number that you care about. May or may not be directly optimized.
+A numerical value of interest. It may or may not be directly optimized.
 
 ## Model
 
-A statistical representation of a prediction task. You train a model on examples then use the model to make predictions.
+A statistical representation of a prediction task. A model is trained on examples and subsequently used to make predictions.
 
 ## Objective
 
-A metric that your algorithm is trying to optimize.
+A metric that the algorithm aims to optimize.
 
 ## Pipeline
 
-The infrastructure surrounding a machine learning algorithm. Includes gathering the data from the front end, putting it into training data files, training one or more models, and exporting the models to production.
+The infrastructure surrounding a machine learning algorithm. It encompasses data collection from the front end, processing into training data files, training one or more models, and deploying the models into production.
 
 ## Primitive set
 
-The primitive set is the alphabet of a genetic programming program. It consists of a **terminal set** (the variables, constants and functions with no arguments) and of a **function set** (functions and constructs  driven by the nature of the problem domain).
+The primitive set is the alphabet of a genetic programming program. It consists of a **terminal set** (variables, constants, and functions without arguments) and a **function set** (functions and constructs driven by the the problem domain).
 
 ## Stratified sampling
 
-Stratified sampling is a sampling technique used in statistics and machine learning to ensure that the distribution of samples across different classes or categories remains representative of the population.
+Stratified sampling is a technique used in statistics and machine learning to ensure that the distribution of samples across different classes or categories remains representative of the population.
 
-The population is divided into distinct groups based on certain characteristics (such as age, gender, income level...) and then samples are randomly selected from each group in proportion to their representation in the population. This helps to ensure that each subgroup is adequately represented in the sample so reducing the potential for bias in the analysis.
+The population is divided into distinct groups based on specific characteristics (e.g., age, gender, income level), and samples are then randomly selected from each group in proportion to their representation in the population. This method helps ensure adequate representation of each subgroup, reducing potential bias in the analysis.
 
-The method is particularly useful when dealing with imbalanced datasets, where certain classes or categories are significantly more prevalent than others. The goal of stratified sampling is to maintain the proportions of different classes in the sample that closely reflect their proportions in the entire population.
+Stratified sampling is particularly useful when handling imbalanced datasets, where certain classes or categories are significantly more prevalent than others. The goal is to maintain class proportions in the sample that closely reflect those in the overall population.
 
 
 [1]: https://github.com/morinim/ultra/blob/main/src/kernel/gp/src/dataframe.h
 [2]: https://github.com/morinim/ultra/blob/main/src/kernel/gp/src/dataframe.cc
+[3]: https://github.com/morinim/ultra/blob/main/src/kernel/hga/individual.h
+[4]: https://github.com/morinim/ultra/blob/main/src/kernel/hga/individual.cc
