@@ -85,7 +85,7 @@ The `ga::search` class drives the evolution.
 
 It's interesting to note that the crossover operator depends on the encoding. If a 24-bit encoding is used instead of eight-numbers encoding, the crossover point has a change (2/3 in case of one point crossover) of being in the middle of a digit, which results in an essentially arbitrary mutation of that digit.
 
-The source code of the complete example is contained in the [examples/8queens/8queens.cc](https://github.com/morinim/ultra/blob/main/src/examples/8queens/8queens.cc) file.
+The source code of the complete example is contained in the [examples/8queens/8queens.cc][example00] file.
 
 This is a quite trivial puzzle for GAs (indeed brute-force algorithms to count the number of solutions are computationally manageable for `NQUEENS = 8`), but it becomes rapidly intractable for problems with larger boards.
 
@@ -107,7 +107,19 @@ prob.insert<hga::permutation>(NQUEENS);
 
 This means that our problem can be tackled by an individual based on a single gene of `hga::permutation` type; the parameter `NQUEENS` specifies the length of the permutation.
 
-Using permutations we effectively reduce the search space from $NQUEENS^{NQUEENS}$ to $NQUEENS!$. Also the crossover operator, recognising the gene as a permutation, will adopt a specific algorithm ([PMX]).
+Using permutations we effectively reduce the search space from $NQUEENS^{NQUEENS}$ to $NQUEENS!$: gene of permutation type are handled by a specific algorithm ([PMX]).
 
+There aren't other major modifications. In the fitness function just a line has been added:
+
+```C++
+const auto columns(std::get<D_IVECTOR>(x[0]));
+```
+
+to simplify the access to the elements of the permutation.
+
+The final examples, modified for a `64`-columns board, is contained in the [examples/8queens/8queens02.cc][example02] file.
+
+[example00]: https://github.com/morinim/ultra/blob/main/src/examples/8queens/8queens.cc
+[example02]: https://github.com/morinim/ultra/blob/main/src/examples/8queens/8queens02.cc
 [minmax]: https://math.stackexchange.com/q/333623
 [PMX]: https://ultraevolution.org/blog/pmx_crossover/
