@@ -92,12 +92,11 @@ This is a quite trivial puzzle for GAs (indeed brute-force algorithms to count t
 
 ## Eight Queens Puzzle with (heterogeneous) Genetic Algorithms
 
-Here the heterogeneous genetic algorithms (HGA) implementation comes to the rescue. The `ga::individual`s presented above are well-suited for processing tasks involving continuous, mixed-integer, pure-integer, or combinatorial optimization. However, for a combination of these optimization areas, mapping them to simple strings of values becomes increasingly difficult, depending on the task. The `hga::individual` (`hga` stands for heterogeneous GA) extends the gene concept.
+Here, the implementation of Heterogeneous Genetic Algorithms (HGA) provides a more efficient approach. The `ga::individual`s used earlier are well-suited for processing tasks involving continuous, mixed-integer, pure-integer, or combinatorial optimization. However, for a combination of these optimization areas, mapping them to simple strings of values becomes increasingly difficult, depending on the task. The `hga::individual` (`hga` stands for heterogeneous GA) extends the gene concept.
 
-A gene is considered to be the description of an element or elementary trait of the phenotype, which may have multiple parameters. For this purpose, gene types are defined, containing as many parameters of the appropriate data type as are required to describe the particular element of the phenotype. A chromosome now consists of genes as data objects of the gene types, whereby, depending on the application, each gene type occurs exactly once as a gene or can be contained in the chromosome any number of times.
+A gene represents an elementary trait of the phenotype, potentially having multiple parameters. For this purpose, gene types are defined, containing as many parameters of the appropriate data type as are required to describe the particular element of the phenotype. A chromosome now consists of genes as data objects of the gene types, whereby, depending on the application, each gene type occurs exactly once as a gene or can be contained in the chromosome any number of times.
 
-The gene type definitions also contain information on the permissible value ranges of the gene parameters, which are observed during chromosome generation and by corresponding mutations, so they cannot lead to lethal mutations. For tasks with a combinatorial part, there are suitable genetic operators that can move or reposition genes as a whole, i.e. with their parameters.
-
+Gene type definitions also specify valid value ranges for gene parameters. These constraints ensure that chromosome generation and mutation operations avoid lethal mutations. For tasks with a combinatorial component, specialized genetic operators can move or reposition genes while preserving their internal structure.
 We're going to use a `hga::permutation` gene:
 
 ```C++
@@ -105,17 +104,17 @@ hga::problem prob;
 prob.insert<hga::permutation>(NQUEENS);
 ```
 
-This means that our problem can be tackled by an individual based on a single gene of `hga::permutation` type; the parameter `NQUEENS` specifies the length of the permutation.
+This defines a problem where an individual consists of a single gene of  type `hga::permutation`; the parameter `NQUEENS` specifies the length of the permutation.
 
-Using permutations we effectively reduce the search space from $NQUEENS^{NQUEENS}$ to $NQUEENS!$: gene of permutation type are handled by a specific algorithm ([PMX]).
+By using permutations, we effectively reduce the search space from $NQUEENS^{NQUEENS}$ to $NQUEENS!$. Permutation-type genes are handled by a specific algorithm ([PMX]).
 
-There aren't other major modifications. In the fitness function just a line has been added:
+There are no major modifications required beyond this. In the fitness function, only a single line has been added:
 
 ```C++
 const auto columns(std::get<D_IVECTOR>(x[0]));
 ```
 
-to simplify the access to the elements of the permutation.
+This simplify access permutation elements.
 
 The final examples, modified for a `64`-columns board, is contained in the [examples/8queens/8queens02.cc][example02] file.
 
