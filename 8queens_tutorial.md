@@ -107,7 +107,7 @@ prob.insert<hga::permutation>(NQUEENS);
 
 This means that our problem can be tackled by an individual based on a single gene of `hga::permutation` type; the parameter `NQUEENS` specifies the length of the permutation.
 
-Using permutations we effectively reduce the search space from $NQUEENS^NQUEENS$ to $NQUEENS!$. Also the crossover operator, by recognising, the state as a permutation will adopt a specific algorithm ([PMX]).
+Using permutations we effectively reduce the search space from $NQUEENS^{NQUEENS}$ to $NQUEENS!$. Also the crossover operator, recognising the gene as a permutation, will adopt a specific algorithm ([PMX]).
 
 [minmax]: https://math.stackexchange.com/q/333623
 [PMX]: https://ultraevolution.org/blog/pmx_crossover/
