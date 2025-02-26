@@ -120,7 +120,7 @@ The final examples, modified for a `64`-columns board, is contained in the [exam
 
 ## Brute force approach
 
-A non naïve brute-force approach gives an interesting basis for comparison with the GAs-based solution:
+A non naïve brute-force approach gives an interesting basis for comparison with the GA-based solution:
 
 ```Prolog
 % Solves the 8-Queens problem, where 8 queens must be placed on a chessboard so
