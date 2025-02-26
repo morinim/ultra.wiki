@@ -161,7 +161,7 @@ This program constructs the search tree by considering one column of the board a
 Of course, constraint programming can be even more effective on this problem. Nevertheless this implementation is more than enough to understand the qualitative difference between the previous evolutionary-based approach and a simple brute force method.
 
 Moreover it should be taken into account that:
-- a hyper-specific mutation operator could be written based on the [min-conflicts algorithm][min_conflicts];
+- a hyper-specific mutation operator could be written based on the [min-conflicts algorithm][min_conflicts] and this is particularly effective;
 - if the goal is to find a single solution, one can show solutions exist for all $NQUEENS ≥ 4$ with no search whatsoever (these solutions exhibit stair-stepped patterns).
 
 The Prolog example is available in the [examples/8queens/8queens.pl][prolog_brute_force] file.
