@@ -152,7 +152,6 @@ place_queens(AvailableQueens, PlacedQueens, Result) :-
     takeout(Queen, AvailableQueens, RemainingQueens),
     place_queens(RemainingQueens, [Queen | PlacedQueens], Result).
 
-% Solution predicate: Finds a valid placement of N queens.
 solution(Queens) :-
     place_queens([1,2,3,4,5,6,7,8], [], Queens).
 ```
