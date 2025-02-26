@@ -118,7 +118,58 @@ This simplify access permutation elements.
 
 The final examples, modified for a `64`-columns board, is contained in the [examples/8queens/8queens02.cc][example02] file.
 
+## Brute force approach
+
+A non naïve brute-force approach gives an interesting basis for comparison with the GAs-based solution:
+
+```Prolog
+% Solves the 8-Queens problem, where 8 queens must be placed on a chessboard so
+% that no two queens attack each other.
+
+% takeout/3 removes an element X from a list.
+% Many Prolog libraries already have the delete/3 predicate.
+takeout(X, [X|R], R).
+takeout(X, [F|R], [F|S]) :- takeout(X, R, S).
+
+% safe/1 checks if a list of queens is in a safe configuration.
+safe([]).
+safe([Queen|Others]) :-
+    safe(Others),
+    no_attack(Queen, Others, 1).
+
+% no_attack/3 ensures that a queen does not attack others diagonally.
+no_attack(_, [], _).
+no_attack(Y, [Y1|Ylist], Xdist) :-
+    abs(Y1-Y) =\= Xdist,  % ensure no diagonal conflict
+    Dist1 is Xdist + 1,   % move to the next column distance
+    no_attack(Y, Ylist, Dist1).
+
+% place_queens/3: Places queens one by one, ensuring safety at each step.
+place_queens([], PlacedQueens, PlacedQueens).  % all queens placed safely
+place_queens(AvailableQueens, PlacedQueens, Result) :-
+    member(Queen, AvailableQueens),  % choose a valid row for the queen
+    safe([Queen|PlacedQueens]),      % ensure it's a safe placement
+    takeout(Queen, AvailableQueens, RemainingQueens),
+    place_queens(RemainingQueens, [Queen | PlacedQueens], Result).
+
+% Solution predicate: Finds a valid placement of N queens.
+solution(Queens) :-
+    place_queens([1,2,3,4,5,6,7,8], [], Queens).
+```
+
+This program constructs the search tree by considering one column of the board at a time. It eliminates most non-solution board positions at a very early stage in their construction by rejecting diagonal attacks even on incomplete boards.
+
+Of course, constraint programming can be even more effective on this problem. Nevertheless this implementation is more than enough to understand the qualitative difference between the previous evolutionary-based approach and a simple brute force method.
+
+Moreover it should be taken into account that:
+- a hyper-specific crossover operator could be written based on the [min-conflicts algorithm][min_conflicts];
+- if the goal is to find a single solution, one can show solutions exist for all $NQUEENS ≥ 4$ with no search whatsoever (these solutions exhibit stair-stepped patterns).
+
+The Prolog example is available in the [examples/8queens/8queens.pl][prolog_brute_force] file.
+
 [example00]: https://github.com/morinim/ultra/blob/main/src/examples/8queens/8queens.cc
 [example02]: https://github.com/morinim/ultra/blob/main/src/examples/8queens/8queens02.cc
+[min_conflicts]: https://en.wikipedia.org/wiki/Min-conflicts_algorithm
 [minmax]: https://math.stackexchange.com/q/333623
 [PMX]: https://ultraevolution.org/blog/pmx_crossover/
+[prolog_brute_force]: https://github.com/morinim/ultra/blob/main/src/examples/8queens/8queens.pl
