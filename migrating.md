@@ -123,6 +123,11 @@ data_1 [space] data_2 [space] ... [space] data_n
 
 The `data_x` fields are somewhat changed, they're less human readable but automatic parsing is simpler (see the [WOPR tool][wopr] and the [`search_log.tcc`][search_log_tcc] file).
 
+## Tools
+
+`sr` isn't present anymore, part of its functionalities are available via `wopr test` command (see the [WOPR][wopr]).
+
+
 [fitness_h]: https://github.com/morinim/ultra/blob/main/src/kernel/fitness.h
 [search_h]: https://github.com/morinim/ultra/blob/main/src/kernel/search.h
 [search_log_tcc]: https://github.com/morinim/ultra/blob/main/src/kernel/search_log.tcc
