@@ -4,11 +4,14 @@
 
 Analysing the large amount of data produced by evolutionary algorithms is a complex and critical task.
 
-WOPR is a visualisation tool designed to simplify this process by displaying data at various levels, enabling a deeper understanding of the underlying evolutionary processes.
+WOPR is a visualisation tool designed to simplify this process by displaying data at various levels, enabling a deeper understanding of the underlying evolutionary processes. I also allows to conduct testing on multiple datasets with real time comparison with reference results.
 
 The name "WOPR" pays homage to the iconic "War Operation Plan Response" computer from the film [*Wargames*][wargames]. The main interface evokes the aesthetic of the fictional system, with its blinking panels and multiple screens.
 
-## Search logs
+## Monitoring evolution
+`wopr monitor`
+
+### Search logs
 
 ULTRA can be configured to produce several types of search logs, each offering unique insights into the evolutionary process:
 
@@ -18,24 +21,24 @@ ULTRA can be configured to produce several types of search logs, each offering u
 
 As the evolution process progresses, ULTRA continuously updates these files generation by generation. Simultaneously, WOPR polls the files and generates graphical representations of the system's current state and its trajectory over time.
 
-## Methods of Visualisation
+### Methods of Visualisation
 
 WOPR employs a variety of visualisation methods to present data effectively.
 
 ---
 
-### Plots depending on dynamic file
+#### Plots depending on dynamic file
 
 - Error bars plot displaying the mean and standard deviation of the population's fitness, alongside the best fitness achieved in each generation.
 - Error bars plot showing the mean, max and standard deviation of the population's age grouped by generation.
 - Combo box maintaining a sequence list of the best individuals found.
 
-### Plots depending on population file
+#### Plots depending on population file
 
 - Histogram showing the number of individuals clustered by fitness bins.
 - Shaded plot illustrating the trend of the entropy.
 
-### Plots depending on layers file
+#### Plots depending on layers file
 
 - Heat map where each row represents a layer and each column corresponds to the fitness of an individual.
 - Error bars diagram illustrating the range of ages within each layer, with vertical lines marking the *suprema* (upper bounds) for ages of individuals in a given layer.
@@ -43,6 +46,11 @@ WOPR employs a variety of visualisation methods to present data effectively.
 ---
 
 By transforming complex data into clear, visually intuitive formats, WOPR provides a powerful way to explore and understand the dynamics of evolutionary algorithms.
+
+
+## Testing
+`wopr test`
+
 
 ## Command line guide
 
