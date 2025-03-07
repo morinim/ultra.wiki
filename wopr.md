@@ -42,7 +42,59 @@ WOPR employs a variety of visualisation methods to present data effectively.
 
 ---
 
-By transforming complex data into clear, visually intuitive formats, WOPR provides researchers with powerful tools to explore and understand the dynamics of evolutionary algorithms.
+By transforming complex data into clear, visually intuitive formats, WOPR provides a powerful way to explore and understand the dynamics of evolutionary algorithms.
 
+## Command line
+
+```
+ _       ___   ___   ___ 
+\ \    // / \ | |_) | |_)
+ \_\/\/ \_\_/ |_|   |_| \
+
+GREETINGS PROFESSOR FALKEN.
+
+Please enter your selection:
+
+> wopr monitor [log_folder]
+
+  The log folder must contain at least one search log produced by Ultra.
+  If omitted, the current working directory is used.
+
+  Available switches:
+
+  --dynamic    filepath
+  --layers     filepath
+  --population filepath
+      Allow monitoring of files with names different from the default
+      ones.
+  --basename   name
+      Restrict monitoring to log files matching the `basename_*.txt`
+      format.
+
+> wopr test [test_folder]
+
+  The test folder must contain at least a dataset and, optionally, a test
+  configuration file. If omitted, the current working directory is used.
+
+  Available switches:
+
+  --generations <nr>
+      Set the maximum number of generations in a run.
+  --reference directory <directory>
+      Specify a directory containing reference results.
+  --runs <nr>
+      Perform the specified number of evolutionary runs.
+  --threshold <val>
+      Set the success threshold for a run. If the value ends with '%', it
+      is interpreted as an accuracy measure; otherwise, it is treated as
+      a fitness value.
+
+--help
+    Show this help screen.
+--imguidemo
+    Enable ImGUI demo panel.
+
+SHALL WE PLAY A GAME?
+```
 
 [wargames]: https://en.wikipedia.org/wiki/WarGames
