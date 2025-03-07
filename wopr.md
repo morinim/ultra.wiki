@@ -44,7 +44,7 @@ WOPR employs a variety of visualisation methods to present data effectively.
 
 By transforming complex data into clear, visually intuitive formats, WOPR provides a powerful way to explore and understand the dynamics of evolutionary algorithms.
 
-## Command line
+## Command line guide
 
 ```
  _       ___   ___   ___ 
