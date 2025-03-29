@@ -143,6 +143,17 @@ namespace ultra
 
 Note the final include directive (the `.tcc` file contains the implementation of templates declared in a header).
 
+Include in the following order:
+
+1. the prototype/interface header for this implementation (i.e. the .h file that corresponds to this .cc file);
+2. other headers from the same project, as needed;
+3. headers from other non-standard, non-system libraries (for example, Qt, Eigen...);
+4. headers from other "almost-standard" libraries (for example, Boost);
+5. standard C++ headers (for example `iostream`, `functional`...);
+6. standard C headers (for example `cstdint`, `dirent.h`...).
+
+Latent usage errors can be avoided by ensuring that the `.h` file of a component parses by itself – without externally-provided declarations or definitions... Including the `.h` file as the very first line of the `.cc` file ensures that no critical piece of information intrinsic to the physical interface of the component is missing from the `.h` file (or, if there is, that you will find out about it as soon as you try to compile the `.cc` file ("Large Scale C++ Software Design", Lakos).
+
 ## Checking class invariants
 
 Classes should specify their [invariants](https://en.wikipedia.org/wiki/Class_invariant): what is true before and after executing any public method.
