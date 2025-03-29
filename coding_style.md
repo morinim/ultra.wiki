@@ -4,11 +4,11 @@ Coding style is important. A clean, consistent style leads to code that is more 
 ---
 
 # C++
-We try to follow the [C++ Core Guidelines][core_guidelines]. Moreover consider these preferences:
+We try to follow the [C++ Core Guidelines][core_guidelines]. In addition, please consider the following preferences:
 
 * **indent style**: we prefer the [Allman style](http://en.wikipedia.org/wiki/Indent_style#Allman_style) ([aka](http://acronyms.thefreedictionary.com/aka) ANSI-style or BSD style)
     * two spaces indentation (if you don't want to over-work your thumbs hitting the space bar, by all means use the tab key, but please, set your editor to replace tabs with spaces)
-    * against overall consensus braces are omitted for **simple** one-statement blocks: it's more succinct, more readable, more visually appealing and easier to type
+    * contrary to the overall consensus, braces are omitted for **simple** one-statement blocks, making the code more succinct and visually appealing.
 
 * **raw pointers**: every object passed as a raw pointer is assumed to be owned by the caller, so that its lifetime is handled by the caller. Viewed another way: ownership transferring APIs are relatively rare compared to pointer-passing APIs, so the default is "no ownership transfer"
 
@@ -73,8 +73,8 @@ Header files are the place where a library comes into contact with user code and
 
 Here are the standards for Ultra headers. Many of these are also reasonable guidelines for general use.
 
-  * Header filenames should have a .h (lowercase) extension.
-  * Unless multiple inclusion is intended, wrap the header in `#if !defined` guards. Use a naming convention that minimizes the chance of clashes with macro names from other's code. The sample header uses the Ultra convention of all uppercase letters, with the header name prefixed by the project name and suffixed with H, separated by underscores.
+  * Header filenames should have a `.h` (lowercase) extension.
+  * Unless multiple inclusion is intended, wrap the header using include guards (e.g. with `#if !defined`), following a naming convention that minimises clashes with macros from other code. The sample header uses the Ultra convention of all uppercase letters, with the header name prefixed by the project name and suffixed with H, separated by underscores.
   * Wrap the header contents in a `namespace` to prevent global namespace pollution.
   * The preferred ordering for class definitions is public members, protected members and finally private members.
 
@@ -85,7 +85,7 @@ Sample header:
  *  \file
  *  \remark This file is part of ULTRA.
  *
- *  \copyright Copyright (C) 20xx-20xx EOS di Manlio Morini.
+ *  \copyright Copyright (C) 20xx EOS di Manlio Morini.
  *
  *  \license
  *  This Source Code Form is subject to the terms of the Mozilla Public
@@ -129,7 +129,7 @@ namespace ultra
   ///
   /// ...
   ///
-  template<T>
+  template<class T>
   class foo
   {
     /* ... */
@@ -143,7 +143,7 @@ namespace ultra
 
 Note the final include directive (the `.tcc` file contains the implementation of templates declared in a header).
 
-Include in the following order:
+Include headers in the following order:
 
 1. the prototype/interface header for this implementation (i.e. the .h file that corresponds to this .cc file);
 2. other headers from the same project, as needed;
@@ -184,7 +184,7 @@ public:
 };
 ```
 
-Since methods preserve the invariants, functions can assume the validity of the invariant and need not explicitly check for it:
+Since methods preserve the invariants, functions can assume the validity of the object's state and need not repeatedly check for it:
 
 ```C++
 int A::do_stuff(B &b, int v)
