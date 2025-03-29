@@ -234,10 +234,10 @@ int func(int arg0, int arg1, int *param)
 
 ## References
 
-- [C++ Core Guidelines][core_guidelines]
-- [Design by Contract](https://wiki.c2.com/?DesignByContract)
-- [Design by Contract Programming in C++](https://github.com/morinim/documents/blob/master/programming_notes/design_by_contract_cpp.md)
-- [JSF C++ Coding Style](https://www.stroustrup.com/JSF-AV-rules.pdf): a very interesting guide. It's more for embedded use, but it shows how things should be done to be clear and functional; anyway you don't have to take anything into account: it's a guide, not an order book
+- [C++ Core Guidelines][core_guidelines].
+- [Design by Contract](https://wiki.c2.com/?DesignByContract).
+- [Design by Contract Programming in C++](https://github.com/morinim/documents/blob/master/programming_notes/design_by_contract_cpp.md).
+- [JSF C++ Coding Style](https://www.stroustrup.com/JSF-AV-rules.pdf): a very interesting guide. It's more for embedded use, but it shows how things should be done to be clear and functional; anyway you don't have to take anything into account: it's a guide, not an order book.
 
 ---
 
