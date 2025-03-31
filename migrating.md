@@ -125,7 +125,7 @@ The `data_x` fields are somewhat changed, they're less human readable but automa
 
 ## Tools
 
-`sr` isn't present anymore, part of its functionalities are available via `wopr test` command (see the [WOPR][wopr]).
+`sr` is no longer available, but a large part of its functionality is now accessible via the `wopr test` or `wopr test --nogui` command (see [WOPR][wopr]). One important difference is that `wopr` runs tests in parallel, which may put significant stress on the system.
 
 
 [fitness_h]: https://github.com/morinim/ultra/blob/main/src/kernel/fitness.h
