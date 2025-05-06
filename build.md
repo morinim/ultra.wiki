@@ -89,7 +89,7 @@ Follow the general instructions for building the project.
 
 1. [Download][1] and install a full MinGW. Install it in a non-system folder (e.g. `C:\MinGW\`).
 2. Download and install [CMake][2]. During installation, ensure you check the option to add CMake to the system PATH.
-3. Download and install [Git][6].
+3. Download and install [Git][6] (if not already installed).
 4. Run CMake:
 
      ```Shell
@@ -106,16 +106,18 @@ Follow the general instructions for building the project.
 
 ##### WinLibs and CMake
 
-1. [Download][7] the full distribution of Winlibs. Install it in a non-system folder (e.g. `C:\WinLibs\`).
-2. Download and install [CMake][2]. During installation, ensure you check the option to add CMake to the system PATH.
-3. Download and install [Git][6].
-4. Run `cmake` as for the general case:
+1. [Download][7] the full distribution of Winlibs and install it in a non-system folder (e.g. `C:\WinLibs\`).
+2. Download and install [CMake][2]. make sure to enable the option to add CMake to the system PATH.
+3. Download and install [Git][6] (if not already installed).
+4. Run the standard build setup:
 
      ```Shell
      cd ultra
      cmake -B build/ src/
      cmake --build build/
      ```
+
+     **Note**: this method works similarly to the general instructions and does not require special generators or Unix shells.
 
 
 [1]: https://nuwen.net/mingw.html
