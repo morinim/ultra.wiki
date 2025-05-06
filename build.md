@@ -1,6 +1,6 @@
 ## Build requirements
 
-Ultra is designed to have minimal requirements for building and use with your projects, though some are necessary. Currently, we support Linux and Windows. We will also make our best effort to support other platforms (e.g. Mac OS X, BSD). However, since core members of the Ultra project have no access to these platforms, Ultra may have outstanding issues there. If you notice any problems on your platform, please use the [issue tracking system](https://github.com/morinim/ultra/issues); patches for fixing them are even more welcome!
+Ultra is designed to have minimal requirements for building and integrating with your projects, though some dependencies are necessary. Currently, we support **Linux** and **Windows**. We will also make our best effort to support other platforms (e.g. **macOS**, **BSD**). However, since core members of the Ultra project have no access to these platforms, there may be unresolved issues. If you encounter problems on your platform, please report them via the [issue tracker](https://github.com/morinim/ultra/issues); patches to fix them are especially welcome!
 
 ### Mandatory
 
@@ -14,16 +14,16 @@ Ultra is designed to have minimal requirements for building and use with your pr
 
 ## Setting up the build
 
-Usually 
+In most cases, simply running:
 
 ```Shell
 cd ultra
 cmake -B build/ src/
 ```
 
-is enough. Take a look at [platform specific details](#platform-specific-details) for additional information.
+is sufficient. For more information, refer to the [platform specific details](#platform-specific-details) sections below.
 
-You're now ready to build using the underlying system tool:
+You can now build the project using the underlying build tool:
 
 - everything: `cmake --build build/`
 - kernel library (`libultra.a`): `cmake --build build/ --target ultra`
@@ -37,7 +37,7 @@ The output files are stored in sub-directories of `build/` (out-of-source build)
 
 ### Unix
 
-To suggest a specific compiler, you can write:
+To specify a compiler explicitly, run:
 
 ```Shell
 CXX=clang++ cmake -B build/ src/
@@ -52,42 +52,43 @@ There are many possibilities:
 - [Visual Studio + CMake](#visual-studio-2022-or-newer-and-cmake)
 - [Windows Subsystem for Linux](#windows-subsystem-for-linux)
 - [MinGW + CMake](#mingw-and-cmake)
+- [WinLibs + CMake](#winlibs-and-cmake)
 
 ##### Visual Studio 2022 (or newer) and CMake
 
-This is the way we build and test the framework under Windows.
+This is our preferred method for building and testing Ultra on Windows.
 
-Visual Studio doesn't require special tricks. See the general instructions for setting up the build.
+Visual Studio does not require any special setup beyond the general instructions above.
 
 ##### Windows Subsystem for Linux
 
-1. [Install][3] the [Windows Subsystem for Linux][5]. Choose the Ubuntu distribution and install only the command-line.
-2. Update your WSL environment to make sure it's pointing to the latest catalog of software:
+1. [Install][3] the [Windows Subsystem for Linux][5], preferably with the Ubuntu distribution.
+2. Update your WSL environment:
    
      ```Shell
      sudo apt update
      sudo apt upgrade
      ```
 
-3. Install the developer tools:
+3. Install the development tools:
 
      ```Shell
      sudo apt install build-essential g++
      sudo apt install cmake
      ```
 
-4. Clone Ultra:
+4. Clone the Ultra repository:
 
      ```Shell
      git clone https://github.com/morinim/ultra.git
      ```
 
-Now see the general instructions for setting up the build.
+Follow the general instructions for building the project.
 
 ##### MinGW and CMake
 
-1. [Download][1] the full distribution of MinGW. Install MinGW in a non-system folder (e.g. `C:\MinGW\`).
-2. Download and install [CMake][2] (when asked select the checkbox to add CMake to the system path).
+1. [Download][1] and install a full MinGW. Install it in a non-system folder (e.g. `C:\MinGW\`).
+2. Download and install [CMake][2]. During installation, ensure you check the option to add CMake to the system PATH.
 3. Download and install [Git][6].
 4. Run CMake:
 
@@ -96,17 +97,17 @@ Now see the general instructions for setting up the build.
      cmake -G "MinGW Makefiles" -B build/ src/
      ```
 
-     The default generator for Windows is set to `NMake`. The `"MinGW Makefiles"` generator produces makefiles that use `cmd.exe` as shell and don't require a Unix shell (see [cmake command line `-G` option][cmake_g]).
+     **Note**: the default generator for Windows is set to `NMake`. The `"MinGW Makefiles"` generator produces makefiles that use `cmd.exe` as shell and don't require a Unix shell (see [cmake command line `-G` option][cmake_g]).
 
-Some additional information:
+**Additional tips**:
 
-- the MinGW distribution available at *nuwens.net* is the suggested one because it's easy to install and always up to date. It's not mandatory: any **recent** distribution *should* be enough.
-- if you're [experiencing long delays][4] after the `make` command, try `make -r` (avoids implicit rules).
+- we recommend the MinGW distribution available at *nuwens.net*, which is easy to install and kept up to date. However, any _recent_ MinGW distribution _should_ work.
+- if you [experience long delays][4] when running `make`, try `make -r` (avoids implicit rules).
 
-##### WinLibs
+##### WinLibs and CMake
 
-1. [Download][7] the full distribution of Winlibs. Install Winlibs in a non-system folder (e.g. `C:\WinLibs\`).
-2. Download and install [CMake][2] (when asked select the checkbox to add CMake to the system path).
+1. [Download][7] the full distribution of Winlibs. Install it in a non-system folder (e.g. `C:\WinLibs\`).
+2. Download and install [CMake][2]. During installation, ensure you check the option to add CMake to the system PATH.
 3. Download and install [Git][6].
 4. Run `cmake` as for the general case:
 
