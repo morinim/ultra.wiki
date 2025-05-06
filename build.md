@@ -99,7 +99,7 @@ Follow the general instructions for building the project.
 
      **Note**: the default generator for Windows is set to `NMake`. The `"MinGW Makefiles"` generator produces makefiles that use `cmd.exe` as shell and don't require a Unix shell (see [cmake command line `-G` option][cmake_g]).
 
-**Additional tips**:
+Additional tips:
 
 - we recommend the MinGW distribution available at *nuwens.net*, which is easy to install and kept up to date. However, any _recent_ MinGW distribution _should_ work.
 - if you [experience long delays][4] when running `make`, try `make -r` (avoids implicit rules).
