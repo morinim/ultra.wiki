@@ -165,3 +165,10 @@
 - ISBN: 9780735619678
 
 > Widely considered one of the best practical guides to programming, Steve McConnell's original CODE COMPLETE has been helping developers write better software for more than a decade. Now this classic book has been fully updated and revised with leading-edge practices—and hundreds of new code samples—illustrating the art and science of software construction. Capturing the body of knowledge available from research, academia, and everyday commercial practice, McConnell synthesizes the most effective techniques and must-know principles into clear, pragmatic guidance. No matter what your experience level, development environment, or project size, this book will inform and stimulate your thinking—and help you build the highest quality code.
+
+#### 23
+- **The Use of an Analytic Quotient Operator in Genetic Programming**[&rarr;](https://ieeexplore.ieee.org/document/6186815)
+- *[Ji Ni](https://ieeexplore.ieee.org/author/38548290000), [Russ H. Drieberg](https://ieeexplore.ieee.org/author/38546843800), [Peter I. Rockett](https://ieeexplore.ieee.org/author/37368142800); IEEE Transactions on Evolutionary Computation (Volume 17, Issue 1, february 2013)*
+-  DOI: https://doi.org/10.1109/TEVC.2012.2195319
+
+> We propose replacing the division operator used in genetic programming with an analytic quotient (AQ) operator. We demonstrate that this AQ operator systematically yields lower mean squared errors over a range of regression tasks, due principally to removing the discontinuities or singularities that can often result from using either protected or unprotected division. Further, the AQ operator is differentiable. We also show that the new AQ operator stabilizes the variance of the intermediate quantities in the tree.
