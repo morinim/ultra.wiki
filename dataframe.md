@@ -47,16 +47,16 @@ d.columns[2].name() == "C"
 d.columns[3].name() == "D"
 ```
 
-By default the first column (column `0`) is treated as the **output column**. The user can specify a different column:
+By default the first column (column `0`) is treated as the **output column**. The user can specify a different column of the CSV:
 
 ```C++
-std::istringstream dataset(R"(
-   A,   B, C,  D
-  a0, 0.0, 0, d0
-  a1, 0.1, 1, d1
-  a2, 0.2, 2, d2)");
-
 d.read_csv(dataset, dataframe::params().output(2));
+```
+
+or of the table:
+
+```C++
+d.read_table(dataset2, dataframe::params().output(2));
 ```
 
 In this case, the specified output column is shifted to the first position:
@@ -68,7 +68,9 @@ d.columns[2].name() == "B"
 d.columns[3].name() == "D"
 ```
 
-The parser *sniffs* the presence of column headers. If this fails (CSV is a textbook example of how **not** to design a text-based file format), the user can manually indicate the correct configuration using `params::header()` / `params::no_header`.
+Consider that:
+- for CSV files, the parser *sniffs* the presence of column headers (if this fails - CSV is a textbook example of how **not** to design a text-based file format - the user can manually indicate the correct configuration using `params::header()` / `params::no_header`);
+- the `read_table` function behaves differently and **simply assumes the first row contains the headers**.
 
 To access label (output value) and features (input values):
 
@@ -83,12 +85,6 @@ std::cout << "Label of the first example is: " << lexical_cast<double>(d.front()
 For **unlabeled examples**, use the `no_output` modifier:
 
 ```C++
-std::istringstream dataset(R"(
-   A,   B, C,  D
-  a0, 0.0, 0, d0
-  a1, 0.1, 1, d1
-  a2, 0.2, 2, d2)");
-
 d.read_csv(dataset, dataframe::params().no_output());
 ```
 
