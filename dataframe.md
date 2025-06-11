@@ -8,7 +8,9 @@
 
 ## Basic functionality
 
-### Import data ([CSV][csv_dataset])
+### Import data
+
+User can import data from a [CSV][csv_dataset] file:
 
 ```C++
 std::istringstream dataset(R"(
@@ -21,7 +23,22 @@ dataframe d;
 d.read_csv(dataset);
 ```
 
-Here we've:
+or a from table in memory:
+
+```C++
+std::vector<ultra::src::record_t> dataset2 =
+{
+  { "A", "B", "C",  "D"},
+  {"a0", 0.0,   0, "d0"},
+  {"a1", 0.1,   1, "d1"},
+  {"a2", 0.2,   2, "d2"}
+};
+
+dataframe d;
+d.read_table(dataset2);
+```
+
+Anyway we've:
 
 ```C++
 d.columns[0].name() == "A"
