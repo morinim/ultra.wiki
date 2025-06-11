@@ -53,7 +53,7 @@ By default the first column (column `0`) is treated as the **output column**. Th
 d.read_csv(dataset, dataframe::params().output(2));
 ```
 
-or of the table:
+or table:
 
 ```C++
 d.read_table(dataset2, dataframe::params().output(2));
