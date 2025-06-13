@@ -1,10 +1,10 @@
-*Structurally* a `dataframe` is a 2D data structure with columns of potentially different types. You can think of it like a spreadsheet or a SQL table. 
+*Structurally*, a `dataframe` is a 2D data structure with columns of potentially different types. You can think of it like a spreadsheet or a SQL table. 
 
 *Functionally* it resembles the [pandas](https://pandas.pydata.org/) object, but:
 
-1. it supports only a subset of the operations available in Python's Pandas `Dataframe`. [`ultra::dataframe`][dataframe_h] covers basic usage scenarios and is not intended as a replacement for tools that provide extensive data preprocessing;
+1. it supports only a subset of the operations available in Python's Pandas `DataFrame`. [`ultra::dataframe`][dataframe_h] covers basic usage scenarios and is not intended as a replacement for tools that provide extensive data preprocessing;
 2. by default, it automatically splits an example into *features* (input) and *label* (output). It supports storing **unlabeled** examples (e.g. for unsupervised learning tasks or for storing examples to be classified);
-3. it is more *row-oriented*, whereas Pandas `Dataframe` predominantly column-oriented.
+3. it is more *row-oriented*, whereas Pandas `DataFrame` predominantly column-oriented.
 
 ## Basic functionality
 
@@ -23,7 +23,7 @@ dataframe d;
 d.read_csv(dataset);
 ```
 
-or a from table in memory:
+or from a table in memory:
 
 ```C++
 std::vector<ultra::src::record_t> dataset2 =
@@ -38,7 +38,7 @@ dataframe d;
 d.read_table(dataset2);
 ```
 
-Anyway we've:
+In both cases, we have:
 
 ```C++
 d.columns[0].name() == "A"
@@ -47,7 +47,7 @@ d.columns[2].name() == "C"
 d.columns[3].name() == "D"
 ```
 
-By default the first column (column `0`) is treated as the **output column**. The user can specify a different column of the CSV:
+By default, the first column (column `0`) is treated as the **output column**. The user can specify a different column of the CSV:
 
 ```C++
 d.read_csv(dataset, dataframe::params().output(2));
@@ -68,7 +68,7 @@ d.columns[2].name() == "B"
 d.columns[3].name() == "D"
 ```
 
-Consider that:
+Note:
 - for CSV files, the parser *sniffs* the presence of column headers (if this fails - CSV is a textbook example of how **not** to design a text-based file format - the user can manually indicate the correct configuration using `params::header` / `params::no_header`);
 - the `read_table` function behaves differently and **simply assumes the first row contains the headers**.
 
@@ -102,7 +102,7 @@ a surrogate empty output column is added at the beginning and `has_value(d.front
 
 ### Columns
 
-To access information about the column structure, use the `columns` member function:
+To access information about the columns structure, use the `columns` member function:
 
 ```C++
 std::cout << "Name of the first column: " << d.columns[0].name()
