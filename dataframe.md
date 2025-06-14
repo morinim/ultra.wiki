@@ -26,7 +26,8 @@ d.read(dataset);
 or from a table in memory:
 
 ```C++
-std::vector<ultra::src::record_t> dataset2 =
+// `raw_data` is basically a table: rows of variant values.
+raw_data dataset2 =
 {
   { "A", "B", "C",  "D"},
   {"a0", 0.0,   0, "d0"},
