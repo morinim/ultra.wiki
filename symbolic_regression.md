@@ -24,8 +24,7 @@ int main()
   using namespace ultra;
 
   // DATA SAMPLE (output, input)
-  // (the target function is `y = x + sin(x)`)
-  src::raw_data training =
+  src::raw_data training =  // the target function is `y = x + sin(x)`
   {
     {   "Y",  "X"},
     {-9.456,-10.0},
