@@ -4,15 +4,15 @@
 
 [Symbolic regression][sr] is a type of regression analysis that searches the space of mathematical expressions to find the model that *best fits* a given dataset.
 
-**No particular model is provided as a starting point to the algorithm**. Instead, initial expressions are formed by randomly combining mathematical building blocks such as operators, analytic functions, constants and state variables.
+**No predefined model is assumed at the outset**. Instead, candidate expressions are formed by randomly combining mathematical building blocks such as operators, analytic functions, constants, and input variables (sometimes referred to as *state variables*).
 
 # Genetic programming
 
-While Genetic Programming (GP) can be used to perform a wide variety of tasks, symbolic regression is probably one of the most frequent area of application (the term *symbolic regression* stems from earlier work by [John Koza][koza] on GP).
+While Genetic Programming (GP) can be used to perform a wide variety of tasks, symbolic regression is probably one of the most frequent areas of application (the term *symbolic regression* stems from earlier work by [John Koza][koza] on GP).
 
 GP builds a population of simple random formulae to represent relationships among independent variables in order to predict new data. Successive generations of formulae (aka individuals / programs) are evolved from the previous one by selecting the fittest individuals from the population to undergo genetic operations.
 
-The fitness function that drives the evolution can take into account not only error metrics (to ensure the models accurately predict the data), but also special complexity measures, thus ensuring that the resulting models reveal the data's underlying structure in a way that's understandable from a human perspective. This facilitates reasoning and favors the odds of getting insights about the data-generating system.
+The fitness function that drives the evolution can take into account not only error metrics (to ensure the models accurately predict the data), but also special complexity measures, thus ensuring that the resulting models reveal the data's underlying structure in a way that's understandable from a human perspective. This facilitates reasoning and increases the chances of gaining insights about the data-generating system.
 
 # The code
 
@@ -24,19 +24,21 @@ int main()
   using namespace ultra;
 
   // DATA SAMPLE (output, input)
-  // (the target function is `x + sin(x)`)
-  std::istringstream training(R"(
-    -9.456,-10.0
-    -8.989, -8.0
-    -5.721, -6.0
-    -3.243, -4.0
-    -2.909, -2.0
-     0.000,  0.0
-     2.909,  2.0
-     3.243,  4.0
-     5.721,  6.0
-     8.989,  8.0
-  )");
+  // (the target function is `y = x + sin(x)`)
+  src::raw_data training =
+  {
+    {   "Y",  "X"},
+    {-9.456,-10.0},
+    {-8.989, -8.0},
+    {-5.721, -6.0},
+    {-3.243, -4.0},
+    {-2.909, -2.0},
+    { 0.000,  0.0},
+    { 2.909,  2.0},
+    { 3.243,  4.0},
+    { 5.721,  6.0},
+    { 8.989,  8.0}
+  };
 
   // READING INPUT DATA
   src::problem prob(training);
@@ -58,7 +60,7 @@ int main()
             << "\n\nFITNESS\n" << *result.best_measurements.fitness << '\n';
 }
 ```
-*(for your ease the above code is in the [examples/symbolic_regression/symbolic_regression.cc][source] file)*
+*(for convenience, the above code is available in [examples/symbolic_regression/symbolic_regression.cc][source] file)*
 
 All the classes and functions are placed into the *ultra* `namespace`.
 
@@ -72,7 +74,7 @@ All the classes and functions are placed into the *ultra* `namespace`.
 
 ---
 
-Data points, in the `f(X), X` format, are stored in the `training` input stream (in general they're in a [CSV file][format]):
+The training data is provided in the `f(X), X` format. In this example, it's hardcoded as a table in memory, but in general it can be read from a stream or a file (such as a [CSV][format] file):
 
 ```C++
 std::istringstream training(R"(
@@ -82,7 +84,7 @@ std::istringstream training(R"(
 )");
 ```
 
-Points come from an unknown target function `f`. The discovery of this function is our goal.
+The data points are generated from an unknown target function `f`. Our goal is to discover this function.
 
 ---
 
@@ -96,11 +98,11 @@ On a graph:
 src::problem prob(training);
 ```
 
-The `src::problem` object contains everything needed for evolution: parameters, dataset... and the constructor initializes almost all the sensible values and the training set.
+The `src::problem` object encapsulates everything required for evolution: parameters, dataset... and the constructor initializes almost all the sensible values and the training set.
 
 ---
 
-...*almost all*, something remains to be done. Input variables are automatically inserted when reading the input data. The remaining building blocks for individuals / formulae / programs have to be specified:
+...*almost all* - but not everything. The set of building blocks still needs to be defined: input variables are automatically inserted when reading the input data. The remaining building blocks for individuals / formulae / programs have to be specified:
 
 ```C++
   prob.insert<real::sin>();
@@ -153,7 +155,7 @@ FITNESS
 -0.00553475
 ```
 
-Graphically this is what happen to the population:
+Graphically, this is what happens to the population:
 
 ![Population evolution][02]
 
