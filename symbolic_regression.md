@@ -139,17 +139,20 @@ std::cout << "\nCANDIDATE SOLUTION\n"
 What you get is something like:
 
 ```
-[INFO] Reading dataset from input stream...
-[INFO] Setting up terminals...
-[INFO] ...terminals ready. Variables: `X1`
-[INFO] ...dataset read. Examples: 10, categories: 1, features: 1, classes: 0
-[INFO] Number of layers set to 1
-[INFO] Population size set to 72
-       0:  -0.00553475 (   0.173)                 
-[INFO] Evolution completed at generation: 102. Elapsed time: 1.179
+[INFO] Importing dataset...                                 
+[INFO] ...dataset imported                                  
+[INFO] Examples: 10, features: 1, classes: 0                
+[INFO] Setting up terminals...                              
+[INFO] Category 0 variables: `X`                            
+[INFO] ...terminals ready                                   
+[INFO] Number of layers set to 1                            
+[INFO] Population size set to 72                            
+   0.058       0:  -0.00553475                              
+[INFO] Evolution completed at generation: 102. Elapsed time: 5.023
+Run 0 TRAINING. Fitness: -0.00553475  Accuracy: 20%         
 
 CANDIDATE SOLUTION
-sin(X1)+X1
+sin(X)+X
 
 FITNESS
 -0.00553475
