@@ -148,7 +148,7 @@ What you get is something like:
 [INFO] Population size set to 72                            
    0.058       0:  -0.00553475                              
 [INFO] Evolution completed at generation: 102. Elapsed time: 5.023
-Run 0 TRAINING. Fitness: -0.00553475  Accuracy: 20%         
+Run 0 TRAINING. Fitness: -0.00553475
 
 CANDIDATE SOLUTION
 sin(X)+X
