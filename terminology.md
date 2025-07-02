@@ -4,6 +4,23 @@ The following terms will come up repeatedly in Ultra-related documents.
 
 The class imbalance problem arises when certain classes have significantly more instances than others. In such cases, standard classifiers tend to favour the larger classes while neglecting the smaller ones.
 
+## Discriminant function
+
+A discriminant function is a mathematical function used in statistics and machine learning to classify data points into predefined categories or groups. It helps determine the class to which a new, unseen data point likely belongs, based on its features. In essence, it creates boundaries in a feature space to separate different classes. 
+Here's a more detailed explanation:
+
+### Key Concepts
+
+- **Classification**: discriminant functions are primarily used for classification problems, where the goal is to assign data points to specific categories.
+- **Feature Space**: this refers to the multi-dimensional space defined by the features (variables) of the data points.
+- **Decision Boundary**: the discriminant function defines a decision boundary in the feature space that separates different classes. 
+- **Linear and Non-linear**: discriminant functions can be linear (straight lines or planes) or non-linear, depending on the complexity of the data and the desired decision boundary. 
+
+### How it works in Ultra
+
+A discriminant function is evolved using a dataset with known class labels (the training data). During evolution, the function learns the relationships between the features and the classes, effectively learning the decision boundary.
+Once evolved, the discriminant function is used by an `oracle` to predict the class of a new, unlabeled data point by evaluating the function with the new data point's features. 
+
 ## Example
 
 An [instance](#instance) (with its features) and a [label](#label).
