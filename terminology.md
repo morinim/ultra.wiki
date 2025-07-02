@@ -6,8 +6,7 @@ The class imbalance problem arises when certain classes have significantly more 
 
 ## Discriminant function
 
-A discriminant function is a mathematical function used in statistics and machine learning to classify data points into predefined categories or groups. It helps determine the class to which a new, unseen data point likely belongs, based on its features. In essence, it creates boundaries in a feature space to separate different classes. 
-Here's a more detailed explanation:
+A discriminant function is a mathematical function used in statistics and machine learning to classify data points into predefined categories or groups. It helps determine the class to which a new, unseen data point likely belongs, based on its features. In essence, it creates boundaries in a feature space to separate different classes.
 
 ### Key Concepts
 
