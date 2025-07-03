@@ -2,7 +2,7 @@
 
 ---
 
-**Abstract**: *this paper presents an extended specification for the Ultra evolutionary framework. Architectural choices will be detailed and their conceptual significance underlined. Implementation details will be discussed.*
+**Abstract**: *this paper presents an extended specification for the Ultra evolutionary framework. Architectural choices are detailed and their conceptual significance is discussed. Key implementation aspects are also covered.
 
 ---
 
@@ -37,7 +37,7 @@ problem "1" <-- "1" basic_search
 problem "1" *-- parameters
 ```
 
-The goal of a layered architecture is to neatly divide base concepts, such as the internal structure of individuals, from higher level concepts, more directly relating to the evolutionary method.
+The purpose of the layered architecture is to clearly separate foundational concepts, such as the internal structure of individuals, from higher-level abstractions more directly related to the evolutionary process.
 
 This is the skeleton of a program using the Ultra framework:
 
@@ -46,7 +46,7 @@ ultra::basic_search<a_given_evolutionary_strategy> s(a_problem_instance, a_fitne
 s.run();
 ```
 
-The `basic_search` class allows the selection of the evolutionary strategy to be used during evolution and offers a similar interface for all type of searches. Often, users can take up the `ultra::search`, the instantiation of `ultra::basic_search`, which provides a good, general evolutionary strategy:
+The `basic_search` class allows users to select the evolutionary strategy to be employed and provides unified interface for different types of searches. In most cases, users can simply rely on `ultra::search`, a convenient instantiation of `ultra::basic_search` that implements a general-purpose evolutionary strategy:
 
 ```C++
 ultra::search s(a_problem_instance, a_fitness_function);
@@ -55,7 +55,7 @@ s.run();
 
 There are various specializations of the `ultra::basic_search` for different tasks (`de::search` for Differential Evolution, `ga::search` for Genetic Algorithms, `hga::search` for Heterogeneous Genetic Algorithms and `src::search` for Symbolic Regression and Classification).
 
-Whatever the search class, it uses `ultra::problem` to access the parameters and constraints of the problem to be tackled.
+Regardless of the specific search class, all strategies rely on `ultra::problem` to access the problem's parameters and constraints.
 
 ```mermaid
 classDiagram
@@ -87,12 +87,12 @@ Being an evolutionary framework, Ultra performs its work with the help of the `u
 
 **Fitness** is a scalar/vector value assigned to an individual which reflects how well the individual solves the task.
 
-In the literature there are (at least) four measures of fitness:
+The literature identifies (at least) four distinct measures of fitness:
 
-* raw fitness
-* standardized fitness
-* adjusted fitness
-* normalized fitness
+- raw fitness
+- standardized fitness
+- adjusted fitness
+- normalized fitness
 
 but we are mostly interested in the first two.
 
@@ -100,9 +100,9 @@ The **raw fitness** is the measurement of fitness that is stated in the natural 
 
 For example in an optimal control problem, one may be trying to minimize some cost measure, so a lesser value of raw fitness is better.
 
-Because raw fitness is so loosely-defined, what is calculated and used in Ultra is the **standardized fitness**. The only requirement for standardized fitness is that **bigger values represent better individuals** (this may differ in other frameworks).
+Since raw fitness is defined in problem-specific terms, its interpretation may vary significantly across domains. Therefore, Ultra adopts **standardized fitness** as the primary measure, ensuring consistency across tasks. The only requirement for standardized fitness is that **bigger values represent better individuals** (this may differ in other frameworks).
 
-Many of the fitness functions available in Ultra (see class `src::evaluator` and the many specializations) define the optimal fitness as scalar value `0` / vector `(0, ... 0)` and use negative values for sub-optimal solutions but this is not mandatory.
+Many of the fitness functions in Ultra (see class `src::evaluator` and its specializations) define the optimal fitness as the scalar value `0`, or the vector `(0, ... 0)`, and use negative values for sub-optimal solutions. However, this is not mandatory.
 
 Often, excluding the simplest cases, fitness alone is not enough to understand goodness and flaws of the candidate solution.
 
@@ -111,13 +111,13 @@ Often, excluding the simplest cases, fitness alone is not enough to understand g
 
 ![Default population: layered structure][default_population]
 
-The default population is organized in multiple subgroups or layers. In the picture, each subgroup is represented as a *torus* to mark the fact that many evolutionary strategies may use a [Trivial Geography scheme][3], where individuals are viewed as having a 1-dimensional spatial structure, essentially a circle, considering the first and last locations to be adjacent. The production of an individual for location `i` is permitted to involve only parents from `i`'s local neighborhood.
+The default population is organized in multiple subgroups or layers. In the picture, each subgroup is represented as a *torus* to mark the fact that many evolutionary strategies may use a [Trivial Geography scheme][3], where individuals are viewed as having a 1-dimensional spatial structure, essentially a circle, where the first and last positions are considered adjacent. The production of an individual for location `i` is permitted to involve only parents from `i`'s local neighborhood.
 
 ![A subgroup/layer with trivial geography scheme][layer_trivial_geography]
 
-This is not fixed and can be turned off by setting the parameter `parameters::population::mate_zone` to a large enough value. Each layer is implemented in the [`linear_population`][linear_population] class.
+This behaviour can be disabled by setting `parameters::population::mate_zone` to a sufficiently large value. Each layer is implemented in the [`linear_population`][linear_population] class.
 
-The global population is implemented in the [`layered_population`][layered_population] class. The first and the last layer are highlighted in different colors because some algorithms handle them in a specific manner. Notably, the ALPS algorithm segregates individuals based on their ages:
+The global population is implemented in the [`layered_population`][layered_population] class. The first and last layers are highlighted in distinct colours to reflect their special handling in some algorithms. Notably, the ALPS algorithm segregates individuals based on their ages:
 
 - the first layer contains the youngest individuals;
 - upper layers contain progressively older individuals;
@@ -125,9 +125,9 @@ The global population is implemented in the [`layered_population`][layered_popul
 
 In contrast, the standard [`evolutionary strategy`][evolutionary_strategy] treats each layer in the same way.
 
-Regardless of the evolutionary strategy, layers or subgroups **are evolved in parallel**. Possible interactions among layers depend on the strategy. For example, using the *standard evolutionary strategy* and the *differential evolutionary strategy*, there is no direct interaction; with ALPS the `i`-th layer may sometimes access the `i-1`-th layer for selection / recombination and upper layers for replacement.
+Regardless of the chosen strategy, all layers are **are evolved in parallel**. Possible interactions among layers depend on the strategy. For example, using the *standard evolutionary strategy* and the *differential evolutionary strategy*, there is no direct interaction; with ALPS the `i`-th layer may sometimes access the `i-1`-th layer for selection / recombination and upper layers for replacement.
 
-The `linear_population` class contains a mutex (```[[nodiscard]] auto &mutex() const```) that the user must use to coordinate accesses in a multi-threaded environment.
+The `linear_population` class provides a mutex via the method (```[[nodiscard]] auto &mutex() const```) which must be used to coordinate access in multi-threaded environments.
 
 
 [3]: bibliography#3
