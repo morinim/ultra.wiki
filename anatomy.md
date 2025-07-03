@@ -15,6 +15,27 @@ Ultra implements an object-oriented layered architecture, built on the base of f
 - `layered_population`;
 - `parameters`.
 
+```mermaid
+classDiagram
+namespace ultra {
+    class basic_search {
+      run()
+    }
+    class evolution
+    class layered_population
+    class parameters
+    class problem {
+      parameters params
+      symbol_set sset
+    }
+}
+
+evolution "1" <-- "1" basic_search
+layered_population "1" <-- "1" evolution
+problem "1" <-- "1" basic_search
+problem "1" *-- parameters
+```
+
 ![UML very high level logical view][uml_kernel]
 
 The goal of a layered architecture is to neatly divide base concepts, such as the internal structure of individuals, from higher level concepts, more directly relating to the evolutionary method.
