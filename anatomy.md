@@ -19,14 +19,14 @@ Ultra implements an object-oriented layered architecture, built on the base of f
 classDiagram
 namespace ultra {
   class basic_search {
-    run()
+    +run()
   }
   class evolution
   class layered_population
   class parameters
   class problem {
-    parameters params
-    symbol_set sset
+    +parameters params
+    +symbol_set sset
   }
 }
 
