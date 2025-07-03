@@ -17,7 +17,7 @@ Ultra implements an object-oriented layered architecture, built on the base of f
 
 ```mermaid
 classDiagram
-note "UML very high level logical view"
+note "High level logical view"
 namespace ultra {
   class basic_search {
     +run()
@@ -53,11 +53,32 @@ ultra::search s(a_problem_instance, a_fitness_function);
 s.run();
 ```
 
-There are various specializations of the `ultra::basic_search` for different tasks (`de::search` for Differential Evolution, `ga::search` for Genetic Algorithms and `src::search` for Symbolic Regression and Classification).
+There are various specializations of the `ultra::basic_search` for different tasks (`de::search` for Differential Evolution, `ga::search` for Genetic Algorithms, `hga::search` for Heterogeneous Genetic Algorithms and `src::search` for Symbolic Regression and Classification).
 
 Whatever the search class, it uses `ultra::problem` to access the parameters and constraints of the problem to be tackled.
 
-![UML problem logical view][uml_problem]
+```mermaid
+classDiagram
+note "Problem logical view"
+namespace ultra {
+  class problem {
+    +parameters params
+    +symbol_set sset
+  }
+  class symbol
+  class symbol_set {
+    +insert(symbol, weight)
+  }
+  class w_symbol {
+    +symbol sym
+    +unsigned weight
+  }
+}
+
+symbol_set "1" *-- "*" w_symbol
+problem "1" *-- "1" symbol_set
+w_symbol "1" *-- "1" symbol
+```
 
 Being an evolutionary framework, Ultra performs its work with the help of the `ultra::evolution` and `ultra::population` classes.
 
@@ -116,4 +137,3 @@ The `linear_population` class contains a mutex (```[[nodiscard]] auto &mutex() c
 [layer_trivial_geography]: img/trivial_geography_scheme.svg
 [layered_population]: https://github.com/morinim/ultra/blob/main/src/kernel/layered_population.h
 [linear_population]: https://github.com/morinim/ultra/blob/main/src/kernel/linear_population.h
-[uml_problem]: img/uml_lv_problem.png
