@@ -17,6 +17,7 @@ Ultra implements an object-oriented layered architecture, built on the base of f
 
 ```mermaid
 classDiagram
+note "UML very high level logical view"
 namespace ultra {
   class basic_search {
     +run()
@@ -35,8 +36,6 @@ layered_population "1" <-- "1" evolution
 problem "1" <-- "1" basic_search
 problem "1" *-- parameters
 ```
-
-![UML very high level logical view][uml_kernel]
 
 The goal of a layered architecture is to neatly divide base concepts, such as the internal structure of individuals, from higher level concepts, more directly relating to the evolutionary method.
 
@@ -117,5 +116,4 @@ The `linear_population` class contains a mutex (```[[nodiscard]] auto &mutex() c
 [layer_trivial_geography]: img/trivial_geography_scheme.svg
 [layered_population]: https://github.com/morinim/ultra/blob/main/src/kernel/layered_population.h
 [linear_population]: https://github.com/morinim/ultra/blob/main/src/kernel/linear_population.h
-[uml_kernel]: img/uml_lv_kernel.png
 [uml_problem]: img/uml_lv_problem.png
