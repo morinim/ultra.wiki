@@ -18,16 +18,16 @@ Ultra implements an object-oriented layered architecture, built on the base of f
 ```mermaid
 classDiagram
 namespace ultra {
-    class basic_search {
-      run()
-    }
-    class evolution
-    class layered_population
-    class parameters
-    class problem {
-      parameters params
-      symbol_set sset
-    }
+  class basic_search {
+    run()
+  }
+  class evolution
+  class layered_population
+  class parameters
+  class problem {
+    parameters params
+    symbol_set sset
+  }
 }
 
 evolution "1" <-- "1" basic_search
