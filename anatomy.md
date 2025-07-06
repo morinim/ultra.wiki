@@ -2,7 +2,7 @@
 
 ---
 
-**Abstract**: *this paper presents an extended specification for the Ultra evolutionary framework. Architectural choices are detailed and their conceptual significance is discussed. Key implementation aspects are also covered.
+**Abstract**: *this paper presents an extended specification for the Ultra evolutionary framework. Architectural choices are detailed and their conceptual significance is discussed. Key implementation aspects are also covered.*
 
 ---
 
@@ -55,7 +55,7 @@ s.run();
 
 There are various specializations of the `ultra::basic_search` for different tasks (`de::search` for Differential Evolution, `ga::search` for Genetic Algorithms, `hga::search` for Heterogeneous Genetic Algorithms and `src::search` for Symbolic Regression and Classification).
 
-Regardless of the specific search class, all strategies rely on `ultra::problem` to access the problem's parameters and constraints.
+All strategies, regardless of the specific search class, rely on `ultra::problem` or one of its specialisations to access problem parameters and constraints.
 
 ```mermaid
 classDiagram
@@ -83,28 +83,33 @@ w_symbol "1" *-- "1" symbol
 Being an evolutionary framework, Ultra performs its work with the help of the `ultra::evolution` and `ultra::population` classes.
 
 
-# Fitness
+# Problem
 
-**Fitness** is a scalar/vector value assigned to an individual which reflects how well the individual solves the task.
+```mermaid
+classDiagram
+note "Problem in-depth view"
 
-The literature identifies (at least) four distinct measures of fitness:
+class problem {
+  +parameters params
+  +symbol_set sset
+}
+class symbol
+class symbol_set {
+  +insert(symbol, weight)
+}
+class w_symbol {
+  +symbol sym
+  +unsigned weight
+}
 
-- raw fitness
-- standardized fitness
-- adjusted fitness
-- normalized fitness
-
-but we are mostly interested in the first two.
-
-The **raw fitness** is the measurement of fitness that is stated in the natural terminology of the problem itself, so the better value may be either smaller or larger.
-
-For example in an optimal control problem, one may be trying to minimize some cost measure, so a lesser value of raw fitness is better.
-
-Since raw fitness is defined in problem-specific terms, its interpretation may vary significantly across domains. Therefore, Ultra adopts **standardized fitness** as the primary measure, ensuring consistency across tasks. The only requirement for standardized fitness is that **bigger values represent better individuals** (this may differ in other frameworks).
-
-Many of the fitness functions in Ultra (see class `src::evaluator` and its specializations) define the optimal fitness as the scalar value `0`, or the vector `(0, ... 0)`, and use negative values for sub-optimal solutions. However, this is not mandatory.
-
-Often, excluding the simplest cases, fitness alone is not enough to understand goodness and flaws of the candidate solution.
+symbol_set "1" *-- "*" w_symbol
+problem "1" *-- "1" symbol_set
+w_symbol "1" *-- "1" symbol
+problem <|-- `de::problem`
+problem <|-- `hga::problem`
+problem <|-- `ga::problem`
+problem <|-- `src::problem`
+```
 
 
 # Population
@@ -128,6 +133,30 @@ In contrast, the standard [`evolutionary strategy`][evolutionary_strategy] treat
 Regardless of the chosen strategy, all layers are **are evolved in parallel**. Possible interactions among layers depend on the strategy. For example, using the *standard evolutionary strategy* and the *differential evolutionary strategy*, there is no direct interaction; with ALPS the `i`-th layer may sometimes access the `i-1`-th layer for selection / recombination and upper layers for replacement.
 
 The `linear_population` class provides a mutex via the method (```[[nodiscard]] auto &mutex() const```) which must be used to coordinate access in multi-threaded environments.
+
+
+# Fitness
+
+**Fitness** is a scalar/vector value assigned to an individual which reflects how well the individual solves the task.
+
+The literature identifies (at least) four distinct measures of fitness:
+
+- raw fitness
+- standardized fitness
+- adjusted fitness
+- normalized fitness
+
+but we are mostly interested in the first two.
+
+The **raw fitness** is the measurement of fitness that is stated in the natural terminology of the problem itself, so the better value may be either smaller or larger.
+
+For example in an optimal control problem, one may be trying to minimize some cost measure, so a lesser value of raw fitness is better.
+
+Since raw fitness is defined in problem-specific terms, its interpretation may vary significantly across domains. Therefore, Ultra adopts **standardized fitness** as the primary measure, ensuring consistency across tasks. The only requirement for standardized fitness is that **bigger values represent better individuals** (this may differ in other frameworks).
+
+Many of the fitness functions in Ultra (see class `src::evaluator` and its specializations) define the optimal fitness as the scalar value `0`, or the vector `(0, ... 0)`, and use negative values for sub-optimal solutions. However, this is not mandatory.
+
+Often, excluding the simplest cases, fitness alone is not enough to understand goodness and flaws of the candidate solution.
 
 
 [3]: bibliography#3
