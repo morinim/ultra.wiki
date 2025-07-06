@@ -39,23 +39,23 @@ problem "1" *-- parameters
 
 The purpose of the layered architecture is to clearly separate foundational concepts, such as the internal structure of individuals, from higher-level abstractions more directly related to the evolutionary process.
 
-This is the skeleton of a program using the Ultra framework:
+This is the minimal skeleton of a program using the Ultra framework:
 
 ```C++
 ultra::basic_search<a_given_evolutionary_strategy> s(a_problem_instance, a_fitness_function);
 s.run();
 ```
 
-The `basic_search` class allows users to select the evolutionary strategy to be employed and provides unified interface for different types of searches. In most cases, users can simply rely on `ultra::search`, a convenient instantiation of `ultra::basic_search` that implements a general-purpose evolutionary strategy:
+The `basic_search` class allows users to select the evolutionary strategy to employ and provides unified interface for different types of search. In most cases, users can simply rely on `ultra::search`, a convenient instantiation of `ultra::basic_search` that implements a general-purpose evolutionary strategy:
 
 ```C++
 ultra::search s(a_problem_instance, a_fitness_function);
 s.run();
 ```
 
-There are various specializations of the `ultra::basic_search` for different tasks (`de::search` for Differential Evolution, `ga::search` for Genetic Algorithms, `hga::search` for Heterogeneous Genetic Algorithms and `src::search` for Symbolic Regression and Classification).
+There are various specialisations of the `ultra::basic_search` for different tasks (`de::search` for Differential Evolution, `ga::search` for Genetic Algorithms, `hga::search` for Heterogeneous Genetic Algorithms and `src::search` for Symbolic Regression and Classification).
 
-All strategies, regardless of the specific search class, rely on `ultra::problem` or one of its specialisations, to access problem parameters / constraints (via the `params` data member) and the individuals' building blocks (via the `sset` data member).
+All strategies, regardless of the specific search class, rely on `ultra::problem` or one of its specialisations, to access problem parameters / constraints (via the `params` data member), and the building blocks for individuals (via the `sset` data member).
 
 ```mermaid
 classDiagram
@@ -179,7 +179,7 @@ For example in an optimal control problem, one may be trying to minimize some co
 
 Since raw fitness is defined in problem-specific terms, its interpretation may vary significantly across domains. Therefore, Ultra adopts **standardized fitness** as the primary measure, ensuring consistency across tasks. The only requirement for standardized fitness is that **bigger values represent better individuals** (this may differ in other frameworks).
 
-Many of the fitness functions in Ultra (see class `src::evaluator` and its specializations) define the optimal fitness as the scalar value `0`, or the vector `(0, ... 0)`, and use negative values for sub-optimal solutions. However, this is not mandatory.
+Many of the fitness functions in Ultra (see class `src::evaluator` and its specialisations) define the optimal fitness as the scalar value `0`, or the vector `(0, ... 0)`, and use negative values for sub-optimal solutions. However, this is not mandatory.
 
 Often, excluding the simplest cases, fitness alone is not enough to understand goodness and flaws of the candidate solution.
 
