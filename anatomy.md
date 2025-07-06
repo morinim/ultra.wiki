@@ -55,7 +55,7 @@ s.run();
 
 There are various specializations of the `ultra::basic_search` for different tasks (`de::search` for Differential Evolution, `ga::search` for Genetic Algorithms, `hga::search` for Heterogeneous Genetic Algorithms and `src::search` for Symbolic Regression and Classification).
 
-All strategies, regardless of the specific search class, rely on `ultra::problem` or one of its specialisations to access problem parameters and constraints.
+All strategies, regardless of the specific search class, rely on `ultra::problem` or one of its specialisations, to access problem parameters / constraints (via the `params` data member) and the individuals' building blocks (via the `sset` data member).
 
 ```mermaid
 classDiagram
