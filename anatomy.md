@@ -105,13 +105,26 @@ class w_symbol {
 class `de::problem` {
   +problem(std::size_t, const interval<double> &)
   +problem(const std::vector<interval<double>> &)
-  +insert(const interval<double> &, symbol::category_t = symbol::undefined_category) real *
+  +insert(const interval<double> &, symbol::category_t) real *
 }
 
 class `ga::problem` {
-problem(std::size_t, const interval<int> &);
+problem(std::size_t, const interval<int> &)
   +problem(const std::vector<interval<int>> &)
-  +insert(const interval<int> &, symbol::category_t = symbol::undefined_category) integer *
+  +insert(const interval<int> &, symbol::category_t) integer *
+}
+
+class `hga::problem` {
+  +insert(...) terminal *
+}
+
+class `src::problem` {
+  +problem(dataframe)
+  +problem(const std::filesystem::path &)
+  +problem(std::istream &)
+  +setup_symbols()
+  +setup_terminals()
+
 }
 
 symbol_set "1" *-- "*" w_symbol
