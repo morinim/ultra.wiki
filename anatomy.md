@@ -103,9 +103,9 @@ class w_symbol {
 }
 
 class `de::problem` {
-  +problem(std::size_t, const interval<double> &)
-  +problem(const std::vector<interval<double>> &)
-  +insert(const interval<double> &, symbol::category_t) real *
+  +problem(dimensions, interval)
+  +problem(intervals)
+  +insert(interval, category) real *
 }
 
 symbol_set "1" *-- "*" w_symbol
