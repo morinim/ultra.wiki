@@ -109,9 +109,9 @@ class `de::problem` {
 }
 
 class `ga::problem` {
-problem(std::size_t, const interval<int> &)
-  +problem(const std::vector<interval<int>> &)
-  +insert(const interval<int> &, symbol::category_t) integer *
+problem(dimensions, interval)
+  +problem(intervals)
+  +insert(interval, category) integer *
 }
 
 class `hga::problem` {
@@ -120,8 +120,8 @@ class `hga::problem` {
 
 class `src::problem` {
   +problem(dataframe)
-  +problem(const std::filesystem::path &)
-  +problem(std::istream &)
+  +problem(filepath)
+  +problem(input_stream)
   +setup_symbols()
   +setup_terminals()
 }
