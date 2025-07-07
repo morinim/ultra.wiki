@@ -102,10 +102,11 @@ class w_symbol {
   +unsigned weight
 }
 
-class `de::problem`
-class `ga::problem`
-class `hga::problem`
-class `src::problem`
+class `de::problem` {
+  +problem(std::size_t, const interval<double> &)
+  +problem(const std::vector<interval<double>> &)
+  +insert(const interval<double> &, symbol::category_t) real *
+}
 
 symbol_set "1" *-- "*" w_symbol
 problem "1" *-- "1" symbol_set
