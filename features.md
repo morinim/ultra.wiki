@@ -1,6 +1,6 @@
 ## General features
 
-* GP / GA / [HGA](terminology#heterogeneous-genetic-algorithm-hga) / Differential Evolution support.
+* GP / GA / [[HGA](terminology#heterogeneous-genetic-algorithm-hga)] / Differential Evolution support.
 * Native support for concurrency.
 * Essentially parameterless (very very few mandatory parameters).
 * User programmable instruction set / termination criteria.
