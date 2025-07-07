@@ -136,6 +136,16 @@ problem <|-- `ga::problem`
 problem <|-- `src::problem`
 ```
 
+Specialisations of the `problem` class simplify the setup of the evolutionary environment and the evaluation of individuals. For instance:
+
+```c++
+de::problem prob(5, {-5.12, 5.12});
+de::search search(prob, function_to_be_optimized);
+const auto result(search.run());
+```
+
+defines a five-dimensional search space where each variable ranges over the interval $[-5.12;5.12]$, and then launches an optimisation based on differential evolution.
+
 
 # Population
 
