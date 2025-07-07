@@ -53,7 +53,7 @@ ultra::search s(a_problem_instance, a_fitness_function);
 s.run();
 ```
 
-There are various specialisations of the `ultra::basic_search` for different tasks (`de::search` for Differential Evolution, `ga::search` for Genetic Algorithms, `hga::search` for Heterogeneous Genetic Algorithms and `src::search` for Symbolic Regression and Classification).
+There are various specialisations of the `ultra::basic_search` for different tasks (`de::search` for Differential Evolution, `ga::search` for Genetic Algorithms, `hga::search` for [Heterogeneous Genetic Algorithms][hga] and `src::search` for Symbolic Regression and Classification).
 
 All strategies, regardless of the specific search class, rely on `ultra::problem` or one of its specialisations, to access problem parameters / constraints (via the `params` data member), and the building blocks for individuals (via the `sset` data member).
 
@@ -188,6 +188,7 @@ Often, excluding the simplest cases, fitness alone is not enough to understand g
 [9]: bibliography#9
 [default_population]: img/default_population.svg
 [evolutionary_strategy]: https://github.com/morinim/ultra/blob/main/src/kernel/evolution_strategy.h
+[hga]: terminology#heterogeneous-genetic-algorithm-hga
 [layer_trivial_geography]: img/trivial_geography_scheme.svg
 [layered_population]: https://github.com/morinim/ultra/blob/main/src/kernel/layered_population.h
 [linear_population]: https://github.com/morinim/ultra/blob/main/src/kernel/linear_population.h
