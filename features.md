@@ -1,6 +1,6 @@
 ## General features
 
-* GP / GA / [HGA][hga] / Differential Evolution support.
+* GP / GA / [HGA](terminology#heterogeneous-genetic-algorithm-hga) / Differential Evolution support.
 * Native support for concurrency.
 * Essentially parameterless (very very few mandatory parameters).
 * User programmable instruction set / termination criteria.
@@ -37,8 +37,6 @@
 * Comprehensive, [searchable API documentation](https://morinim.github.io/ultra/) generated from the source (Doxygen).
 
 
-
-[hga] https://github.com/morinim/ultra/wiki/terminology#heterogeneous-genetic-algorithm-hga
 
 <!---
 * Constraint Handling [[8](bibliography#8)].
