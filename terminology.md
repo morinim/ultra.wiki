@@ -28,11 +28,26 @@ In Ultra the class representing an example is `dataframe::example` (see [datafra
 
 ## Heterogeneous Genetic Algorithm (HGA)
 
-The problem domain of Genetic Algorithms can be expanded through more complex encoding of solution pools. This is achieved by concatenating multiple types of heterogeneously encoded genes into a single chromosome.
+The domain of genetic algorithms can be extended by employing more complex solution encodings. One such approach involves concatenating multiple heterogeneously encoded gene segments into a single chromosome.
 
-This approach enables solving optimization problems that require vastly different definition domains for the problem parameters. For example, in cascaded controller tuning, the internal loop controller may be a conventional regulator with three parameters, while the external loop could implement a linguistic controller (such as a fuzzy system) with a fundamentally different structure. Such encoding requires a specialized crossover mechanism that recombines the chromosome by section. This technique is particularly useful for modelling and simulating complex adaptive systems, including evolutionary processes.
+This allows the algorithm to tackle optimisation problems where parameters belong to vastly different domains. Suppose you're solving a job shop scheduling problem in which:
 
-In Ultra the class used for HGA chromosomes is `hga::individual` (see [hga/individual.h][1] and [hga/individual.cc][2]).
+- you need to assign operations to machines (a permutation of tasks);
+- you must also tune algorithmic parameters of the scheduler itself (e.g. priority rules, cooling rate in a hybrid GA-SA approach).
+
+These two components are different in nature:
+
+- **job assignment** → typically represented as a permutation (e.g. [task3, task1, task2, ...]);
+- **parameter tuning** → represented as real numbers or categorical values (e.g. cooling rate = 0.95, rule = "earliest due date")
+
+Using a heterogeneous genetic algorithm allows you to:
+
+- encode the task permutation and parameter vector in separate sections of the chromosome;
+- apply crossover and mutation operators tailored to each part (order-based crossover for the task sequence, standard crossover for numeric parameters).
+
+This separation improves convergence and avoids disruptive operations (for example, preventing permutation crossover from corrupting the scheduler's parameters).
+
+In Ultra the class used for HGA chromosomes is `hga::individual` (see [hga/individual.h][1] and [hga/individual.cc][2]). The [eight queen tutorial][5] provides a good practical introduction.
 
 ## Instance
 
@@ -90,3 +105,4 @@ Stratified sampling is particularly useful when handling imbalanced datasets, wh
 [2]: https://github.com/morinim/ultra/blob/main/src/kernel/gp/src/dataframe.cc
 [3]: https://github.com/morinim/ultra/blob/main/src/kernel/hga/individual.h
 [4]: https://github.com/morinim/ultra/blob/main/src/kernel/hga/individual.cc
+[5]: 8queens_tutorial
