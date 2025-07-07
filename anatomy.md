@@ -102,30 +102,10 @@ class w_symbol {
   +unsigned weight
 }
 
-class `de::problem` {
-  +problem(std::size_t, const interval<double> &)
-  +problem(const std::vector<interval<double>> &)
-  +insert(const interval<double> &, symbol::category_t) real *
-}
-
-class `ga::problem` {
-problem(std::size_t, const interval<int> &)
-  +problem(const std::vector<interval<int>> &)
-  +insert(const interval<int> &, symbol::category_t) integer *
-}
-
-class `hga::problem` {
-  +insert(...) terminal *
-}
-
-class `src::problem` {
-  +problem(dataframe)
-  +problem(const std::filesystem::path &)
-  +problem(std::istream &)
-  +setup_symbols()
-  +setup_terminals()
-
-}
+class `de::problem`
+class `ga::problem`
+class `hga::problem`
+class `src::problem`
 
 symbol_set "1" *-- "*" w_symbol
 problem "1" *-- "1" symbol_set
@@ -139,8 +119,8 @@ problem <|-- `src::problem`
 Specialisations of the `problem` class simplify the setup of the evolutionary environment and the evaluation of individuals. For instance:
 
 ```c++
-de::problem prob(5, {-5.12, 5.12});
-de::search search(prob, function_to_be_optimized);
+ultra::de::problem prob(5, {-5.12, 5.12});
+ultra::de::search search(prob, function_to_be_optimized);
 const auto result(search.run());
 ```
 
