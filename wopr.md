@@ -104,10 +104,12 @@ Please enter your selection:
   --window  n
       Restrict monitoring window to the last `n` generations.
 
-> wopr test [test_folder]
+> wopr test [folder or file]
 
-  The test folder must contain at least a dataset and, optionally, a test
-  configuration file. If omitted, the current working directory is used.
+  The argument of the `test` command must point to folder containing, at
+  least, one .csv dataset (and optionally a test configuration file), or
+  to a specific file. If no folder is specified, the current working
+  directory is used.
 
   Available switches:
 
