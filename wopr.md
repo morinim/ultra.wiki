@@ -43,6 +43,22 @@ WOPR employs a variety of visualisation methods to present data effectively.
 - A heat map where each row represents a layer and each column corresponds to an individual's fitness.
 - An error bar diagram illustrating the range of ages within each layer, with vertical lines marking the suprema (upper bounds) of ages in each layer.
 
+### Examples
+
+```shell
+wopr monitor iris
+```
+
+Shows the evolution information available for the Iris dataset (requires at least one file among `iris.dynamic.txt`, `iris.layers.txt`, `iris.population.txt`).
+
+User can also specify a directory:
+
+```
+wopr monitor iris_folder/
+```
+
+This works only if `iris_folder/` contains just one test file (`.csv`).
+
 ---
 
 By transforming complex data into clear, visually intuitive formats, WOPR provides a powerful tool for exploring and understanding the dynamics of evolutionary algorithms.
