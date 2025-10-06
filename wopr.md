@@ -53,7 +53,7 @@ By transforming complex data into clear, visually intuitive formats, WOPR provid
 wopr monitor iris
 ```
 
-Shows the evolution information available for the Iris dataset (requires at least one file among `iris.dynamic.txt`, `iris.layers.txt`, `iris.population.txt`).
+Displays evolution information for the Iris dataset (requires at least one of the files `iris.dynamic.txt`, `iris.layers.txt`, `iris.population.txt`).
 
 User can also specify a directory:
 
@@ -67,8 +67,7 @@ This works only if `iris_folder/` contains just one test file (`.csv`).
 ## Testing
 `wopr test`
 
-Performs a search on one or multiple datasets, possibly comparing the current results to reference data.
-Produces an XML output file for each input dataset.
+Performs a search on one or multiple datasets, optionally comparing the current results with reference data. Produces one XML output file per input dataset.
 
 ### Examples
 
@@ -76,7 +75,7 @@ Produces an XML output file for each input dataset.
 wopr test --runs 4 --generations 100 iris.csv
 ```
 
-Performs four run of one hundred generations each using the Iris dataset. The results are saved in the `iris.summary.xml` file.
+Performs four runs of 100 generations each using the Iris dataset. The results are saved in the `iris.summary.xml` file.
 
 ## Command line guide
 
@@ -99,10 +98,9 @@ Please enter your selection:
   --dynamic    filepath
   --layers     filepath
   --population filepath
-      Allow monitoring of files with names different from the default
-      ones.
+      Allow monitoring of files with names different from the defaults.
   --refresh seconds
-      Set the refresh reate for updating plots.
+      Set the refresh rate for updating plots.
   --window  n
       Restrict monitoring window to the last `n` generations.
 
