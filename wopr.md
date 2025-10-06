@@ -43,6 +43,10 @@ WOPR employs a variety of visualisation methods to present data effectively.
 - A heat map where each row represents a layer and each column corresponds to an individual's fitness.
 - An error bar diagram illustrating the range of ages within each layer, with vertical lines marking the suprema (upper bounds) of ages in each layer.
 
+---
+
+By transforming complex data into clear, visually intuitive formats, WOPR provides a powerful tool for exploring and understanding the dynamics of evolutionary algorithms.
+
 ### Examples
 
 ```shell
@@ -59,14 +63,20 @@ wopr monitor iris_folder/
 
 This works only if `iris_folder/` contains just one test file (`.csv`).
 
----
-
-By transforming complex data into clear, visually intuitive formats, WOPR provides a powerful tool for exploring and understanding the dynamics of evolutionary algorithms.
-
 
 ## Testing
 `wopr test`
 
+Performs a search on one or multiple datasets, possibly comparing the current results to reference data.
+Produces an XML output file for each input dataset.
+
+### Examples
+
+```shell
+wopr test --runs 4 --generations 100 iris.csv
+```
+
+Performs four run of one hundred generations each using the Iris dataset. The results are saved in the `iris.summary.xml` file.
 
 ## Command line guide
 
@@ -91,9 +101,10 @@ Please enter your selection:
   --population filepath
       Allow monitoring of files with names different from the default
       ones.
-  --basename   name
-      Restrict monitoring to log files matching the `basename_*.txt`
-      format.
+  --refresh seconds
+      Set the refresh reate for updating plots.
+  --window  n
+      Restrict monitoring window to the last `n` generations.
 
 > wopr test [test_folder]
 
@@ -104,6 +115,9 @@ Please enter your selection:
 
   --generations <nr>
       Set the maximum number of generations in a run.
+  --nogui
+      Disable the graphical user interface performing the test in headless
+      mode.
   --reference directory <directory>
       Specify a directory containing reference results.
   --runs <nr>
