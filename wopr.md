@@ -138,4 +138,7 @@ SHALL WE PLAY A GAME?
 ## Related tools
 - [merge_summary.py]. A small command-line utility designed to merge two ULTRA experiment summaries into a single consolidated XML report.
 
+
+[merge_summary.py]: merge_summary.py
 [wargames]: https://en.wikipedia.org/wiki/WarGames
+
