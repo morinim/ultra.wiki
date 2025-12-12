@@ -77,6 +77,19 @@ wopr test --runs 4 --generations 100 iris.csv
 
 Performs four runs of 100 generations each using the Iris dataset. The results are saved in the `iris.summary.xml` file.
 
+## Comparing
+`wopr compare `
+
+Compares test results contained in two directories.
+
+### Examples
+
+```shell
+wopr compare current/ reference/
+```
+
+Compared results of the *current* test run (`current/`) with a set of reference results (`reference/`).
+
 ## Command line guide
 
 ```
@@ -87,6 +100,18 @@ Performs four runs of 100 generations each using the Iris dataset. The results a
 GREETINGS PROFESSOR FALKEN.
 
 Please enter your selection:
+
+> wopr compare <directory> <directory>
+
+  Only results contained within the first directory are considered for
+  comparison with results from the second directory.
+
+> wopr monitor [log directory or specific test name]
+
+  The log directory must contain at least one search log produced by
+  Ultra. If omitted, the current working directory is used.
+  When using a test name, skip the extension (e.g use "/path/test" and
+  NOT "/path/test.csv").
 
 > wopr monitor [log_folder]
 
