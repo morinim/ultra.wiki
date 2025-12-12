@@ -4,7 +4,7 @@ Ultra is designed to have minimal requirements for building and integrating with
 
 ### Mandatory
 
-- A C++20-standard-compliant compiler
+- A C++22-standard-compliant compiler
 - [CMake](https://cmake.org/)
 
 ### Optional
