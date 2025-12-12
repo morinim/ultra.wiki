@@ -6,7 +6,7 @@ Analysing the large amount of data produced by evolutionary algorithms is a comp
 
 WOPR is a visualisation tool designed to simplify this process by displaying data at various levels, enabling a deeper understanding of the underlying evolutionary processes. It also allows testing on multiple datasets with real-time comparisons against reference results.
 
-The name "WOPR" pays homage to the iconic "War Operation Plan Response" computer from the film [*Wargames*][wargames]. The main interface evokes the aesthetic of the fictional system, with its blinking panels and multiple screens.
+The name **WOPR** pays homage to the iconic "War Operation Plan Response" computer from the film [*Wargames*][wargames]. The main interface evokes the aesthetic of the fictional system, with its blinking panels and multiple screens.
 
 ## Monitoring evolution
 `wopr monitor`
@@ -45,7 +45,7 @@ WOPR employs a variety of visualisation methods to present data effectively.
 
 ---
 
-By transforming complex data into clear, visually intuitive formats, WOPR provides a powerful tool for exploring and understanding the dynamics of evolutionary algorithms.
+By turning complex numerical data into clear, visually intuitive formats, WOPR provides a powerful environment for exploring and understanding the dynamics of evolutionary algorithms.
 
 ### Examples
 
@@ -53,7 +53,7 @@ By transforming complex data into clear, visually intuitive formats, WOPR provid
 wopr monitor iris
 ```
 
-Displays evolution information for the Iris dataset (requires at least one of the files `iris.dynamic.txt`, `iris.layers.txt`, `iris.population.txt`).
+Displays evolution information for the _Iris_ dataset (requires at least one of the files `iris.dynamic.txt`, `iris.layers.txt`, `iris.population.txt`).
 
 User can also specify a directory:
 
@@ -61,13 +61,13 @@ User can also specify a directory:
 wopr monitor iris_folder/
 ```
 
-This works only if `iris_folder/` contains just one test file (`.csv`).
+This works only if `iris_folder/` contains exactly one test file (`.csv`).
 
 
 ## Testing
 `wopr test`
 
-Performs a search on one or multiple datasets, optionally comparing the current results with reference data. Produces one XML output file per input dataset.
+Performs a search on one or multiple datasets, optionally comparing the results with reference data. Produces one XML output file per input dataset.
 
 ### Examples
 
@@ -75,10 +75,10 @@ Performs a search on one or multiple datasets, optionally comparing the current 
 wopr test --runs 4 --generations 100 iris.csv
 ```
 
-Performs four runs of 100 generations each using the Iris dataset. The results are saved in the `iris.summary.xml` file.
+Runs 4 evolutions of 100 generations each using the _Iris_ dataset. The results are saved to `iris.summary.xml`.
 
 ## Comparing
-`wopr compare `
+`wopr compare`
 
 Compares test results contained in two directories.
 
@@ -88,7 +88,7 @@ Compares test results contained in two directories.
 wopr compare current/ reference/
 ```
 
-Compared results of the *current* test run (`current/`) with a set of reference results (`reference/`).
+Compared all results int the *current* directory with those in _reference_.
 
 ## Command line guide
 
@@ -108,15 +108,10 @@ Please enter your selection:
 
 > wopr monitor [log directory or specific test name]
 
-  The log directory must contain at least one search log produced by
-  Ultra. If omitted, the current working directory is used.
-  When using a test name, skip the extension (e.g use "/path/test" and
-  NOT "/path/test.csv").
-
-> wopr monitor [log_folder]
-
-  The log folder must contain at least one search log produced by Ultra.
+  The directory must contain at least one search log produced by Ultra.
   If omitted, the current working directory is used.
+  When using a test name, skip the extension (e.g. use "/path/test" and
+  NOT "/path/test.csv").
 
   Available switches:
 
@@ -131,11 +126,9 @@ Please enter your selection:
 
 > wopr test [folder or file]
 
-  The argument of the `test` command must point to folder containing, at
-  least, one .csv dataset (and optionally a test configuration file), or
-  to a specific file. If no folder is specified, the current working
-  directory is used.
-
+  The argument must be either a folder containing at least one .csv
+  dataset (and optionally a test configuration file), or a specific
+  dataset file. If omitted, the current directory is used.
   Available switches:
 
   --generations <nr>
@@ -149,11 +142,10 @@ Please enter your selection:
       Perform the specified number of evolutionary runs.
   --threshold <val>
       Set the success threshold for a run. If the value ends with '%', it
-      is interpreted as an accuracy measure; otherwise, it is treated as
-      a fitness value.
+      is interpreted as accuracy; otherwise, as a fitness value.
 
 --help
-    Show this help screen.
+    Display this help screen.
 --imguidemo
     Enable ImGUI demo panel.
 
