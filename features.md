@@ -30,7 +30,7 @@
 
 ## Source
 
-* Completely ISO C++20 compliant.
+* Completely ISO C++23 compliant.
 * Structured object oriented architecture.
 * Strict const-correctness.
 * Limited use of 3rd party libraries.
