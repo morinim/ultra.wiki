@@ -233,16 +233,7 @@ When concurrent access to the same object is required (for example during migrat
 - at the algorithm or scheduler level;
 - via an explicit user-provided lock.
 
-ULTRA does not attempt to make individual objects safe for arbitrary concurrent use.
-
-## Rationale
-
-This approach:
-
-- preserves clear value semantics;
-- avoids hidden performance costs
-- prevents copy and ownership anomalies;
-- aligns with the thread-safety model of standard library containers.
+ULTRA does not attempt to make individual objects safe for arbitrary concurrent use. This approach avoids hidden performance costs.
 
 
 [3]: bibliography#3
