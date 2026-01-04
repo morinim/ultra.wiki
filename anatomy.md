@@ -193,6 +193,57 @@ Many of the fitness functions in Ultra (see class `src::evaluator` and its speci
 
 Often, excluding the simplest cases, fitness alone is not enough to understand goodness and flaws of the candidate solution.
 
+# Thread safety
+
+ULTRA is designed around value semantics and explicit ownership. Thread safety is therefore addressed at the algorithm and population level, not by making individual core types internally synchronised.
+
+## Concurrency model
+
+- Parallelism in ULTRA is achieved by operating on distinct objects (e.g. different individuals or populations).
+- Core types such as individuals, genomes, and operators are not internally thread-safe.
+- Sharing mutable objects across threads is considered an advanced use case and must be handled explicitly by the caller.
+
+## Value types and copying
+
+Most ULTRA core types are designed as value types:
+
+- copyable and movable;
+- inexpensive to reason about;
+- free of hidden shared state.
+
+To preserve these properties, internal synchronisation primitives (such as mutexes) are intentionally avoided.
+
+## Const functions and lazy state
+
+Some const member functions perform lazy computation and cache their result internally (for example, structural signatures or hashes).
+
+As a consequence:
+
+- const does not imply thread-safe;
+- concurrent calls to such functions on the same instance are undefined behaviour;
+- external synchronisation is required if these functions may be invoked concurrently.
+
+This design trades strict thread safety for simpler semantics and better performance in the common case.
+
+## External synchronisation
+
+When concurrent access to the same object is required (for example during migration, statistics collection, or logging), synchronisation must be applied outside the object:
+
+- at the population level;
+- at the algorithm or scheduler level;
+- via an explicit user-provided lock.
+
+ULTRA does not attempt to make individual objects safe for arbitrary concurrent use.
+
+## Rationale
+
+This approach:
+
+- preserves clear value semantics;
+- avoids hidden performance costs
+- prevents copy and ownership anomalies;
+- aligns with the thread-safety model of standard library containers.
+
 
 [3]: bibliography#3
 [9]: bibliography#9
