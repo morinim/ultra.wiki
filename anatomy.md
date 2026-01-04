@@ -195,15 +195,16 @@ Often, excluding the simplest cases, fitness alone is not enough to understand g
 
 # Thread safety
 
-ULTRA is designed around value semantics and explicit ownership. Thread safety is therefore addressed at the algorithm and population level, not by making individual core types internally synchronised.
+ULTRA is designed around value semantics and explicit ownership.
+Thread safety is therefore addressed at the algorithm and population level, not by making individual core types internally synchronised.
 
 ## Concurrency model
 
-- Parallelism in ULTRA is achieved by operating on distinct objects (e.g. different individuals or populations).
-- Core types such as individuals, genomes, and operators are not internally thread-safe.
+- Parallelism in ULTRA is achieved by operating on **distinct objects** (e.g. different individuals or populations).
+- Core types such as individuals, genomes, and operators are **not internally thread-safe**.
 - Sharing mutable objects across threads is considered an advanced use case and must be handled explicitly by the caller.
 
-## Value types and copying
+## Value types and ownership
 
 Most ULTRA core types are designed as value types:
 
@@ -215,19 +216,26 @@ To preserve these properties, internal synchronisation primitives (such as mutex
 
 ## Const functions and lazy state
 
-Some const member functions perform lazy computation and cache their result internally (for example, structural signatures or hashes).
+Some `const` member functions perform **lazy computation** and cache their result internally (for example, structural signatures or hashes).
 
 As a consequence:
 
-- const does not imply thread-safe;
-- concurrent calls to such functions on the same instance are undefined behaviour;
+- `const` does _not_ imply thread-safe;
+- concurrent calls to such functions on the same instance are **undefined behaviour**;
 - external synchronisation is required if these functions may be invoked concurrently.
 
 This design trades strict thread safety for simpler semantics and better performance in the common case.
 
+## Thread-safety by individual type
+
+Different individual types may have different strategies for computing and caching signatures:
+
+- **GP individuals** compute signatures _eagerly_ and store them as part of the object state. For these, calling `signature()` does _not_ modify internal state, and concurrent reads of `signature()` are safe provided no mutation occurs concurrently.
+- **DE, GA and HGA individuals** compute signatures _lazily_ with internal caching. For these, `signature()` may write internal state, so concurrent calls on the same instance require external synchronisation.
+
 ## External synchronisation
 
-When concurrent access to the same object is required (for example during migration, statistics collection, or logging), synchronisation must be applied outside the object:
+When concurrent access to the same object is required (for example during migration, statistics collection, or logging), synchronisation must be applied **outside** the object:
 
 - at the population level;
 - at the algorithm or scheduler level;
