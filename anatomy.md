@@ -230,8 +230,8 @@ This design trades strict thread safety for simpler semantics and better perform
 
 Different individual types may have different strategies for computing and caching signatures:
 
-- **GP individuals** compute signatures _eagerly_ and store them as part of the object state. For these, calling `signature()` does _not_ modify internal state, and concurrent reads of `signature()` are safe provided no mutation occurs concurrently.
-- **DE, GA and HGA individuals** compute signatures _lazily_ with internal caching. For these, `signature()` may write internal state, so concurrent calls on the same instance require external synchronisation.
+- **DE, GA and GP individuals** compute signatures _eagerly_ and store them as part of the object state. For these, calling `signature()` does _not_ modify internal state, and concurrent reads of `signature()` are safe provided no mutation occurs concurrently.
+- **HGA individuals** compute signatures _lazily_ with internal caching. For these, `signature()` may write internal state, so concurrent calls on the same instance require external synchronisation.
 
 ## External synchronisation
 
