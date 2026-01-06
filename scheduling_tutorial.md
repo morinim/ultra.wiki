@@ -111,8 +111,7 @@ double f(ultra::de::individual start)
 {
   double ret(0.0);
 
-  for (auto &s : start)
-    s = std::round(s);
+  start.apply_each([](auto &v) { v = std::round(v); });
 
   for (unsigned i(0); i < start.parameters(); ++i)
   {
