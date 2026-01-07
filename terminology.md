@@ -149,7 +149,7 @@ note "NVI"
 
 class Animal {
   +speak()
-  -getSound()* string : "= 0"
+  -getSound()* string
 }
 
 class Dog {
