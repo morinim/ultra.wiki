@@ -143,13 +143,37 @@ private:
 };
 ```
 
+```mermaid
+classDiagram
+note "NVI"
+
+class Animal {
+  <<abstract>>
+  +speak()
+  -getSound()* string
+}
+
+class Dog {
+  -getSound() string
+}
+
+class Cat {
+  -getSound() string
+}
+
+Animal <|-- Dog : Inheritance
+Animal <|-- Cat : Inheritance
+```
+
 The advantages of this pattern are:
 
 - **enforcement of guarantees**. The base class ensures that every "speak" action follows the same format (e.g., always ending in a newline);
 - **ease of maintenance**. If you want to change the output from `std::cout` to a logging file later, you only change the `Animal::speak()` method. All derived classes benefit immediately;
 - **separation of concerns**. The base class handles the workflow (the "template"), while the derived classes focus solely on the implementation details (the "sound").
 
-For further reading, Herb Sutter’s article on [Virtuality](http://www.gotw.ca/publications/mill18.htm) remains the definitive guide on why public virtual functions should generally be avoided in favor of NVI.
+For further reading, Herb Sutter's article on [Virtuality](http://www.gotw.ca/publications/mill18.htm) remains the definitive guide on why public virtual functions should generally be avoided in favor of NVI. 
+
+_The example is based on [Peter Alexander's answer on stackoverflow](https://stackoverflow.com/a/6481325/3235496)_.
 
 
 ## Objective
