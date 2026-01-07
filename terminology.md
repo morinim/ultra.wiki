@@ -80,6 +80,78 @@ A numerical value of interest. It may or may not be directly optimized.
 
 A statistical representation of a prediction task. A model is trained on examples and subsequently used to make predictions.
 
+## NVI (Non-Virtual Interface pattern)
+
+The pattern is a design strategy where you define a class interface using public, non-virtual functions that internally call private or protected virtual functions.
+
+In a standard public virtual interface, the base class yields total control to the derived classes. Consider this typical example:
+
+```c++
+class Animal
+{
+public:
+  virtual void speak() const = 0;
+};
+
+class Dog : public Animal
+{
+public:
+  void speak() const override { std::cout << "Woof!" << std::endl; }
+};
+
+class Cat : public Animal
+{
+public:
+  void speak() const override { std::cout << "Meow!" << std::endl; }
+};
+```
+
+This uses the usual public virtual interface that we're used to, but it has a couple of problems:
+
+- each derived animal is repeating code -- the only part that changes is the string, yet each derived class needs the whole `std::cout << ... << std::endl;` boilerplate code;
+- the base class can't make guarantees about what `speak()` does. A derived class may forget the new line or write it to `cerr` or anything for that matter.
+
+By moving the customization point to a private virtual function, the base class regains control of the workflow. This is a specific implementation of the Template Method Pattern.
+
+```c++
+class Animal
+{
+public:
+ // The Non-Virtual Interface (entry point)
+ void speak() const
+ {
+   // The base class controls the "how" (cout and newline)
+   std::cout << getSound() << std::endl;
+ }
+
+private:
+ // The customization point ("what")
+ // Derived classes override this to provide specific data.
+ virtual std::string getSound() const = 0;
+};
+
+class Dog : public Animal
+{
+private:
+  std::string getSound() const override { return "Woof!"; }
+};
+
+class Cat : public Animal
+{
+private:
+  std::string getSound() const override { return "Meow!"; }
+};
+```
+
+The advantages of this pattern are:
+
+- **enforcement of guarantees**. The base class ensures that every "speak" action follows the same format (e.g., always ending in a newline);
+- **ease of maintenance**. If you want to change the output from `std::cout` to a logging file later, you only change the `Animal::speak()` method. All derived classes benefit immediately;
+- **separation of concerns**. The base class handles the workflow (the "template"), while the derived classes focus solely on the implementation details (the "sound").
+
+For further reading, Herb Sutter’s article on [Virtuality](http://www.gotw.ca/publications/mill18.htm) remains the definitive guide on why public virtual functions should generally be avoided in favor of NVI.
+
+
 ## Objective
 
 A metric that the algorithm aims to optimize.
