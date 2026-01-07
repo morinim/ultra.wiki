@@ -188,7 +188,17 @@ class individual {
 class `gp::individual` {
 }
 
+class `de::individual` {
+}
+class `ga::individual` {
+}
+class `hga::individual` {
+}
+
 individual <|-- `gp::individual` : Inheritance
+individual <|-- `de::individual` : Inheritance
+individual <|-- `ga::individual` : Inheritance
+individual <|-- `hga::individual` : Inheritance
 ```
 
 In ULTRA, an individual denotes a single candidate solution within an evolutionary process. Although different search strategies (GP, GA, DE, HGA) encode solutions differently, they all share a common architectural treatment that reflects ULTRA's layered design: a **semantic base class** expresses shared capabilities, while specialised derived classes encode representation-specific details.
@@ -208,24 +218,23 @@ The base type deliberately _does not_ define a genome container or variation ope
 Each evolutionary domain within ULTRA implements its own `individual` type, inheriting from `ultra::individual` and enriching it with representation and operator semantics appropriate to the underlying algorithm:
 
 - **GP individual** ([`ultra::gp::individual`][gp_individual])
+
     Represents a _straight-line program_ whose genome is a sequence of `gene` elements arranged in a matrix-like structure. It provides programme-centric iterators (exon views), specialised crossover variants (e.g. tree crossover), and validity checking tailored to symbolic structures;
+- **GA individual** ([`ultra::ga::individual`][ga_individual])
 
-GA individual (ultra::ga::individual)
-Encodes a combinatorial solution as a vector of integers. Standard genetic operators such as crossover and mutation are provided, and iteration and element access follow the usual container model.
+    Encodes a combinatorial solution as a vector of integers. Standard genetic operators such as crossover and mutation are provided, and iteration and element access follow the usual container model.
+- **DE individual** ([`ultra::de::individual`][ga_individual])
 
-DE individual (ultra::de::individual)
-Uses a vector of real numbers to represent a point in a continuous search space. Differential evolution-specific crossover and parameterised operations are supported, with convenience methods for applying transforms across genes.
+    Uses a vector of real numbers to represent a point in a continuous search space. Differential evolution-specific crossover and parameterised operations are supported, with convenience methods for applying transforms across genes.
+- **HGA individual** ([`ultra::hga::individual`][hga_individual])
 
-HGA individual (ultra::hga::individual)
-Offers a heterogeneous genome, typically a vector of a generic value type. It uses a modify proxy to control mutation, enabling fine-grained and representation-aware modification while preserving encapsulation.
+    Offers a heterogeneous genome, typically a vector of a generic value type. It uses a _modify proxy_ to control mutation, enabling fine-grained and representation-aware modification while preserving encapsulation.
 
 Despite their differing genomes and operators, all concrete individual types share:
 
-A common signature interface (from the base) for structural equivalence and hashing.
-
-Consistent serialization entry points via base class hooks.
-
-Value semantics: individuals are copyable and inexpensive to reason about, with thread safety delegated to the caller at the algorithm or population level rather than enforced internally.
+- a common signature interface (from the base) for structural equivalence and hashing;
+- consistent serialization entry points via base class hooks;
+- value semantics: individuals are copyable and inexpensive to reason about, with thread safety delegated to the caller at the algorithm or population level rather than enforced internally.
 
 
 # Fitness
@@ -306,10 +315,13 @@ ULTRA does not attempt to make individual objects safe for arbitrary concurrent 
 
 [3]: bibliography#3
 [9]: bibliography#9
+[de_individual]: https://github.com/morinim/ultra/blob/main/src/kernel/de/individual.h
 [default_population]: img/default_population.svg
 [evolutionary_strategy]: https://github.com/morinim/ultra/blob/main/src/kernel/evolution_strategy.h
+[ga_individual]: https://github.com/morinim/ultra/blob/main/src/kernel/ga/individual.h
 [gp_individual]: https://github.com/morinim/ultra/blob/main/src/kernel/gp/individual.h
 [hga]: terminology#heterogeneous-genetic-algorithm-hga
+[hga_individual]: https://github.com/morinim/ultra/blob/main/src/kernel/hga/individual.h
 [individual]: https://github.com/morinim/ultra/blob/main/src/kernel/individual.h
 [layer_trivial_geography]: img/trivial_geography_scheme.svg
 [layered_population]: https://github.com/morinim/ultra/blob/main/src/kernel/layered_population.h
