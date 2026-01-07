@@ -302,6 +302,7 @@ Despite their differing genomes and operators, all concrete individual types sha
 - consistent serialization entry points via base class hooks;
 - value semantics: individuals are copyable and inexpensive to reason about, with thread safety delegated to the caller at the algorithm or population level rather than enforced internally.
 
+
 ## Rationale and design benefits
 
 This architecture balances generalisation and specialisation.
