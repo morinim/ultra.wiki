@@ -181,11 +181,11 @@ class individual {
 
   +signature() hash_t
 
-  +load(stream)
-  +save(stream)
+  +load(stream) bool
+  +save(stream) bool
 
-  -load_impl() bool
-  -save_impl() bool
+  -load_impl(stream)* bool
+  -save_impl(stream)* bool
   -hash()* hash_t
 
   #signature_ : hash_t 
@@ -236,7 +236,7 @@ At the core of the individual hierarchy sits a minimal, abstract class [ultra::i
 
 ```mermaid
 classDiagram
-note "signature() is cached logically equivalent individuals share the same signature"
+note "Logically equivalent individuals share the same signature"
 
 class individual {
   +signature() hash_t
@@ -256,6 +256,26 @@ individual <|-- derived_individual
 
 - an **age** attribute tracking how long the individual has persisted in a population;
 - **serialization** support via a non-virtual interface ([NVI]) pattern (`load`/`save` forwarding to `load_impl`/`save_impl`), keeping derived implementations focused on representation specifics.
+
+```mermaid
+classDiagram
+note "Base class enforces invariants and postconditions"
+
+class individual {
+  +load(stream) bool
+  +save(stream) bool
+
+  -load_impl(stream)* bool
+  -save_impl(stream)* bool
+}
+
+class concrete_individual {
+  -load_impl(stream) bool
+  -save_impl(stream) bool
+}
+
+individual <|-- concrete_individual
+```
 
 The base type deliberately _does not_ define a genome container or variation operators. Those are the responsibility of the derived classes, consistent with the separation between foundational concepts and evolutionary strategy layers in the overall architecture.
 
