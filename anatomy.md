@@ -188,8 +188,8 @@ class individual {
   -save_impl() bool
   -hash() hash_t
 
-  #hash_t signature_
-  -age_t age_
+  #signature_ : hash_t 
+  -age_ : age_t
 }
 
 class `gp::individual` {
@@ -241,14 +241,14 @@ note "signature() is cached logically equivalent individuals share the same sign
 class individual {
   +signature() hash_t
   #signature_ : hash_t
-  #hash() : hash_t
+  -hash()* : hash_t
 }
 
 class derived_individual {
-  +genome
+  -genome
   +is_valid()
 
-  #hash() : hash_t
+  -hash() : hash_t
 }
 
 individual <|-- derived_individual
