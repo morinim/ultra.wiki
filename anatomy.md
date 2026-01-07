@@ -1,6 +1,6 @@
 ---
 
-**Abstract**: *this paper presents an extended specification for the Ultra evolutionary framework. Architectural choices are detailed and their conceptual significance is discussed. Key implementation aspects are also covered.*
+**Abstract**: _this paper presents an extended specification for the Ultra evolutionary framework. Architectural choices are detailed and their conceptual significance is discussed. Key implementation aspects are also covered._
 
 ---
 
@@ -103,7 +103,7 @@ class w_symbol {
 class `de::problem` {
   +problem(dimensions, interval)
   +problem(intervals)
-  +insert(interval, category) real *
+  +insert(interval, category)* real
 }
 
 class `ga::problem` {
@@ -149,7 +149,7 @@ defines a five-dimensional search space where each variable ranges over the inte
 
 ![Default population: layered structure][default_population]
 
-The default population is organized in multiple subgroups or layers. In the picture, each subgroup is represented as a *torus* to mark the fact that many evolutionary strategies may use a [Trivial Geography scheme][3], where individuals are viewed as having a 1-dimensional spatial structure, essentially a circle, where the first and last positions are considered adjacent. The production of an individual for location `i` is permitted to involve only parents from `i`'s local neighborhood.
+The default population is organized in multiple subgroups or layers. In the picture, each subgroup is represented as a _torus_ to mark the fact that many evolutionary strategies may use a [Trivial Geography scheme][3], where individuals are viewed as having a 1-dimensional spatial structure, essentially a circle, where the first and last positions are considered adjacent. The production of an individual for location `i` is permitted to involve only parents from `i`'s local neighborhood.
 
 ![A subgroup/layer with trivial geography scheme][layer_trivial_geography]
 
@@ -163,7 +163,7 @@ The global population is implemented in the [`layered_population`][layered_popul
 
 In contrast, the standard [`evolutionary strategy`][evolutionary_strategy] treats each layer in the same way.
 
-Regardless of the chosen strategy, all layers are **are evolved in parallel**. Possible interactions among layers depend on the strategy. For example, using the *standard evolutionary strategy* and the *differential evolutionary strategy*, there is no direct interaction; with ALPS the `i`-th layer may sometimes access the `i-1`-th layer for selection / recombination and upper layers for replacement.
+Regardless of the chosen strategy, all layers are **are evolved in parallel**. Possible interactions among layers depend on the strategy. For example, using the _standard evolutionary strategy_ and the _differential evolutionary strategy_, there is no direct interaction; with ALPS the `i`-th layer may sometimes access the `i-1`-th layer for selection / recombination and upper layers for replacement.
 
 The `linear_population` class provides a mutex via the method (```[[nodiscard]] auto &mutex() const```) which must be used to coordinate access in multi-threaded environments.
 
@@ -184,9 +184,9 @@ class individual {
   +load(stream)
   +save(stream)
 
-  #signature_ hash_t
-  -age_ age_t
-  --
+  #hash_t signature_
+  -age_t age_
+
   #load_impl()
   #save_impl()
   #hash()
@@ -309,14 +309,6 @@ As a consequence:
 - external synchronisation is required only when an object may be mutated   concurrently with reads.
 
 This design enforces clear object invariants and predictable behaviour, while avoiding the complexity and overhead of internal lazy caches.
-
-
-## Thread-safety by individual type
-
-Different individual types may have different strategies for computing and caching signatures:
-
-- **DE, GA and GP individuals** compute signatures _eagerly_ and store them as part of the object state. For these, calling `signature()` does _not_ modify internal state, and concurrent reads of `signature()` are safe provided no mutation occurs concurrently.
-- **HGA individuals** compute signatures _lazily_ with internal caching. For these, `signature()` may write internal state, so concurrent calls on the same instance require external synchronisation.
 
 ## External synchronisation
 
