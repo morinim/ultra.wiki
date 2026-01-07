@@ -148,7 +148,6 @@ classDiagram
 note "NVI"
 
 class Animal {
-  <<abstract>>
   +speak()
   -getSound()* string
 }
