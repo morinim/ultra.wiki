@@ -193,27 +193,27 @@ class individual {
 }
 
 class `gp::individual` {
-  +genome : matrix<gene>
+  +genome : matrix~gene~
   +mutation()
   +crossover()
   +exons()
   +is_valid() bool
 }
 class `de::individual` {
-  +genome : vector<double>
+  +genome : vector~double~
   +crossover()
   +apply_each()
   +is_valid() bool
 }
 class `ga::individual` {
-  +genome : vector<int>
+  +genome : vector~int~
   +mutation()
   +crossover()
   +apply_each()
   +is_valid() bool
 }
 class `hga::individual` {
-  +genome : vector<value_t>
+  +genome : vector~value_t~
   +modify()
   +mutation()
   +crossover()
@@ -233,6 +233,27 @@ In ULTRA, an individual denotes a single candidate solution within an evolutiona
 At the core of the individual hierarchy sits a minimal, abstract class [ultra::individual][individual]. This base class defines the identity and persistence semantics common to all individuals:
 
 - a structural **signature** that uniquely represents the inherent (genomic) form of the individual. Logically equivalent yet syntactically distinct individuals map to the same signature, enabling efficient comparison, hashing, and diversity metrics;
+
+```mermaid
+classDiagram
+note "signature() is cached logically equivalent individuals share the same signature"
+
+class individual {
+  +signature() hash_t
+  #signature_ : hash_t
+  #hash() : hash_t
+}
+
+class derived_individual {
+  +genome
+  +is_valid()
+
+  #hash() : hash_t
+}
+
+individual <|-- derived_individual
+```
+
 - an **age** attribute tracking how long the individual has persisted in a population;
 - **serialization** support via a non-virtual interface ([NVI]) pattern (`load`/`save` forwarding to `load_impl`/`save_impl`), keeping derived implementations focused on representation specifics.
 
