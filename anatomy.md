@@ -109,11 +109,11 @@ class `de::problem` {
 class `ga::problem` {
 problem(dimensions, interval)
   +problem(intervals)
-  +insert(interval, category) integer *
+  +insert(interval, category)* integer
 }
 
 class `hga::problem` {
-  +insert(...) terminal *
+  +insert(...)* terminal
 }
 
 class `src::problem` {
