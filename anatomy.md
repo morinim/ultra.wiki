@@ -187,7 +187,6 @@ class individual {
 
 class `gp::individual` {
 }
-
 class `de::individual` {
 }
 class `ga::individual` {
@@ -223,7 +222,7 @@ Each evolutionary domain within ULTRA implements its own `individual` type, inhe
 - **GA individual** ([`ultra::ga::individual`][ga_individual])
 
     Encodes a combinatorial solution as a vector of integers. Standard genetic operators such as crossover and mutation are provided, and iteration and element access follow the usual container model.
-- **DE individual** ([`ultra::de::individual`][ga_individual])
+- **DE individual** ([`ultra::de::individual`][de_individual])
 
     Uses a vector of real numbers to represent a point in a continuous search space. Differential evolution-specific crossover and parameterised operations are supported, with convenience methods for applying transforms across genes.
 - **HGA individual** ([`ultra::hga::individual`][hga_individual])
