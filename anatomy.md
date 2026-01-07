@@ -1,5 +1,3 @@
-**This document is a *work in progress.***
-
 ---
 
 **Abstract**: *this paper presents an extended specification for the Ultra evolutionary framework. Architectural choices are detailed and their conceptual significance is discussed. Key implementation aspects are also covered.*
@@ -168,6 +166,29 @@ In contrast, the standard [`evolutionary strategy`][evolutionary_strategy] treat
 Regardless of the chosen strategy, all layers are **are evolved in parallel**. Possible interactions among layers depend on the strategy. For example, using the *standard evolutionary strategy* and the *differential evolutionary strategy*, there is no direct interaction; with ALPS the `i`-th layer may sometimes access the `i-1`-th layer for selection / recombination and upper layers for replacement.
 
 The `linear_population` class provides a mutex via the method (```[[nodiscard]] auto &mutex() const```) which must be used to coordinate access in multi-threaded environments.
+
+
+
+# Individuals (core evolutionary units)
+
+```mermaid
+classDiagram
+note "Individuals"
+
+class individual {
+  -hash_t signature_;
+  -age_t  age_;
+}
+
+class `gp::individual` {
+}
+
+individual <|-- `gp::individual`
+```
+
+In ULTRA, an individual denotes a single candidate solution within an evolutionary process. Although different search strategies (GP, GA, DE, HGA) encode solutions differently, they all share a common architectural treatment that reflects ULTRA's layered design: a semantic base class expresses shared capabilities, while specialised derived classes encode representation-specific details.
+
+
 
 
 # Fitness
