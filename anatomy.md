@@ -181,14 +181,14 @@ class individual {
 
   +signature() hash_t
 
-  #hash_t signature_;
-  -age_t  age_;
+  #hash_t signature_
+  -age_t  age_
 }
 
 class `gp::individual` {
 }
 
-individual <|-- gp::individual : Inheritance
+individual <|-- `gp::individual` : Inheritance
 ```
 
 In ULTRA, an individual denotes a single candidate solution within an evolutionary process. Although different search strategies (GP, GA, DE, HGA) encode solutions differently, they all share a common architectural treatment that reflects ULTRA's layered design: a **semantic base class** expresses shared capabilities, while specialised derived classes encode representation-specific details.
