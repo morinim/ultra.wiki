@@ -149,15 +149,15 @@ note "NVI"
 
 class Animal {
   +speak()
-  -getSound()* string
+  -getSound()* string : "= 0"
 }
 
 class Dog {
-  -getSound() string
+  -getSound() string -- override
 }
 
 class Cat {
-  -getSound() string
+  -getSound() string -- override
 }
 
 Animal <|-- Dog : Inheritance
