@@ -24,8 +24,8 @@ namespace ultra {
   class layered_population
   class parameters
   class problem {
-    +parameters params
-    +symbol_set sset
+    +params : parameters
+    +sset : symbol_set
   }
 }
 
@@ -60,16 +60,16 @@ classDiagram
 note "Problem logical view"
 namespace ultra {
   class problem {
-    +parameters params
-    +symbol_set sset
+    +params : parameters
+    +sset : symbol_set
   }
   class symbol
   class symbol_set {
     +insert(symbol, weight)
   }
   class w_symbol {
-    +symbol sym
-    +unsigned weight
+    +sym : symbol
+    +weight : unsigned
   }
 }
 
@@ -88,16 +88,16 @@ classDiagram
 note "Problem in-depth view"
 
 class problem {
-  +parameters params
-  +symbol_set sset
+  +params : parameters
+  +sset : symbol_set
 }
 class symbol
 class symbol_set {
   +insert(symbol, weight)
 }
 class w_symbol {
-  +symbol sym
-  +unsigned weight
+  +sym : symbol
+  +weight : unsigned
 }
 
 class `de::problem` {
@@ -286,12 +286,15 @@ Each evolutionary domain within ULTRA implements its own `individual` type, inhe
 - **GP individual** ([`ultra::gp::individual`][gp_individual])
 
     Represents a _straight-line program_ whose genome is a sequence of `gene` elements arranged in a matrix-like structure. It provides programme-centric iterators (exon views), specialised crossover variants (e.g. tree crossover), and validity checking tailored to symbolic structures;
+
 - **GA individual** ([`ultra::ga::individual`][ga_individual])
 
     Encodes a combinatorial solution as a vector of integers. Standard genetic operators such as crossover and mutation are provided, and iteration and element access follow the usual container model.
+
 - **DE individual** ([`ultra::de::individual`][de_individual])
 
     Uses a vector of real numbers to represent a point in a continuous search space. Differential evolution-specific crossover and parameterised operations are supported, with convenience methods for applying transforms across genes.
+
 - **HGA individual** ([`ultra::hga::individual`][hga_individual])
 
     Offers a heterogeneous genome, typically a vector of a generic value type. It uses a _modify proxy_ to control mutation, enabling fine-grained and representation-aware modification while preserving encapsulation.
