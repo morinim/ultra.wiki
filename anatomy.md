@@ -186,7 +186,7 @@ class individual {
 
   -load_impl() bool
   -save_impl() bool
-  -hash() hash_t
+  -hash()* hash_t
 
   #signature_ : hash_t 
   -age_ : age_t
@@ -241,14 +241,14 @@ note "signature() is cached logically equivalent individuals share the same sign
 class individual {
   +signature() hash_t
   #signature_ : hash_t
-  -hash()* : hash_t
+  -hash()* hash_t
 }
 
 class derived_individual {
   -genome
   +is_valid()
 
-  -hash() : hash_t
+  -hash() hash_t  -- final
 }
 
 individual <|-- derived_individual
