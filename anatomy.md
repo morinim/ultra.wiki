@@ -176,13 +176,20 @@ classDiagram
 note "Individuals"
 
 class individual {
-  +load(input_stream)
-  +save(output_stream)
+  +age() age_t
+  +inc_age()
 
   +signature() hash_t
 
-  #hash_t signature_
-  -age_t  age_
+  +load(stream)
+  +save(stream)
+
+  #signature_ hash_t
+  -age_ age_t
+  --
+  #load_impl()
+  #save_impl()
+  #hash()
 }
 
 class `gp::individual` {
@@ -234,6 +241,16 @@ Despite their differing genomes and operators, all concrete individual types sha
 - a common signature interface (from the base) for structural equivalence and hashing;
 - consistent serialization entry points via base class hooks;
 - value semantics: individuals are copyable and inexpensive to reason about, with thread safety delegated to the caller at the algorithm or population level rather than enforced internally.
+
+## Rationale and design benefits
+
+This architecture balances generalisation and specialisation.
+
+The base class encapsulates identity and persistence without imposing a genomic format. Derived classes implement all representation-specific logic, keeping variation and container semantics local to the individual type.
+
+Generic algorithms and populations can reason about identities and lifecycles uniformly, while still taking advantage of the full expressive power of each representation.
+
+By separating foundational concerns from representation details, ULTRA achieves a modular and extensible model for individuals across evolutionary strategies, enabling new representations to be added without perturbing the core framework.
 
 
 # Fitness
