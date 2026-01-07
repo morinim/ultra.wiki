@@ -176,19 +176,32 @@ classDiagram
 note "Individuals"
 
 class individual {
-  -hash_t signature_;
+  +load(input_stream)
+  +save(output_stream)
+
+  +signature() hash_t
+
+  #hash_t signature_;
   -age_t  age_;
 }
 
 class `gp::individual` {
 }
 
-individual <|-- `gp::individual`
+individual <|-- gp::individual : Inheritance
 ```
 
-In ULTRA, an individual denotes a single candidate solution within an evolutionary process. Although different search strategies (GP, GA, DE, HGA) encode solutions differently, they all share a common architectural treatment that reflects ULTRA's layered design: a semantic base class expresses shared capabilities, while specialised derived classes encode representation-specific details.
+In ULTRA, an individual denotes a single candidate solution within an evolutionary process. Although different search strategies (GP, GA, DE, HGA) encode solutions differently, they all share a common architectural treatment that reflects ULTRA's layered design: a **semantic base class** expresses shared capabilities, while specialised derived classes encode representation-specific details.
 
+## `ultra::individual` (base class)
 
+At the core of the individual hierarchy sits a minimal, abstract class [ultra::individual][individual]. This base class defines the identity and persistence semantics common to all individuals:
+
+- a structural **signature** that uniquely represents the inherent (genomic) form of the individual. Logically equivalent yet syntactically distinct individuals map to the same signature, enabling efficient comparison, hashing, and diversity metrics;
+- an **age** attribute tracking how long the individual has persisted in a population;
+- **serialization** support via a non-virtual interface ([NVI]) pattern (`load`/`save` forwarding to `load_impl`/`save_impl`), keeping derived implementations focused on representation specifics.
+
+The base type deliberately _does not_ define a genome container or variation operators. Those are the responsibility of the derived classes, consistent with the separation between foundational concepts and evolutionary strategy layers in the overall architecture.
 
 
 # Fitness
@@ -272,6 +285,8 @@ ULTRA does not attempt to make individual objects safe for arbitrary concurrent 
 [default_population]: img/default_population.svg
 [evolutionary_strategy]: https://github.com/morinim/ultra/blob/main/src/kernel/evolution_strategy.h
 [hga]: terminology#heterogeneous-genetic-algorithm-hga
+[individual]: https://github.com/morinim/ultra/blob/main/src/kernel/individual.h
 [layer_trivial_geography]: img/trivial_geography_scheme.svg
 [layered_population]: https://github.com/morinim/ultra/blob/main/src/kernel/layered_population.h
 [linear_population]: https://github.com/morinim/ultra/blob/main/src/kernel/linear_population.h
+[NVI]: https://github.com/morinim/ultra/wiki/terminology#nvi-non-virtual-interface-pattern
