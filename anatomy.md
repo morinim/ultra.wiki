@@ -184,21 +184,40 @@ class individual {
   +load(stream)
   +save(stream)
 
+  -load_impl() bool
+  -save_impl() bool
+  -hash() hash_t
+
   #hash_t signature_
   -age_t age_
-
-  #load_impl()
-  #save_impl()
-  #hash()
 }
 
 class `gp::individual` {
+  +genome : matrix<gene>
+  +mutation()
+  +crossover()
+  +exons()
+  +is_valid() bool
 }
 class `de::individual` {
+  +genome : vector<double>
+  +crossover()
+  +apply_each()
+  +is_valid() bool
 }
 class `ga::individual` {
+  +genome : vector<int>
+  +mutation()
+  +crossover()
+  +apply_each()
+  +is_valid() bool
 }
 class `hga::individual` {
+  +genome : vector<value_t>
+  +modify()
+  +mutation()
+  +crossover()
+  +is_valid() bool
 }
 
 individual <|-- `gp::individual` : Inheritance
