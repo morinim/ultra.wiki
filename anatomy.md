@@ -214,17 +214,19 @@ Most ULTRA core types are designed as value types:
 
 To preserve these properties, internal synchronisation primitives (such as mutexes) are intentionally avoided.
 
-## Const functions and lazy state
+## Const functions and object invariants
 
-Some `const` member functions perform **lazy computation** and cache their result internally (for example, structural signatures or hashes).
+All observable state (including structural signatures and hashes) is **maintained eagerly** and updated as part of well-defined mutation operations (`modify`, `apply_each`, `load`, recombination operators).
 
 As a consequence:
 
-- `const` does _not_ imply thread-safe;
-- concurrent calls to such functions on the same instance are **undefined behaviour**;
-- external synchronisation is required if these functions may be invoked concurrently.
+- `const` member functions do **not** perform lazy computation;
+- `const` functions do not modify internal state;
+- concurrent calls to `const` member functions on the same instance are safe   provided no concurrent mutation occurs;
+- external synchronisation is required only when an object may be mutated   concurrently with reads.
 
-This design trades strict thread safety for simpler semantics and better performance in the common case.
+This design enforces clear object invariants and predictable behaviour, while avoiding the complexity and overhead of internal lazy caches.
+
 
 ## Thread-safety by individual type
 
