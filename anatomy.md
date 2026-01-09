@@ -370,9 +370,9 @@ class value_t {
   address
 }
 
-`gp::individual` --> matrix~gene~ : stores
-```
 
+```
+`gp::individual` --> matrix~gene~ : stores
 class address {
   +index : unsigned
   +category : unsigned
