@@ -320,6 +320,8 @@ By separating foundational concerns from representation details, ULTRA achieves 
 
 In the symbolic regression / GP (genetic programming) domain within Ultra, individuals are encoded as Straight Line Program ([SLP]) genomes, a linear, tabular representation of a program without loops or branches. Unlike traditional tree-based GP, where programs are expressed as hierarchical trees, an SLP consists of a sequence of instructions that compute values in terms of previously computed results, terminals and functions. This structure enables efficient reuse of intermediate computations and lends itself naturally to genetic operators defined over fixed-length linear genomes.
 
+![gp::individual → Straight Line Program (SLP) representation](img/slp_individual.png)
+
 In Ultra's `gp::individual`:
 
 - the genome is stored in a `matrix<gene>`, indexing both program **position** and **category**. Each row corresponds to a locus (instruction) and each column corresponds to a symbolic category type;
