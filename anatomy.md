@@ -355,7 +355,6 @@ class `gp::individual` {
   +mutate(random_engine)
   +crossover()
 }
-```
 
 class gene {
   +func : function
@@ -363,6 +362,7 @@ class gene {
 
   +category() unsigned
 }
+```
 
 class value_t {
   <<variant>>
