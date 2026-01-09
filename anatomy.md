@@ -347,8 +347,7 @@ class `gp::individual` {
   +categories() unsigned
   +empty() bool
   +clear()
-  +hash() hash_t
-  +pack(sink)
+  +pack(sink) hash_t
   +is_valid() bool
   +exons() exon_view
   +cexons() const_exon_view
@@ -388,7 +387,7 @@ class matrix~T~ {
 matrix~gene~ --> gene : contains
 gene --> value_t : uses
 `gp::individual` --> exon_view : exposes
-`gp::individual` --> hash_sink : serialises via pack()
+`gp::individual` --> hash_sink : UID via pack()
 `gp::individual` --> matrix~gene~ : stores
 ```
 
