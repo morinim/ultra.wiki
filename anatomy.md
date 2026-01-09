@@ -341,15 +341,15 @@ class `gp::individual` {
   -genome_ : matrix~gene~
   -active_crossover_type_ : crossover_t
 
-  +parameters() : unsigned
-  +categories() : unsigned
-  +empty() : bool
+  +parameters() unsigned
+  +categories() unsigned
+  +empty() bool
   +clear()
-  +hash() : hash_t
+  +hash() hash_t
   +pack(sink)
-  +is_valid() : bool
-  +exons() : exon_view
-  +cexons() : const_exon_view
+  +is_valid() bool
+  +exons() exon_view
+  +cexons() const_exon_view
   +mutate(random_engine)
   +crossover()
 }
@@ -358,7 +358,7 @@ class gene {
   +func : function
   +args : vector<value_t>
 
-  +category() : unsigned
+  +category() unsigned
 }
 
 class value_t {
