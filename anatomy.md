@@ -369,11 +369,6 @@ class value_t {
   address
 }
 
-class address {
-  +index : unsigned
-  +category : unsigned
-}
-
 class exon_view {
   +begin()
   +end()
@@ -392,7 +387,6 @@ class matrix~T~ {
 
 matrix~gene~ --> gene : contains
 gene --> value_t : uses
-value_t --> address : may hold
 `gp::individual` --> exon_view : exposes
 `gp::individual` --> hash_sink : serialises via pack()
 `gp::individual` --> matrix~gene~ : stores
