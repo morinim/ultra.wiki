@@ -362,7 +362,6 @@ class gene {
 
   +category() unsigned
 }
-```
 
 class value_t {
   <<variant>>
@@ -370,6 +369,9 @@ class value_t {
   constant
   address
 }
+
+`gp::individual` --> matrix~gene~ : stores
+```
 
 class address {
   +index : unsigned
@@ -391,7 +393,6 @@ class matrix~T~ {
   +operator()(row,col)
 }
 
-`gp::individual` --> matrix~gene~ : stores
 matrix~gene~ --> gene : contains
 gene --> value_t : uses
 value_t --> address : may hold
