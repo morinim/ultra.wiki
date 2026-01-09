@@ -370,7 +370,7 @@ class value_t {
   address
 }
 
-class locus {
+class address {
   +index : unsigned
   +category : unsigned
 }
