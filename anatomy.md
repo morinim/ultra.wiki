@@ -364,7 +364,6 @@ class gene {
 }
 
 class value_t {
-  <<variant>>
   terminal
   constant
   address
