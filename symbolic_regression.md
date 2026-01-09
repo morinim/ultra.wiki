@@ -73,7 +73,19 @@ All the classes and functions are placed into the *ultra* `namespace`.
 
 ---
 
-The training data is provided in the `f(X), X` format. In this example, it's hardcoded as a table in memory, but in general it can be read from a stream or a file (such as a [CSV][format] file):
+The training data is provided in the `f(X), X` format. In this example, it's hardcoded as a table in memory:
+
+```C++
+  src::raw_data training =
+  {
+    {   "Y",  "X"},
+    {-9.456,-10.0},
+    {-8.989, -8.0},
+    ...
+  };
+```
+
+but in general it can be read from a stream or a file (such as a [CSV][format] file):
 
 ```C++
 std::istringstream training(R"(
