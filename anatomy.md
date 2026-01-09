@@ -338,17 +338,12 @@ classDiagram
 note "Straight Line Program individual"
 
 class `gp::individual` {
-  +value_type
-  +locus
-  +category
-  +gene
+  -genome_ : matrix~gene~
+  -active_crossover_type_ : crossover_t
 
-  -matrix<gene> genome_
-  -crossover_type cx_type_
-
-  +parameters() : unsigned
-  +categories() : unsigned
-  +empty() : bool
+  +parameters() const : unsigned
+  +categories() const : unsigned
+  +empty() const : bool
   +clear()
   +hash() : hash_t
   +pack(sink) const
@@ -356,16 +351,15 @@ class `gp::individual` {
   +exons() : exon_view
   +cexons() const : const_exon_view
   +mutate(random_engine)
-  +crossover(individual&) : void
+  +crossover() : void
 }
 
-  class gene {
-    +symbol opcode
-    +vector<argument> args
-    ---
-    +category() : unsigned
-    +arity() : unsigned
-  }
+class gene {
+  +func : function
+  +args : vector<value_t>
+
+  +category() const : unsigned
+}
 
   class argument {
     <<variant>>
