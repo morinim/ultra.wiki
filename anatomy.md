@@ -369,9 +369,6 @@ class value_t {
   address
 }
 
-
-```
-`gp::individual` --> matrix~gene~ : stores
 class address {
   +index : unsigned
   +category : unsigned
@@ -397,6 +394,8 @@ gene --> value_t : uses
 value_t --> address : may hold
 `gp::individual` --> exon_view : exposes
 `gp::individual` --> hash_sink : serialises via pack()
+`gp::individual` --> matrix~gene~ : stores
+```
 
 To manipulate these individuals in an evolutionary context, the implementation provides:
 
