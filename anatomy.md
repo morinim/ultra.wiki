@@ -316,6 +316,102 @@ Generic algorithms and populations can reason about identities and lifecycles un
 
 By separating foundational concerns from representation details, ULTRA achieves a modular and extensible model for individuals across evolutionary strategies, enabling new representations to be added without perturbing the core framework.
 
+## `gp::individual` and straight-line programs
+
+In the symbolic regression / GP (genetic programming) domain within Ultra, individuals are encoded as Straight Line Program ([SLP]) genomes, a linear, tabular representation of a program without loops or branches. Unlike traditional tree-based GP, where programs are expressed as hierarchical trees, an SLP consists of a sequence of instructions that compute values in terms of previously computed results, terminals and functions. This structure enables efficient reuse of intermediate computations and lends itself naturally to genetic operators defined over fixed-length linear genomes.
+
+In Ultra's `gp::individual`:
+
+- the genome is stored in a `matrix<gene>`, indexing both program **position** and **category**. Each row corresponds to a locus (instruction) and each column corresponds to a symbolic category type;
+- each gene contains a function symbol plus arguments. Arguments may be terminals, constants or **backward addresses** into previously defined rows. This enforces a **directed acyclic evaluation order**: each instruction can only refer to earlier results.
+- the **SLP encoding** allows the individual to describe potentially complex expressions as a sequence of simple, ordered computations. By evaluating from the last locus back to the start, the full expression is reconstructed and executed.
+
+The class maintains strong semantic invariants:
+
+- only valid function symbols and categories are used;
+- all backward references point to already computed loci;
+- the evaluation order is implicit in the linear genome;
+- a **canonical hash** is computed via `pack()` to uniquely represent the semantic content of the individual for comparison and caching purposes.
+
+```mermaid
+classDiagram
+  direction TB
+
+  class gp::individual {
+    +value_type
+    +locus
+    +category
+    +gene
+    ---
+    -matrix<gene> genome_
+    -hash_t signature_
+    -crossover_type cx_type_
+    -age_t age_
+    ---
+    +parameters() : unsigned
+    +categories() : unsigned
+    +empty() : bool
+    +clear()
+    +hash() : hash_t
+    +pack(sink) const
+    +is_valid() const : bool
+    +exons() : exon_view
+    +cexons() const : const_exon_view
+    +mutate(random_engine)
+    +crossover(individual&) : void
+  }
+
+  class gene {
+    +symbol opcode
+    +vector<argument> args
+    ---
+    +category() : unsigned
+    +arity() : unsigned
+  }
+
+  class argument {
+    <<variant>>
+    terminal
+    constant
+    address
+  }
+
+  class address {
+    +index : unsigned
+    +category : unsigned
+  }
+
+  class exon_view {
+    +begin()
+    +end()
+  }
+
+  class hash_sink {
+    +operator()(value)
+  }
+
+  class matrix~T~ {
+    +rows()
+    +cols()
+    +operator()(row,col)
+  }
+
+  gp::individual --> matrix~gene~ : stores
+  matrix~gene~ --> gene : contains
+  gene --> argument : uses
+  argument --> address : may hold
+  gp::individual --> exon_view : exposes
+  gp::individual --> hash_sink : serialises via pack()
+```
+
+To manipulate these individuals in an evolutionary context, the implementation provides:
+
+- a suite of **recombination operators** (one-point, two-points, uniform, tree-based crossover) tailored to the SLP structure;
+- a **mutation operator** that selectively perturbs active expressions while preserving SLP validity;
+- exon views to iterate over active parts of an individual without exposing introns or structural details.
+
+This representation blends the compactness and simplicity of linear genomes with the expressive power needed for symbolic regression and in practice can outperform traditional GP tree representations on a variety of regression tasks.
+
 
 # Fitness
 
@@ -399,3 +495,4 @@ ULTRA does not attempt to make individual objects safe for arbitrary concurrent 
 [layered_population]: https://github.com/morinim/ultra/blob/main/src/kernel/layered_population.h
 [linear_population]: https://github.com/morinim/ultra/blob/main/src/kernel/linear_population.h
 [NVI]: https://github.com/morinim/ultra/wiki/terminology#nvi-non-virtual-interface-pattern
+[SLP]: https://github.com/morinim/ultra/wiki/bibliography#straight-line-programs-a-new-linear-genetic-programming-approach
