@@ -335,31 +335,28 @@ The class maintains strong semantic invariants:
 
 ```mermaid
 classDiagram
-  direction TB
 
-  class gp::individual {
-    +value_type
-    +locus
-    +category
-    +gene
-    ---
-    -matrix<gene> genome_
-    -hash_t signature_
-    -crossover_type cx_type_
-    -age_t age_
-    ---
-    +parameters() : unsigned
-    +categories() : unsigned
-    +empty() : bool
-    +clear()
-    +hash() : hash_t
-    +pack(sink) const
-    +is_valid() const : bool
-    +exons() : exon_view
-    +cexons() const : const_exon_view
-    +mutate(random_engine)
-    +crossover(individual&) : void
-  }
+class gp::individual {
+  +value_type
+  +locus
+  +category
+  +gene
+
+  -matrix<gene> genome_
+  -crossover_type cx_type_
+
+  +parameters() : unsigned
+  +categories() : unsigned
+  +empty() : bool
+  +clear()
+  +hash() : hash_t
+  +pack(sink) const
+  +is_valid() const : bool
+  +exons() : exon_view
+  +cexons() const : const_exon_view
+  +mutate(random_engine)
+  +crossover(individual&) : void
+}
 
   class gene {
     +symbol opcode
