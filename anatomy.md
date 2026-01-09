@@ -341,59 +341,59 @@ class `gp::individual` {
   -genome_ : matrix~gene~
   -active_crossover_type_ : crossover_t
 
-  +parameters() const : unsigned
-  +categories() const : unsigned
-  +empty() const : bool
+  +parameters() : unsigned
+  +categories() : unsigned
+  +empty() : bool
   +clear()
   +hash() : hash_t
-  +pack(sink) const
-  +is_valid() const : bool
+  +pack(sink)
+  +is_valid() : bool
   +exons() : exon_view
-  +cexons() const : const_exon_view
+  +cexons() : const_exon_view
   +mutate(random_engine)
-  +crossover() : void
+  +crossover()
 }
 
 class gene {
   +func : function
   +args : vector<value_t>
 
-  +category() const : unsigned
+  +category() : unsigned
 }
 
-  class argument {
-    <<variant>>
-    terminal
-    constant
-    address
-  }
+class value_t {
+  <<variant>>
+  terminal
+  constant
+  address
+}
 
-  class address {
-    +index : unsigned
-    +category : unsigned
-  }
+class locus {
+  +index : unsigned
+  +category : unsigned
+}
 
-  class exon_view {
-    +begin()
-    +end()
-  }
+class exon_view {
+  +begin()
+  +end()
+}
 
-  class hash_sink {
-    +operator()(value)
-  }
+class hash_sink {
+  +operator()(value)
+}
 
-  class matrix~T~ {
-    +rows()
-    +cols()
-    +operator()(row,col)
-  }
+class matrix~T~ {
+  +rows()
+  +cols()
+  +operator()(row,col)
+}
 
-  `gp::individual` --> matrix~gene~ : stores
-  matrix~gene~ --> gene : contains
-  gene --> argument : uses
-  argument --> address : may hold
-  `gp::individual` --> exon_view : exposes
-  `gp::individual` --> hash_sink : serialises via pack()
+`gp::individual` --> matrix~gene~ : stores
+matrix~gene~ --> gene : contains
+gene --> value_t : uses
+value_t --> address : may hold
+`gp::individual` --> exon_view : exposes
+`gp::individual` --> hash_sink : serialises via pack()
 ```
 
 To manipulate these individuals in an evolutionary context, the implementation provides:
