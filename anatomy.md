@@ -389,13 +389,6 @@ class matrix~T~ {
   +cols()
   +operator()(row,col)
 }
-
-`gp::individual` --> matrix~gene~ : stores
-matrix~gene~ --> gene : contains
-gene --> value_t : uses
-value_t --> address : may hold
-`gp::individual` --> exon_view : exposes
-`gp::individual` --> hash_sink : serialises via pack()
 ```
 
 To manipulate these individuals in an evolutionary context, the implementation provides:
