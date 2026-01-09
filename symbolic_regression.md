@@ -109,11 +109,11 @@ On a graph:
 src::problem prob(training);
 ```
 
-The `src::problem` object encapsulates everything required for evolution: parameters, dataset... and the constructor initializes almost all the sensible values and the training set.
+The `src::problem` object encapsulates everything required for evolution: parameters, dataset... and the constructor initializes _almost all_ the sensible values and the training set.
 
 ---
 
-...*almost all* - but not everything. The set of building blocks still needs to be defined: input variables are automatically inserted when reading the input data. The remaining building blocks for individuals / formulae / programs have to be specified:
+..._almost all_ but not everything. The set of building blocks still needs to be defined: input variables are automatically inserted when reading the input data. The remaining building blocks for individuals / formulae / programs have to be specified:
 
 ```C++
   prob.insert<real::sin>();
