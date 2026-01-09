@@ -285,7 +285,7 @@ Each evolutionary domain within ULTRA implements its own `individual` type, inhe
 
 - **GP individual** ([`ultra::gp::individual`][gp_individual])
 
-    Represents a _straight-line program_ whose genome is a sequence of `gene` elements arranged in a matrix-like structure. It provides programme-centric iterators (exon views), specialised crossover variants (e.g. tree crossover), and validity checking tailored to symbolic structures;
+    Represents a _straight-line program_ whose genome is a sequence of `gene` elements arranged in a matrix-like structure. It provides program-centric iterators (exon views), specialised crossover variants (e.g. tree crossover), and validity checking tailored to symbolic structures;
 
 - **GA individual** ([`ultra::ga::individual`][ga_individual])
 
@@ -380,7 +380,8 @@ class exon_view {
 }
 
 class hash_sink {
-  +operator()(value)
+  +write(bytes)
+  +final() hash_t
 }
 
 class matrix~T~ {
