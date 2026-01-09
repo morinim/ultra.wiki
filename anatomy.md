@@ -335,8 +335,9 @@ The class maintains strong semantic invariants:
 
 ```mermaid
 classDiagram
+note "Straight Line Program individual"
 
-class gp::individual {
+class `gp::individual` {
   +value_type
   +locus
   +category
@@ -393,12 +394,12 @@ class gp::individual {
     +operator()(row,col)
   }
 
-  gp::individual --> matrix~gene~ : stores
+  `gp::individual` --> matrix~gene~ : stores
   matrix~gene~ --> gene : contains
   gene --> argument : uses
   argument --> address : may hold
-  gp::individual --> exon_view : exposes
-  gp::individual --> hash_sink : serialises via pack()
+  `gp::individual` --> exon_view : exposes
+  `gp::individual` --> hash_sink : serialises via pack()
 ```
 
 To manipulate these individuals in an evolutionary context, the implementation provides:
