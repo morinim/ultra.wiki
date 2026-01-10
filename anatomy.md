@@ -419,7 +419,7 @@ For example in an optimal control problem, one may be trying to minimize some co
 
 Since raw fitness is defined in problem-specific terms, its interpretation may vary significantly across domains. Therefore, Ultra adopts **standardized fitness** as the primary measure, ensuring consistency across tasks. The only requirement for standardized fitness is that **bigger values represent better individuals** (this may differ in other frameworks).
 
-Many of the fitness functions in Ultra (see class `src::evaluator` and its specialisations) define the optimal fitness as the scalar value `0`, or the vector `(0, ... 0)`, and use negative values for sub-optimal solutions. However, this is not mandatory.
+In Ultra many of the fitness functions (see class `src::evaluator` and its specialisations) define the optimal fitness as the scalar value `0`, or the vector `(0, ... 0)`, and use negative values for sub-optimal solutions. However, this is not mandatory.
 
 Often, excluding the simplest cases, fitness alone is not enough to understand goodness and flaws of the candidate solution.
 
