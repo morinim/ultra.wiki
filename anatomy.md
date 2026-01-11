@@ -439,6 +439,27 @@ These capabilities are detected at compile time and integrated transparently, al
 
 While evaluators define how fitness is computed, [`evaluator_proxy`][evaluator_proxy] defines _how evaluators are used_ within the evolutionary engine.
 
+```mermaid
+sequenceDiagram
+    participant EA as Evolutionary algorithm
+    participant Proxy as evaluator_proxy
+    participant Cache
+    participant Eva as evaluator
+
+    EA->>Proxy: operator()(individual)
+    Proxy->>Cache: lookup(signature)
+
+    alt cache hit
+        Cache-->>Proxy: cached fitness
+        Proxy-->>EA: fitness
+    else cache miss
+        Proxy->>Eva: operator()(individual)
+        Eva-->>Proxy: fitness
+        Proxy->>Cache: insert(signature, fitness)
+        Proxy-->>EA: fitness
+    end
+```
+
 `evaluator_proxy` acts as a surrogate for an evaluator, augmenting it with infrastructure-level concerns that should not be embedded in the evaluator itself:
 
 - memoisation of fitness values via an internal cache;
