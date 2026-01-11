@@ -512,6 +512,7 @@ This design allows evaluators to be written once and reused across single-task a
 
 ```mermaid
 classDiagram
+note "Evaluators for regression and classification"
 
 namespace src
 {
