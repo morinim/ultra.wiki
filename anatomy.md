@@ -433,19 +433,6 @@ ULTRA supports optional evaluator capabilities without imposing additional inter
 - **Persistence**. Evaluators may optionally provide `load(std::istream &)` and `save(std::ostream &) const` member functions. When present, these are automatically detected and invoked; otherwise, persistence is treated as a no-op.
 - **Fast evaluation**. Evaluators may optionally provide a `fast(const individual &)` member function that computes an approximate or heuristic fitness. This is useful for pre-filtering, speculative evaluation or guiding search without incurring the full evaluation cost.
 
-```mermaid
-flowchart TD
-    StreamIn["std::istream"] --> ProxyLoad["evaluator_proxy::load"]
-    ProxyLoad -->|optional| EvaLoad["evaluator::load"]
-    ProxyLoad --> CacheLoad["cache::load"]
-
-    ProxySave["evaluator_proxy::save"] --> StreamOut["std::ostream"]
-    EvaSave["evaluator::save"] --> ProxySave
-    CacheSave["cache::save"] --> ProxySave
-
-    EvaLoad -.->|"only if provided"| EvaSave
-```
-
 These capabilities are detected at compile time and integrated transparently, allowing simple evaluators to remain minimal while enabling more advanced use cases when needed.
 
 ## `evaluator_proxy`
@@ -483,6 +470,19 @@ sequenceDiagram
 Fitness values are cached using the individual's signature as a key. When caching is enabled, repeated evaluation of identical or equivalent individuals is avoided, significantly improving performance for expensive evaluators. Cache mutation is treated as _logically const_, ensuring that the observable semantics of the evaluator remain unchanged.
 
 Importantly, `evaluator_proxy` preserves the original evaluator interface: from the perspective of the evolutionary algorithm, it behaves exactly like an evaluator, while silently providing caching, persistence and fast-evaluation support when available.
+
+```mermaid
+flowchart TD
+    StreamIn["std::istream"] --> ProxyLoad["evaluator_proxy::load"]
+    ProxyLoad -->|optional| EvaLoad["evaluator::load"]
+    ProxyLoad --> CacheLoad["cache::load"]
+
+    ProxySave["evaluator_proxy::save"] --> StreamOut["std::ostream"]
+    EvaSave["evaluator::save"] --> ProxySave
+    CacheSave["cache::save"] --> ProxySave
+
+    EvaLoad -.->|"only if provided"| EvaSave
+```
 
 This separation of responsibilities keeps evaluators focused on problem semantics and allows ULTRA to manage performance, scalability, and reproducibility concerns in a centralised and consistent way.
 
