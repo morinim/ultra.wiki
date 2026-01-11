@@ -433,6 +433,25 @@ ULTRA supports optional evaluator capabilities without imposing additional inter
 - **Persistence**. Evaluators may optionally provide `load(std::istream &)` and `save(std::ostream &) const` member functions. When present, these are automatically detected and invoked; otherwise, persistence is treated as a no-op.
 - **Fast evaluation**. Evaluators may optionally provide a `fast(const individual &)` member function that computes an approximate or heuristic fitness. This is useful for pre-filtering, speculative evaluation or guiding search without incurring the full evaluation cost.
 
+```mermaid
+sequenceDiagram
+    participant EA as Evolutionary algorithm
+    participant Proxy as evaluator_proxy
+    participant Eva as evaluator
+
+    EA->>Proxy: fast(individual)
+
+    alt evaluator provides fast()
+        Proxy->>Eva: fast(individual)
+        Eva-->>Proxy: approximate fitness
+        Proxy-->>EA: approximate fitness
+    else no fast() support
+        Proxy->>Eva: operator()(individual)
+        Eva-->>Proxy: fitness
+        Proxy-->>EA: fitness
+    end
+```
+
 These capabilities are detected at compile time and integrated transparently, allowing simple evaluators to remain minimal while enabling more advanced use cases when needed.
 
 ## `evaluator_proxy`
