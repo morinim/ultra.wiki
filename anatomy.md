@@ -434,22 +434,16 @@ ULTRA supports optional evaluator capabilities without imposing additional inter
 - **Fast evaluation**. Evaluators may optionally provide a `fast(const individual &)` member function that computes an approximate or heuristic fitness. This is useful for pre-filtering, speculative evaluation or guiding search without incurring the full evaluation cost.
 
 ```mermaid
-sequenceDiagram
-    participant EA as Evolutionary algorithm
-    participant Proxy as evaluator_proxy
-    participant Eva as evaluator
+flowchart TD
+    StreamIn["std::istream"] --> ProxyLoad["evaluator_proxy::load"]
+    ProxyLoad -->|optional| EvaLoad["evaluator::load"]
+    ProxyLoad --> CacheLoad["cache::load"]
 
-    EA->>Proxy: fast(individual)
+    ProxySave["evaluator_proxy::save"] --> StreamOut["std::ostream"]
+    EvaSave["evaluator::save"] --> ProxySave
+    CacheSave["cache::save"] --> ProxySave
 
-    alt evaluator provides fast()
-        Proxy->>Eva: fast(individual)
-        Eva-->>Proxy: approximate fitness
-        Proxy-->>EA: approximate fitness
-    else no fast() support
-        Proxy->>Eva: operator()(individual)
-        Eva-->>Proxy: fitness
-        Proxy-->>EA: fitness
-    end
+    EvaLoad -.->|"only if provided"| EvaSave
 ```
 
 These capabilities are detected at compile time and integrated transparently, allowing simple evaluators to remain minimal while enabling more advanced use cases when needed.
