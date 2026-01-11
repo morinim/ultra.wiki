@@ -437,7 +437,7 @@ These capabilities are detected at compile time and integrated transparently, al
 
 ## `evaluator_proxy`
 
-<img align="middle" width="50%" src="evaluator_proxy_intro.png" alt="Evaluation of an individual and evaluator_proxy">
+<img align="middle" width="50%" src="img/evaluator_proxy_intro.png" alt="Evaluation of an individual and evaluator_proxy">
 
 While evaluators define how fitness is computed, [`evaluator_proxy`][evaluator_proxy] defines _how evaluators are used_ within the evolutionary engine.
 
