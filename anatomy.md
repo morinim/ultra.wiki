@@ -499,6 +499,18 @@ At a high level, an evaluator:
 - measures the discrepancy between predicted and target values.
 - aggregates this discrepancy into a fitness score where greater is better and the maximum value is typically `0`.
 
+```mermaid
+flowchart TD
+    A[Individual P] --> B[Evaluator]
+    B --> C[Create oracle]
+    C --> D[Iterate over dataset]
+    D --> E[Apply oracle to example]
+    E --> F[Error functor]
+    F --> G[Incremental average]
+    G --> H[Negate error]
+    H --> I[Fitness value]
+```
+
 ### Dataset awareness
 
 All evaluators derive (directly or indirectly) from the `src::evaluator<D>` base class. This class abstracts access to the underlying dataset and transparently supports both:
