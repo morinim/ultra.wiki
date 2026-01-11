@@ -407,6 +407,23 @@ In ULTRA, an evaluator is the component responsible for assigning a fitness valu
 
 Rather than prescribing a concrete base class, ULTRA models evaluators through the `Evaluator` concept: any callable object that, given an individual, returns a value satisfying the `Fitness` concept. This approach keeps evaluators lightweight, composable and easy to customise, while allowing the library to enforce the required semantic constraints at compile time.
 
+```mermaid
+flowchart LR
+    Individual -->|evaluated by| Evaluator
+    Evaluator -->|wrapped by| EvaluatorProxy
+
+    EvaluatorProxy --> Cache
+    EvaluatorProxy -->|delegates to| Evaluator
+
+    classDef core fill:#eef,stroke:#333,stroke-width:1px
+    classDef infra fill:#f8f8f8,stroke:#666,stroke-width:1px
+
+    class Evaluator core
+    class Individual core
+    class EvaluatorProxy infra
+    class Cache infra
+```
+
 Evaluators are required to be _const-invocable_, reflecting the fact that fitness evaluation is typically a read-only operation on the individual and that evaluators are often accessed through logically-const interfaces or shared across threads. When internal state is needed (for statistics, counters, or heuristics), it must be made explicit through logical constness or externalised into auxiliary components.
 
 ## Optional evaluator capabilities
