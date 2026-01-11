@@ -490,6 +490,8 @@ This separation of responsibilities keeps evaluators focused on problem semantic
 
 ## `src::evaluator`
 
+<img align="middle" width="50%" src="img/src_evaluators.png" alt="src::evaluator → symbolic regression and classification">
+
 These evaluators are _dataset-aware_, _policy-based_ and designed to support both regression and classification problems with minimal duplication.
 
 At a high level, an evaluator:
