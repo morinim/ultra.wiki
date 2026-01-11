@@ -437,6 +437,8 @@ These capabilities are detected at compile time and integrated transparently, al
 
 ## `evaluator_proxy`
 
+<img align="middle" width="50%" src="img/evaluator_proxy_intro.png" alt="Evaluation of an individual and evaluator_proxy">
+
 While evaluators define how fitness is computed, [`evaluator_proxy`][evaluator_proxy] defines _how evaluators are used_ within the evolutionary engine.
 
 ```mermaid
@@ -486,6 +488,112 @@ flowchart TD
 
 This separation of responsibilities keeps evaluators focused on problem semantics and allows ULTRA to manage performance, scalability, and reproducibility concerns in a centralised and consistent way.
 
+## `src::evaluator`
+
+These evaluators are _dataset-aware_, _policy-based_ and designed to support both regression and classification problems with minimal duplication.
+
+At a high level, an evaluator:
+
+- receives an individual;
+- applies it to a dataset through an oracle;
+- measures the discrepancy between predicted and target values.
+- aggregates this discrepancy into a fitness score where greater is better and the maximum value is typically `0`.
+
+```mermaid
+flowchart TD
+    A[Individual P] --> B[Evaluator]
+    B --> C[Create oracle]
+    C --> D[Iterate over dataset]
+    D --> E[Apply oracle to example]
+    E --> F[Error functor]
+    F --> G[Incremental average]
+    G --> H[Negate error]
+    H --> I[Fitness value]
+```
+
+### Dataset awareness
+
+All evaluators derive (directly or indirectly) from the `src::evaluator<D>` base class. This class abstracts access to the underlying dataset and transparently supports both:
+
+- plain datasets;
+- `multi_dataset`, where only the currently selected dataset is exposed.
+
+This design allows evaluators to be written once and reused across single-task and multi-task scenarios without conditional logic in user code.
+
+### Sum-of-errors evaluators
+
+```mermaid
+classDiagram
+note "Evaluators for regression and classification"
+namespace src {
+class evaluator~D~ {
+  #data()*
+}
+
+class sum_of_errors_evaluator~P,F,D~ {
+  +operator()(P)
+  +fast(P)
+  +oracle(P)
+}
+
+class mae_evaluator~P~
+class rmae_evaluator~P~
+class mse_evaluator~P~
+class count_evaluator~P~
+
+class gaussian_evaluator~P~
+class binary_evaluator~P~
+}
+
+evaluator <|-- sum_of_errors_evaluator
+sum_of_errors_evaluator <|-- mae_evaluator
+sum_of_errors_evaluator <|-- rmae_evaluator
+sum_of_errors_evaluator <|-- mse_evaluator
+sum_of_errors_evaluator <|-- count_evaluator
+
+evaluator <|-- gaussian_evaluator
+evaluator <|-- binary_evaluator
+```
+
+Most regression and classification evaluators in ULTRA are specialisations of `sum_of_errors_evaluator<P, F, D>`
+
+where:
+
+- `P` is the individual type;
+- `F` is an _error functor_ applied to a single training example;
+- `D` is the dataset type.
+
+The evaluator iterates over the dataset, applies the error functor to each example and computes the **average error** using a numerically stable incremental scheme.
+The returned fitness is the negated average error, ensuring that:
+
+- higher fitness values are better;
+- the theoretical maximum fitness is `0`;
+- results from full and approximate evaluations are directly comparable.
+
+A faster approximation mode is also provided, evaluating only one example every few steps **while preserving the same scale**.
+
+### Error functors
+
+Error functors encapsulate _how_ an error is computed for a single training example. They own an oracle initialised from the individual and are responsible for handling illegal or undefined outputs.
+
+ULTRA provides several standard error functors, including:
+
+- **Mean absolute error** (MAE). Robust to outliers.
+- **Relative mean absolute error** (RMAE). Scale-invariant and bounded.
+- **Mean squared error** (MSE). Sensitive to large deviations.
+- **Count error**. Exact-match classification metric.
+
+This separation allows new metrics to be introduced without modifying evaluator logic.
+
+### Classification evaluators
+
+For classification tasks, ULTRA provides specialised evaluators that do not follow the simple "sum of errors" pattern:
+
+- **Gaussian evaluator**. Uses class-conditional Gaussian models to derive probabilistic predictions. Correct predictions are rewarded proportionally to confidence, while incorrect ones are strongly penalised;
+- **Binary evaluator**. Optimised for two-class problems. Incorrect predictions are penalised based on both misclassification and confidence.
+
+Both evaluators still follow the same overarching contract: _greater fitness is better_ and values are comparable across individuals.
+
 
 # Fitness
 
@@ -509,6 +617,7 @@ Since raw fitness is defined in problem-specific terms, its interpretation may v
 In Ultra many of the fitness functions (see class `src::evaluator` and its specialisations) define the optimal fitness as the scalar value `0`, or the vector `(0, ... 0)`, and use negative values for sub-optimal solutions. However, this is not mandatory.
 
 Often, excluding the simplest cases, fitness alone is not enough to understand goodness and flaws of the candidate solution.
+
 
 # Thread safety
 
