@@ -400,6 +400,42 @@ To manipulate these individuals in an evolutionary context, the implementation p
 This representation blends the compactness and simplicity of linear genomes with the expressive power needed for symbolic regression and in practice can outperform traditional GP tree representations on a variety of regression tasks.
 
 
+
+# Evaluators and `evaluator_proxy`
+
+In ULTRA, an evaluator is the component responsible for assigning a fitness value to an individual. Conceptually, it represents the problem-specific objective function of an evolutionary run.
+
+Rather than prescribing a concrete base class, ULTRA models evaluators through the `Evaluator` concept: any callable object that, given an individual, returns a value satisfying the `Fitness` concept. This approach keeps evaluators lightweight, composable and easy to customise, while allowing the library to enforce the required semantic constraints at compile time.
+
+Evaluators are required to be _const-invocable_, reflecting the fact that fitness evaluation is typically a read-only operation on the individual and that evaluators are often accessed through logically-const interfaces or shared across threads. When internal state is needed (for statistics, counters, or heuristics), it must be made explicit through logical constness or externalised into auxiliary components.
+
+## Optional evaluator capabilities
+
+ULTRA supports optional evaluator capabilities without imposing additional interfaces:
+
+- **Persistence**. Evaluators may optionally provide `load(std::istream &)` and `save(std::ostream &) const` member functions. When present, these are automatically detected and invoked; otherwise, persistence is treated as a no-op.
+- **Fast evaluation**. Evaluators may optionally provide a `fast(const individual &)` member function that computes an approximate or heuristic fitness. This is useful for pre-filtering, speculative evaluation or guiding search without incurring the full evaluation cost.
+
+These capabilities are detected at compile time and integrated transparently, allowing simple evaluators to remain minimal while enabling more advanced use cases when needed.
+
+## `evaluator_proxy`
+
+While evaluators define how fitness is computed, [`evaluator_proxy`][evaluator_proxy] defines _how evaluators are used_ within the evolutionary engine.
+
+`evaluator_proxy` acts as a surrogate for an evaluator, augmenting it with infrastructure-level concerns that should not be embedded in the evaluator itself:
+
+- memoisation of fitness values via an internal cache;
+- transparent reuse of fitness values for semantically equivalent individuals;
+- optional persistence of both evaluator state and cached results;
+- access to fast (approximate) evaluation when supported.
+
+Fitness values are cached using the individual's signature as a key. When caching is enabled, repeated evaluation of identical or equivalent individuals is avoided, significantly improving performance for expensive evaluators. Cache mutation is treated as _logically const_, ensuring that the observable semantics of the evaluator remain unchanged.
+
+Importantly, `evaluator_proxy` preserves the original evaluator interface: from the perspective of the evolutionary algorithm, it behaves exactly like an evaluator, while silently providing caching, persistence and fast-evaluation support when available.
+
+This separation of responsibilities keeps evaluators focused on problem semantics and allows ULTRA to manage performance, scalability, and reproducibility concerns in a centralised and consistent way.
+
+
 # Fitness
 
 **Fitness** is a scalar/vector value assigned to an individual which reflects how well the individual solves the task.
@@ -472,6 +508,7 @@ ULTRA does not attempt to make individual objects safe for arbitrary concurrent 
 [9]: bibliography#9
 [de_individual]: https://github.com/morinim/ultra/blob/main/src/kernel/de/individual.h
 [default_population]: img/default_population.svg
+[evaluator_proxy]: https://github.com/morinim/ultra/blob/main/src/kernel/evaluator_proxy.h
 [evolutionary_strategy]: https://github.com/morinim/ultra/blob/main/src/kernel/evolution_strategy.h
 [ga_individual]: https://github.com/morinim/ultra/blob/main/src/kernel/ga/individual.h
 [gp_individual]: https://github.com/morinim/ultra/blob/main/src/kernel/gp/individual.h
