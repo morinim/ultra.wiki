@@ -513,6 +513,9 @@ This design allows evaluators to be written once and reused across single-task a
 ```mermaid
 classDiagram
 
+namespace src
+{
+
 class evaluator~D~ {
   #data()*
 }
@@ -539,6 +542,7 @@ sum_of_errors_evaluator <|-- count_evaluator
 
 evaluator <|-- gaussian_evaluator
 evaluator <|-- binary_evaluator
+}
 ```
 
 Most regression and classification evaluators in ULTRA are specialisations of `sum_of_errors_evaluator<P, F, D>`
