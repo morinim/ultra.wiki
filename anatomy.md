@@ -547,16 +547,16 @@ namespace src {
   class gaussian_evaluator~P~
   class binary_evaluator~P~
   }
-
-  evaluator <|-- sum_of_errors_evaluator
-  sum_of_errors_evaluator <|-- mae_evaluator
-  sum_of_errors_evaluator <|-- rmae_evaluator
-  sum_of_errors_evaluator <|-- mse_evaluator
-  sum_of_errors_evaluator <|-- count_evaluator
-
-  evaluator <|-- gaussian_evaluator
-  evaluator <|-- binary_evaluator
 }
+
+evaluator <|-- sum_of_errors_evaluator
+sum_of_errors_evaluator <|-- mae_evaluator
+sum_of_errors_evaluator <|-- rmae_evaluator
+sum_of_errors_evaluator <|-- mse_evaluator
+sum_of_errors_evaluator <|-- count_evaluator
+
+evaluator <|-- gaussian_evaluator
+evaluator <|-- binary_evaluator
 ```
 
 Most regression and classification evaluators in ULTRA are specialisations of `sum_of_errors_evaluator<P, F, D>`
