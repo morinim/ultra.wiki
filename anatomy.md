@@ -527,7 +527,7 @@ This design allows evaluators to be written once and reused across single-task a
 ```mermaid
 classDiagram
 note "Evaluators for regression and classification"
-namespace src {
+
 class evaluator~D~ {
   #data()*
 }
@@ -536,7 +536,7 @@ class sum_of_errors_evaluator~P,F,D~ {
   +operator()(P)
   +fast(P)
   +oracle(P)
-}
+
 
 class mae_evaluator~P~
 class rmae_evaluator~P~
