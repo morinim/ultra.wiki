@@ -537,7 +537,7 @@ namespace src {
     +operator()(P)
     +fast(P)
     +oracle(P)
-
+  }
 
   class mae_evaluator~P~
   class rmae_evaluator~P~
@@ -546,7 +546,6 @@ namespace src {
 
   class gaussian_evaluator~P~
   class binary_evaluator~P~
-  }
 }
 
 evaluator <|-- sum_of_errors_evaluator
@@ -557,6 +556,7 @@ sum_of_errors_evaluator <|-- count_evaluator
 
 evaluator <|-- gaussian_evaluator
 evaluator <|-- binary_evaluator
+}
 ```
 
 Most regression and classification evaluators in ULTRA are specialisations of `sum_of_errors_evaluator<P, F, D>`
