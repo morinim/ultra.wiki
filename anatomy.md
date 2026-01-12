@@ -528,34 +528,43 @@ This design allows evaluators to be written once and reused across single-task a
 classDiagram
 note "Evaluators for regression and classification"
 
-namespace src {
-  class evaluator~D~ {
-    #data()*
+  namespace src {
+    class evaluator {
+      #data()*
+    }
+       
+    class sum_of_errors_evaluator {
+      +operator()(P)
+      +fast(P)
+      +oracle(P)
+    }
+
+    class mae_evaluator {
+    }
+
+    class rmae_evaluator {
+    }
+
+    class mse_evaluator {
+    }
+
+    class count_evaluator {
+    }
+
+    class gaussian_evaluator {
+    }
+
+    class binary_evaluator {
+    }
   }
 
-  class sum_of_errors_evaluator~P,F,D~ {
-    +operator()(P)
-    +fast(P)
-    +oracle(P)
-  }
-
-  class mae_evaluator~P~
-  class rmae_evaluator~P~
-  class mse_evaluator~P~
-  class count_evaluator~P~
-
-  class gaussian_evaluator~P~
-  class binary_evaluator~P~
-}
-
-evaluator <|-- sum_of_errors_evaluator
-sum_of_errors_evaluator <|-- mae_evaluator
-sum_of_errors_evaluator <|-- rmae_evaluator
-sum_of_errors_evaluator <|-- mse_evaluator
-sum_of_errors_evaluator <|-- count_evaluator
-
-evaluator <|-- gaussian_evaluator
-evaluator <|-- binary_evaluator
+  evaluator <|-- sum_of_errors_evaluator
+  sum_of_errors_evaluator <|-- mae_evaluator
+  sum_of_errors_evaluator <|-- rmae_evaluator
+  sum_of_errors_evaluator <|-- mse_evaluator
+  sum_of_errors_evaluator <|-- count_evaluator
+  evaluator <|-- gaussian_evaluator
+  evaluator <|-- binary_evaluator
 ```
 
 Most regression and classification evaluators in ULTRA are specialisations of `sum_of_errors_evaluator<P, F, D>`
