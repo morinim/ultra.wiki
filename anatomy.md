@@ -556,7 +556,6 @@ sum_of_errors_evaluator <|-- count_evaluator
 
 evaluator <|-- gaussian_evaluator
 evaluator <|-- binary_evaluator
-}
 ```
 
 Most regression and classification evaluators in ULTRA are specialisations of `sum_of_errors_evaluator<P, F, D>`
