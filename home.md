@@ -16,11 +16,15 @@ Be sure to read the [contributing] guide before opening a pull request.
 | 🧭 [Project governance][governance]| 📈 [WOPR]                      |                                  |
 |                                    | 🧩 [API]                       |                                  |
 
-
 ## Hot topics
 
 - If you're coming from Vita, take a look at the [migrating from Vita][migrating] page.
 - Some notes about [csv datasets][dataset_format] and [dataframe] class.
+
+## Security note 🛡️
+
+We only patch the latest stable version; please report vulnerabilities privately via our [Security policy][security].
+
 
 
 [anatomy]: anatomy
@@ -36,5 +40,6 @@ Be sure to read the [contributing] guide before opening a pull request.
 [governance]: project_governance
 [migrating]: migrating
 [misc]: miscellaneous
+[security]: https://github.com/morinim/ultra/blob/main/SECURITY.md
 [tutorials]: tutorials
 [WOPR]: wopr
