@@ -23,7 +23,7 @@ Be sure to read the [contributing] guide before opening a pull request.
 
 ## 🛡️ Security note
 
-We only patch the latest stable version; please report vulnerabilities privately via our [Security policy][security].
+We only patch the latest stable version; please report vulnerabilities privately via our [security policy][security].
 
 
 
