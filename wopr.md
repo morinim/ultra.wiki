@@ -80,7 +80,7 @@ Runs 4 evolutions of 100 generations each using the _Iris_ dataset. The results 
 ```shell
 ~/wopr/$ ls
 
-wopr  sonar.csv  sonar.xml
+wopr*  sonar.csv  sonar.xml
 
 ~/wopr/$ ./wopr test sonar.csv
 ```
@@ -105,7 +105,7 @@ You can execute multiple tests at the same time:
 ```shell
 ~/wopr/$ ls
 
-wopr  sonar.csv  sonar.xml  petalrose.csv  petalrose.xml  iris.csv  iris.xml
+wopr*  sonar.csv  sonar.xml  petalrose.csv  petalrose.xml  iris.csv  iris.xml
 
 ~/wopr/$ ./wopr test --nogui
 ```
