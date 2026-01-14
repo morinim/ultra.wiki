@@ -64,15 +64,15 @@ wopr monitor iris_folder/
 This works only if `iris_folder/` contains exactly one test file (`.csv`).
 
 
-## Testing
-`wopr test`
+## Running tests
+`wopr run`
 
 Performs a search on one or multiple datasets, optionally comparing the results with reference data. Produces one XML output file per input dataset.
 
 ### Examples
 
 ```shell
-wopr test --runs 4 --generations 100 iris.csv
+wopr run --runs 4 --generations 100 iris.csv
 ```
 
 Runs 4 evolutions of 100 generations each using the _Iris_ dataset. The results are saved to `iris.summary.xml`.
@@ -82,7 +82,7 @@ Runs 4 evolutions of 100 generations each using the _Iris_ dataset. The results 
 
 wopr*  sonar.csv  sonar.xml
 
-~/wopr/$ ./wopr test sonar.csv
+~/wopr/$ ./wopr run sonar.csv
 ```
 
 Here `wopr` starts a test on `sonar.csv` implicitly using the search parameter contained in `sonar.xml`:
@@ -107,24 +107,29 @@ You can execute multiple tests at the same time:
 
 wopr*  sonar.csv  sonar.xml  petalrose.csv  petalrose.xml  iris.csv  iris.xml
 
-~/wopr/$ ./wopr test --nogui
+~/wopr/$ ./wopr run --nogui
 ```
 
 performs parallel tests on `sonar.csv`, `petalrose.csv` and `iris.csv`. The `--nogui` switch launches `wopr` in text-only mode.
 
 
-## Comparing
-`wopr compare`
+## Summery
+`wopr summary`
 
-Compares test results contained in two directories.
+To displays a high-level overview regarding the results of a batch of tests contained in a directory (e.g. `new/`) you can write:
 
 ### Examples
 
 ```shell
-wopr compare current/ reference/
+wopr summary new/
 ```
 
-Compared all results int the *current* directory with those in _reference_.
+If you want to compare the overview with another batch of tests, you can specify a second directory:
+
+```shell
+wopr summary new/ reference/
+```
+
 
 ## Command line guide
 
@@ -137,48 +142,51 @@ GREETINGS PROFESSOR FALKEN.
 
 Please enter your selection:
 
-> wopr compare <directory> <directory>
+> wopr monitor [path]
 
-  Only results contained within the first directory are considered for
-  comparison with results from the second directory.
-
-> wopr monitor [log directory or specific test name]
-
-  The directory must contain exactly one search log produced by Ultra.
-  If omitted, the current working directory is used.
-  When using a test name, skip the extension (e.g. use "/path/test" and
-  NOT "/path/test.csv").
+  OBSERVE A RUNNING TEST IN REAL-TIME
+  The path must point to a directory containing a search log produced by
+  Ultra. If omitted, the current working directory is used.
+  Omit the file extension when specifying a test path (e.g. use
+  "/path/test" instead of "/path/test.csv").
 
   Available switches:
 
-  --dynamic    filepath
-  --layers     filepath
-  --population filepath
-      Allow monitoring of files with names different from the defaults.
-  --refresh seconds
+  --dynamic    <filepath>
+  --layers     <filepath>
+  --population <filepath>
+      Monitor files with non-default names.
+  --refresh <seconds>
       Set the refresh rate for updating plots.
-  --window  n
-      Restrict monitoring window to the last `n` generations.
+  --window <nr>
+      Restrict the monitoring window to the last `nr` generations.
 
-> wopr test [folder or file]
+> wopr run [file, directory]
 
-  The argument must be either a folder containing at least one .csv
-  dataset (and optionally a test configuration file), or a specific
-  dataset file. If omitted, the current directory is used.
+  EXECUTE TESTS ON THE SPECIFIED DATASET(s)
+  The argument must be a folder containing at least one .csv dataset
+  (and optionally a config file), or a specific dataset file. If omitted,
+  the current directory is used.
+
   Available switches:
 
   --generations <nr>
       Set the maximum number of generations in a run.
   --nogui
-      Disable the graphical user interface performing the test in headless
-      mode.
-  --reference directory <directory>
+      Disable the graphical user interface (headless mode).
+  --reference <directory>
       Specify a directory containing reference results.
   --runs <nr>
       Perform the specified number of evolutionary runs.
   --threshold <val>
-      Set the success threshold for a run. If the value ends with '%', it
-      is interpreted as accuracy; otherwise, as a fitness value.
+      Set the success threshold. Values ending in '%' are treated as
+      accuracy; otherwise, as a fitness value.
+
+> wopr summary <directory> [directory]
+
+  DISPLAY OR COMPARE STATS FOR COMPLETED TESTS
+  Displays a high-level overview of the first directory. If a second
+  directory is provided, a comparison is performed.
 
 --help
     Display this help screen.
@@ -194,4 +202,3 @@ SHALL WE PLAY A GAME?
 
 [merge_summary.py]: merge_summary
 [wargames]: https://en.wikipedia.org/wiki/WarGames
-
