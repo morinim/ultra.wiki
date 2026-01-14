@@ -4,9 +4,9 @@
 
 Analysing the large amount of data produced by evolutionary algorithms is a complex and critical task.
 
-WOPR is a visualisation tool designed to simplify this process by displaying data at various levels, enabling a deeper understanding of the underlying evolutionary processes. It also allows testing on multiple datasets with real-time comparisons against reference results.
+WOPR is a visualisation tool designed to simplify this process by displaying data at various levels, enabling a deeper understanding of the emergent evolutionary processes. It also allows testing on multiple datasets with real-time comparisons against reference results.
 
-The name **WOPR** pays homage to the iconic "War Operation Plan Response" computer from the film [*Wargames*][wargames]. The main interface evokes the aesthetic of the fictional system, with its blinking panels and multiple screens.
+The name **WOPR** pays homage to the iconic "War Operation Plan Response" computer from the film [*WarGames*][wargames]. The main interface evokes the aesthetic of the fictional system, with its blinking panels and multiple screens.
 
 ## Monitoring evolution
 `wopr monitor`
@@ -113,10 +113,10 @@ wopr*  sonar.csv  sonar.xml  petalrose.csv  petalrose.xml  iris.csv  iris.xml
 performs parallel tests on `sonar.csv`, `petalrose.csv` and `iris.csv`. The `--nogui` switch launches `wopr` in text-only mode.
 
 
-## Summery
+## Summary
 `wopr summary`
 
-To displays a high-level overview regarding the results of a batch of tests contained in a directory (e.g. `new/`) you can write:
+To display a high-level overview regarding the results of a batch of tests contained in a directory (e.g. `new/`) you can write:
 
 ### Examples
 
@@ -133,8 +133,7 @@ wopr summary new/ reference/
 
 ## Command line guide
 
-```
- _       ___   ___   ___ 
+``` _       ___   ___   ___ 
 \ \    // / \ | |_) | |_)
  \_\/\/ \_\_/ |_|   |_| \
 
@@ -161,7 +160,7 @@ Please enter your selection:
   --window <nr>
       Restrict the monitoring window to the last `nr` generations.
 
-> wopr run [file, directory]
+> wopr run [path]
 
   EXECUTE TESTS ON THE SPECIFIED DATASET(s)
   The argument must be a folder containing at least one .csv dataset
