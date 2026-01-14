@@ -77,6 +77,42 @@ wopr test --runs 4 --generations 100 iris.csv
 
 Runs 4 evolutions of 100 generations each using the _Iris_ dataset. The results are saved to `iris.summary.xml`.
 
+```shell
+~/wopr/$ ls
+
+wopr  sonar.csv  sonar.xml
+
+~/wopr/$ ./wopr test sonar.csv
+```
+
+Here `wopr` starts a test on `sonar.csv` implicitly using the search parameter contained in `sonar.xml`:
+
+```xml
+<ultra>
+  <search>
+    <generations>200</generations>
+    <runs>100</runs>
+    <threshold>84%</threshold>
+  </search>
+  <dataset>
+    <output_index>last</output_index>
+  </dataset>
+</ultra>
+```
+
+You can execute multiple tests at the same time:
+
+```shell
+~/wopr/$ ls
+
+wopr  sonar.csv  sonar.xml  petalrose.csv  petalrose.xml  iris.csv  iris.xml
+
+~/wopr/$ ./wopr test --nogui
+```
+
+performs parallel tests on `sonar.csv`, `petalrose.csv` and `iris.csv`. The `--nogui` switch launches `wopr` in text-only mode.
+
+
 ## Comparing
 `wopr compare`
 
@@ -108,7 +144,7 @@ Please enter your selection:
 
 > wopr monitor [log directory or specific test name]
 
-  The directory must contain at least one search log produced by Ultra.
+  The directory must contain exactly one search log produced by Ultra.
   If omitted, the current working directory is used.
   When using a test name, skip the extension (e.g. use "/path/test" and
   NOT "/path/test.csv").
