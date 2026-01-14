@@ -130,7 +130,8 @@ wopr summary new/ reference/
 
 ## Command line guide
 
-``` _       ___   ___   ___ 
+```
+ _       ___   ___   ___ 
 \ \    // / \ | |_) | |_)
  \_\/\/ \_\_/ |_|   |_| \
 
