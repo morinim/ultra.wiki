@@ -8,8 +8,7 @@ WOPR is a visualisation tool designed to simplify this process by displaying dat
 
 The name **WOPR** pays homage to the iconic "War Operation Plan Response" computer from the film [*WarGames*][wargames]. The main interface evokes the aesthetic of the fictional system, with its blinking panels and multiple screens.
 
-## Monitoring evolution
-`wopr monitor`
+## Monitoring evolution `wopr monitor`
 
 ### Search logs
 
@@ -38,7 +37,7 @@ WOPR employs a variety of visualisation methods to present data effectively.
 - A histogram showing the distribution of individuals across fitness bins.
 - A shaded plot illustrating the trend in entropy.
 
-#### Plots based on layers file
+#### Plots based on the layers file
 
 - A heat map where each row represents a layer and each column corresponds to an individual's fitness.
 - An error bar diagram illustrating the range of ages within each layer, with vertical lines marking the suprema (upper bounds) of ages in each layer.
@@ -55,7 +54,7 @@ wopr monitor iris
 
 Displays evolution information for the _Iris_ dataset (requires at least one of the files `iris.dynamic.txt`, `iris.layers.txt`, `iris.population.txt`).
 
-User can also specify a directory:
+The user can also specify a directory:
 
 ```
 wopr monitor iris_folder/
@@ -64,8 +63,7 @@ wopr monitor iris_folder/
 This works only if `iris_folder/` contains exactly one test file (`.csv`).
 
 
-## Running tests
-`wopr run`
+## Running tests `wopr run`
 
 Performs a search on one or multiple datasets, optionally comparing the results with reference data. Produces one XML output file per input dataset.
 
@@ -110,13 +108,12 @@ wopr*  sonar.csv  sonar.xml  petalrose.csv  petalrose.xml  iris.csv  iris.xml
 ~/wopr/$ ./wopr run --nogui
 ```
 
-performs parallel tests on `sonar.csv`, `petalrose.csv` and `iris.csv`. The `--nogui` switch launches `wopr` in text-only mode.
+This performs parallel tests on `sonar.csv`, `petalrose.csv` and `iris.csv`. The `--nogui` switch launches `wopr` in text-only mode.
 
 
-## Summary
-`wopr summary`
+## Summary `wopr summary`
 
-To display a high-level overview regarding the results of a batch of tests contained in a directory (e.g. `new/`) you can write:
+To display a high-level overview of the results from a batch of tests contained in a directory (e.g. `new/`) you can write:
 
 ### Examples
 
@@ -179,7 +176,7 @@ Please enter your selection:
       Perform the specified number of evolutionary runs.
   --threshold <val>
       Set the success threshold. Values ending in '%' are treated as
-      accuracy; otherwise, as a fitness value.
+      accuracy; otherwise, as fitness value.
 
 > wopr summary <directory> [directory]
 
