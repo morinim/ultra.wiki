@@ -2,7 +2,7 @@
 
 <img src="img/fictional_wopr.webp" width=400 alt="" />
 
-Analysing the large amount of data produced by evolutionary algorithms is a complex and critical task.
+Analysing the large volume of data produced by evolutionary algorithms is a complex and critical task.
 
 WOPR is a visualisation tool designed to simplify this process by displaying data at various levels, enabling a deeper understanding of the emergent evolutionary processes. It also allows testing on multiple datasets with real-time comparisons against reference results.
 
@@ -20,7 +20,7 @@ ULTRA can be configured to produce several types of search logs, each offering u
 
 As the evolution process progresses, ULTRA continuously updates these files generation by generation. Simultaneously, WOPR polls the files and generates graphical representations of the system's current state and its trajectory over time.
 
-### Methods of Visualisation
+### Methods of visualisation
 
 WOPR employs a variety of visualisation methods to present data effectively.
 
@@ -28,9 +28,9 @@ WOPR employs a variety of visualisation methods to present data effectively.
 
 #### Plots based on the dynamic file
 
-- An error bar plot displaying the mean and standard deviation of the population's fitness, alongside the best fitness achieved in each generation.
-- An error bar plot showing the mean, maximum, and standard deviation of the population's age per generation.
-- A combo box presenting a sequential list of the best individuals found.
+- An error bar plot displaying the mean and standard deviation of the population fitness, alongside the best fitness achieved in each generation.
+- An error bar plot showing the mean, maximum and standard deviation of the population age per generation.
+- A combo box presenting a sequential list of the best individuals found during the search.
 
 #### Plots based on the population file
 
@@ -60,12 +60,12 @@ The user can also specify a directory:
 wopr monitor iris_folder/
 ```
 
-This works only if `iris_folder/` contains exactly one test file (`.csv`).
+This works only if `iris_folder/` contains exactly one dataset file (`.csv`).
 
 
 ## Running tests `wopr run`
 
-Performs a search on one or multiple datasets, optionally comparing the results with reference data. Produces one XML output file per input dataset.
+Performs one or more evolutionary searches on one or multiple datasets, optionally comparing the results with reference data. Produces one XML output file per input dataset.
 
 ### Examples
 
@@ -115,8 +115,8 @@ This performs parallel tests on `sonar.csv`, `petalrose.csv` and `iris.csv`. The
 
 ### Plottings
 
-- **Number of runs**. Shows, for each dataset, how many runs have been executed relative to the configured limits. Each dataset is represented by a group of vertical bars on the x-axis. The bars indicate the number of runs: the current runs performed for the dataset; optionally, the reference runs used for comparison. A horizontal line is drawn for each dataset at the level of the configured maximum number of runs, providing a clear visual indication of the allowed capacity.
-- **Success rate**. Shows the success rate achieved on each dataset. Each dataset is represented by a group of vertical bars on the x-axis. The bars indicate: the current success rate, expressed as a percentage; optionally, the reference success rate used for comparison.
+- **Number of runs**. Shows, for each dataset, how many runs have been executed relative to the configured limits. Each dataset is represented by a group of vertical bars on the x-axis. The bars indicate the number of runs: the current runs performed for the dataset and, optionally, the reference runs used for comparison. A horizontal line is drawn for each dataset at the level of the configured maximum number of runs, providing a clear visual indication of the allowed capacity.
+- **Success rate**. Shows the success rate achieved on each dataset. Each dataset is represented by a group of vertical bars on the x-axis. The bars indicate: the current success rate, expressed as a percentage and, optionally, the reference success rate used for comparison.
 
 ### Examples
 
@@ -146,7 +146,7 @@ Please enter your selection:
 
   OBSERVE A RUNNING TEST IN REAL-TIME
   The path must point to a directory containing a search log produced by
-  Ultra. If omitted, the current working directory is used.
+  ULTRA. If omitted, the current working directory is used.
   Omit the file extension when specifying a test path (e.g. use
   "/path/test" instead of "/path/test.csv").
 
