@@ -113,7 +113,10 @@ This performs parallel tests on `sonar.csv`, `petalrose.csv` and `iris.csv`. The
 
 ## Summary `wopr summary`
 
-To display a high-level overview of the results from a batch of tests contained in a directory (e.g. `new/`) you can write:
+### Plottings
+
+- **Number of runs**. Shows, for each dataset, how many runs have been executed relative to the configured limits. Each dataset is represented by a group of vertical bars on the x-axis. The bars indicate the number of runs: the current runs performed for the dataset; optionally, the reference runs used for comparison. A horizontal line is drawn for each dataset at the level of the configured maximum number of runs, providing a clear visual indication of the allowed capacity.
+- **Success rate**. Shows the success rate achieved on each dataset. Each dataset is represented by a group of vertical bars on the x-axis. The bars indicate: the current success rate, expressed as a percentage; optionally, the reference success rate used for comparison.
 
 ### Examples
 
