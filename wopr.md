@@ -1,6 +1,6 @@
 # WOPR - Visualisation tool for ULTRA
 
-<img src="img/fictional_wopr.webp" width=400 alt="" />
+<img src="img/wopr1.png" width=400 alt="" />
 
 Analysing the large volume of data produced by evolutionary algorithms is a complex and critical task.
 
@@ -130,11 +130,12 @@ If you want to compare the overview with another batch of tests, you can specify
 wopr summary new/ reference/
 ```
 
-
 ## Command line guide
 
+<img src="img/wopr2.png" width=400 alt="" />
+
 ```
- _       ___   ___   ___ 
+ _       ___   ___   ___
 \ \    // / \ | |_) | |_)
  \_\/\/ \_\_/ |_|   |_| \
 
