@@ -161,6 +161,7 @@ Please enter your selection:
   --window <nr>
       Restrict the monitoring window to the last `nr` generations.
 
+-------------------------------------------------------------------
 > wopr run [path]
 
   EXECUTE TESTS ON THE SPECIFIED DATASET(s)
@@ -182,6 +183,7 @@ Please enter your selection:
       Set the success threshold. Values ending in '%' are treated as
       accuracy; otherwise, as fitness value.
 
+-------------------------------------------------------------------
 > wopr summary <directory> [directory]
 
   DISPLAY OR COMPARE STATS FOR COMPLETED TESTS
