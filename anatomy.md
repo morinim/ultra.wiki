@@ -734,11 +734,11 @@ stateDiagram-v2
 1. An evolution strategy instance (`ES<E>`) is created.
 2. Strategy-specific initialisation (`init`) is called on the population.
 3. At each generation:
-   - optionally apply the `shake` function;
-   - launch parallel tasks to evolve subpopulations;
-   - monitor completion and handle termination requests;
-   - update the best-so-far summary and log if required;
-   - invoke strategy-specific and user-provided callbacks.
+    - optionally apply the `shake` function;
+    - launch parallel tasks to evolve subpopulations;
+    - monitor completion and handle termination requests;
+    - update the best-so-far summary and log if required;
+    - invoke strategy-specific and user-provided callbacks.
 4. On exit, record elapsed time and return the summary.
 
 ```mermaid
