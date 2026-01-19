@@ -878,7 +878,7 @@ This strategy is simple, efficient and suitable for many problems where populati
 
 ### ALPS strategy (`alps_es`)
 
-An implementation of **Age-Layered Population Structure (ALPS)** by @ghornby
+An implementation of **Age-Layered Population Structure (ALPS)** by [Greg Hornby](https://github.com/ghornby/).
 
 Key characteristics:
 
