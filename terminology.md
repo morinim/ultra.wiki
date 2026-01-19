@@ -187,6 +187,36 @@ The infrastructure surrounding a machine learning algorithm. It encompasses data
 
 The primitive set is the alphabet of a genetic programming program. It consists of a **terminal set** (variables, constants, and functions without arguments) and a **function set** (functions and constructs driven by the problem domain).
 
+## Steady state
+
+Steady-state population/genetic algorithm (SSGA) refers to a management strategy where only a small number of individuals are replaced at any given time, rather than replacing the entire population at once. 
+
+Key features include:
+- **minimal turnover**. Instead of creating a completely new generation of offspring (the "generational" model), an SSGA typically selects two parents, creates one or two offspring and immediately reinserts them into the current population;
+- **overlapping generations**. Parents and offspring coexist in the same population pool, meaning high-fitness individuals can survive for many iterations without needing to be "reselected" for a new generation;
+- **replacement strategies**. Since the population size remains constant, new offspring must replace existing members based on specific criteria (replace worst, replace random, crowding...);
+- efficiency, memory savings, diversity preservation.
+
+```mermaid
+graph TD
+  Start([Start]) --> Init[Initialize population]
+  Init --> Eval[Evaluate fitness of initial population]
+    
+  Eval --> Select[Select parents from current population]
+  Select --> Crossover[Apply crossover & mutation]
+  Crossover --> EvalOff[Evaluate fitness of new offspring]
+    
+  EvalOff --> Replace[Identify & replace member with new offspring]
+    
+  Replace --> Check{Termination criteria met?}
+    
+  Check -- No --> Select
+  Check -- Yes --> End([End & return best solution])
+
+  style Replace fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+  style Check fill:#fff9c4,stroke:#fbc02d
+```
+
 ## Stratified sampling
 
 Stratified sampling is a technique used in statistics and machine learning to ensure that the distribution of samples across different classes or categories remains representative of the population.
