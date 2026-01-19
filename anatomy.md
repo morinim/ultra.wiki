@@ -779,7 +779,7 @@ The evolution strategy system is built around the following ideas:
     - `evolution_strategy` defines the algorithmic skeleton.
     - Concrete strategies implement specific evolutionary algorithms.
 
-## evolution_strategy
+## `evolution_strategy`
 
 `evolution_strategy` is a lightweight base class that defines the common structure shared by all strategies.
 
@@ -803,7 +803,7 @@ ULTRA provides several ready-to-use evolution strategies, each implemented as a 
 
 ### Standard strategy (`std_es`)
 
-A classical **[steady-state](/terminology#steady-state) evolutionary algorithm**:
+A classical **[steady-state] evolutionary algorithm**:
 
 - parents are selected via tournament selection;
 - offspring are created by recombination;
@@ -823,6 +823,39 @@ Key characteristics:
 - layers may be merged, resized or reset dynamically.
 
 ALPS improves diversity and helps prevent premature convergence, especially in long-running or difficult searches.
+
+### Differential Evolution strategy (`de_es`)
+
+An implementation of **Differential Evolution** tailored to ULTRA's infrastructure.
+
+In this strategy:
+
+- selection identifies a target individual and suitable difference vectors;
+- recombination generates a trial individual;
+- replacement compares the trial against the target.
+
+This approach is particularly effective for continuous or real-valued optimisation problems.
+
+## Strategy operations
+
+Each strategy provides an `operations()` function that returns a callable object encapsulating a single evolutionary step.
+
+This callable:
+
+- selects parent individuals from one or more sub-populations;
+- generates offspring via recombination;
+- inserts offspring back into the population using a replacement policy.
+
+The evolution class executes these operations repeatedly and in parallel across sub-populations.
+
+## Compile-time safety
+
+A dedicated `Strategy` concept ensures that only valid evolution strategies can be used. This guarantees at compile time that:
+
+- the strategy derives from evolution_strategy;
+- required hooks and interfaces are present.
+
+As a result, incorrect or incompatible strategies are rejected early, without runtime checks.
 
 
 # Thread safety
@@ -885,5 +918,6 @@ ULTRA does not attempt to make individual objects safe for arbitrary concurrent 
 [layer_trivial_geography]: img/trivial_geography_scheme.svg
 [layered_population]: https://github.com/morinim/ultra/blob/main/src/kernel/layered_population.h
 [linear_population]: https://github.com/morinim/ultra/blob/main/src/kernel/linear_population.h
-[NVI]: https://github.com/morinim/ultra/wiki/terminology#nvi-non-virtual-interface-pattern
-[SLP]: https://github.com/morinim/ultra/wiki/bibliography#straight-line-programs-a-new-linear-genetic-programming-approach
+[NVI]: terminology#nvi-non-virtual-interface-pattern
+[SLP]: bibliography#straight-line-programs-a-new-linear-genetic-programming-approach
+[steady-state]: terminology#steady-state
