@@ -695,6 +695,22 @@ The method returns a `summary` that includes the best found solution, elapsed ti
 
 Progress reporting adjusts behaviour based on the current logging level, ranging from minimal discrete updates to verbose output.
 
+```mermaid
+stateDiagram-v2
+    [*] --> Initialisation
+    Initialisation --> StrategyInit : strategy.init(population)
+    StrategyInit --> GenerationLoop
+
+    GenerationLoop --> Shake : optional shake_function
+    Shake --> ParallelEvolution
+    ParallelEvolution --> Monitoring
+    Monitoring --> StopCheck
+    StopCheck --> GenerationLoop : continue
+    StopCheck --> Finalisation : stop condition met
+
+    Finalisation --> [*]
+```
+
 ## Internal operation
 
 1. An evolution strategy instance (`ES<E>`) is created.
@@ -710,19 +726,23 @@ Progress reporting adjusts behaviour based on the current logging level, ranging
 4. On exit, record elapsed time and return the summary.
 
 ```mermaid
-stateDiagram-v2
-    [*] --> Initialisation
-    Initialisation --> StrategyInit : strategy.init(population)
-    StrategyInit --> GenerationLoop
+sequenceDiagram
+    participant Evolution
+    participant Pool as thread_pool
+    participant Strategy
+    participant Population
+    participant Logger
+    participant Callback
 
-    GenerationLoop --> Shake : optional shake_function
-    Shake --> ParallelEvolution
-    ParallelEvolution --> Monitoring
-    Monitoring --> StopCheck
-    StopCheck --> GenerationLoop : continue
-    StopCheck --> Finalisation : stop condition met
-
-    Finalisation --> [*]
+    Evolution->>Strategy: operations(population, layer)
+    Evolution->>Pool: submit evolve_subpop tasks
+    Pool->>Strategy: generate offspring
+    Strategy->>Population: update individuals
+    Evolution->>Evolution: monitor progress / stop
+    Evolution->>Population: analyse population
+    Evolution->>Logger: save_snapshot (optional)
+    Evolution->>Strategy: after_generation
+    Evolution->>Callback: after_generation callback (optional)
 ```
 
 
