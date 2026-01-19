@@ -644,6 +644,50 @@ The [`ultra::evolution`][evolution] class progressively evolves a population ove
 - **Stop conditions**. A combination of planned generations, external stop source and user interrupts.
 - **Callbacks**. User hooks for per-generation actions, such as logging or custom environment adjustments.
 
+## Class overview
+
+The `ultra::evolution` class acts as the orchestrator of a search process. It harmonises strategy, evaluation, concurrency, logging and external control, yielding a flexible and robust framework for evolutionary computation.
+
+```c++
+template<Evaluator E> class evolution
+{
+public:
+  explicit evolution(const problem &, E &);
+
+  template<template<class> class ES> summary<individual_t, fitness_t> run();
+};
+```
+
+The constructor initialises the population based on a `problem` specification and stores a reference to the evaluator.
+
+The `run` method executes the evolutionary loop using the specified evolution strategy (`ES`). The loop continues until:
+
+- the number of generations exceeds the configured limit;
+- an external stop signal is received;
+- the user requests termination (e.g. via console).
+
+The method returns a `summary` that includes the best found solution, elapsed time and other metrics. During execution, `evolution` can:
+
+- show progress on the console with generation counts and best fitness;
+- log snapshots via a `search_log`;
+- trigger a user-provided callback at the end of each generation.
+
+Progress reporting adjusts behaviour based on the current logging level, ranging from minimal discrete updates to verbose output.
+
+## Internal operation
+
+1. An evolution strategy instance (`ES<E>`) is created.
+2. Strategy-specific initialisation (`init`) is called on the population.
+3. At each generation:
+
+   - optionally apply the `shake` function;
+   - launch parallel tasks to evolve subpopulations;
+   - monitor completion and handle termination requests;
+   - update the best-so-far summary and log if required;
+   - invoke strategy-specific and user-provided callbacks.
+
+4. On exit, record elapsed time and return the summary.
+
 
 # Thread safety
 
