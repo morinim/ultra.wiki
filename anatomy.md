@@ -847,6 +847,19 @@ The base implementation already provides:
 - stagnation detection;
 - automatic layer reset when evolution stalls.
 
+```mermaid
+sequenceDiagram
+  participant Evolution
+  participant Strategy
+  participant Population
+
+  Evolution->>Strategy: operations(population, layer, status)
+  Strategy-->>Evolution: callable step
+  loop evolutionary steps
+    Evolution->>Population: apply step()
+  end
+  Evolution->>Strategy: after_generation(population, summary)
+```
 Concrete strategies can extend or refine this behaviour.
 
 ## Concrete strategies
