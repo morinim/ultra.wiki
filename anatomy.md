@@ -762,6 +762,69 @@ sequenceDiagram
 ```
 
 
+# Evolution strategies
+
+ULTRA separates evolution orchestration from evolutionary behaviour. While the `evolution` class controls _when_ and _how_ often the population is evolved, evolution strategies define _how_ individuals are selected, combined and replaced.
+
+This separation allows different evolutionary algorithms to be expressed as _compile-time strategies_ **without introducing runtime polymorphism or virtual dispatch**.
+
+## Design principles
+
+The evolution strategy system is built around the following ideas:
+
+- **static polymorphism**. Strategies are selected at compile time through templates, ensuring zero runtime overhead;
+- **template method pattern**. The overall structure of evolution is fixed, while specific steps (selection, recombination, replacement) are delegated to strategy objects;
+- **separation of concerns**.
+    - `evolution` manages generations, concurrency, logging, and stopping conditions.
+    - `evolution_strategy` defines the algorithmic skeleton.
+    - Concrete strategies implement specific evolutionary algorithms.
+
+## evolution_strategy
+
+`evolution_strategy` is a lightweight base class that defines the common structure shared by all strategies.
+
+At this level, a strategy may:
+
+- shape or override evolution parameters before execution;
+- perform initial population setup;
+- apply per-generation bookkeeping or accelerated termination logic.
+
+The base implementation already provides:
+
+- population ageing;
+- stagnation detection;
+- automatic layer reset when evolution stalls.
+
+Concrete strategies can extend or refine this behaviour.
+
+## Concrete strategies
+
+ULTRA provides several ready-to-use evolution strategies, each implemented as a class derived from evolution_strategy.
+
+### Standard strategy (`std_es`)
+
+A classical **[steady-state](/terminology#steady-state) evolutionary algorithm**:
+
+- parents are selected via tournament selection;
+- offspring are created by recombination;
+- weak individuals are replaced immediately.
+
+This strategy is simple, efficient and suitable for many problems where population diversity can be maintained naturally.
+
+### ALPS strategy (`alps_es`)
+
+An implementation of **Age-Layered Population Structure (ALPS)**.
+
+Key characteristics:
+
+- the population is divided into multiple age layers;
+- individuals age as evolution progresses;
+- older individuals are gradually pushed into higher layers;
+- layers may be merged, resized or reset dynamically.
+
+ALPS improves diversity and helps prevent premature convergence, especially in long-running or difficult searches.
+
+
 # Thread safety
 
 ULTRA is designed around value semantics and explicit ownership.
