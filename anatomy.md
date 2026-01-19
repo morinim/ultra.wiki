@@ -649,11 +649,11 @@ flowchart LR
   Problem[problem]
   Evaluator[Evaluator]
   Evolution[evolution<E>]
-  Strategy[Evolution strategy<br/>ES<E>]
+  Strategy[Evolution strategy]
   Population[layered_population]
   Summary[summary]
   Logger[search_log]
-  Callback[after_generation<br/>callback]
+  Callback[after_generation]
 
   Problem --> Evolution
   Evaluator --> Evolution
