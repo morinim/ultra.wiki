@@ -803,7 +803,7 @@ classDiagram
 The evolution strategy system is built around the following ideas:
 
 - **static polymorphism**. Strategies are selected at compile time through templates, ensuring zero runtime overhead;
-- **template method pattern**. The overall structure of evolution is fixed, while specific steps (selection, recombination, replacement) are delegated to strategy objects;
+- [**template method pattern**][TMP]. The overall structure of evolution is fixed, while specific steps (selection, recombination, replacement) are delegated to strategy objects;
 - **separation of concerns**.
     - `evolution` manages generations, concurrency, logging, and stopping conditions.
     - `evolution_strategy` defines the algorithmic skeleton.
@@ -1037,3 +1037,4 @@ ULTRA does not attempt to make individual objects safe for arbitrary concurrent 
 [linear_population]: https://github.com/morinim/ultra/blob/main/src/kernel/linear_population.h
 [NVI]: terminology#nvi-non-virtual-interface-pattern
 [steady-state]: terminology#steady-state
+[TMP]: https://en.wikipedia.org/wiki/Template_method_pattern
