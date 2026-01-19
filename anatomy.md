@@ -764,6 +764,8 @@ sequenceDiagram
 
 # Evolution strategies
 
+<img align="middle" width="50%" src="img/evolution_strategy.png" alt="evolution_strategy → How to select, combine and replace individuals">
+
 ULTRA separates evolution orchestration from evolutionary behaviour. While the `evolution` class controls _when_ and _how_ often the population is evolved, evolution strategies define _how_ individuals are selected, combined and replaced.
 
 ```mermaid
@@ -795,7 +797,6 @@ classDiagram
   evolution_strategy <|-- alps_es
   evolution_strategy <|-- de_es
 ```
-
 
 ## Design principles
 
