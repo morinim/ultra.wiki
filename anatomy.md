@@ -878,7 +878,7 @@ This strategy is simple, efficient and suitable for many problems where populati
 
 ### ALPS strategy (`alps_es`)
 
-An implementation of **Age-Layered Population Structure (ALPS)**.
+An implementation of **Age-Layered Population Structure (ALPS)** by @ghornby
 
 Key characteristics:
 
@@ -886,6 +886,37 @@ Key characteristics:
 - individuals age as evolution progresses;
 - older individuals are gradually pushed into higher layers;
 - layers may be merged, resized or reset dynamically.
+
+```mermaid
+sequenceDiagram
+  participant Evolution
+  participant Strategy as alps_es
+  participant Population
+  participant Layer as Age layer
+  participant Selector
+  participant Recombiner
+  participant Replacer
+
+  Evolution->>Strategy: operations(population, layer, status)
+  Strategy-->>Evolution: evolutionary step (callable)
+
+  loop evolutionary steps
+    Evolution->>Selector: select parents (current + younger layers)
+    Selector-->>Evolution: parent set
+
+    Evolution->>Recombiner: recombine parents
+    Recombiner-->>Evolution: offspring
+
+    Evolution->>Replacer: replace in current layer
+    Replacer->>Population: insert offspring
+  end
+
+  Evolution->>Strategy: after_generation(population, summary)
+
+  Strategy->>Population: increment individual ages
+  Strategy->>Population: merge or shrink converged layers
+  Strategy->>Population: add new layer or move individuals up
+```
 
 ALPS improves diversity and helps prevent premature convergence, especially in long-running or difficult searches.
 
