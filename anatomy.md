@@ -644,6 +644,27 @@ The [`ultra::evolution`][evolution] class progressively evolves a population ove
 - **Stop conditions**. A combination of planned generations, external stop source and user interrupts.
 - **Callbacks**. User hooks for per-generation actions, such as logging or custom environment adjustments.
 
+```mermaid
+flowchart LR
+  Problem[problem]
+  Evaluator[Evaluator]
+  Evolution[evolution<E>]
+  Strategy[Evolution strategy<br/>ES<E>]
+  Population[layered_population]
+  Summary[summary]
+  Logger[search_log]
+  Callback[after_generation<br/>callback]
+
+  Problem --> Evolution
+  Evaluator --> Evolution
+  Evolution --> Population
+  Evolution --> Strategy
+  Strategy --> Population
+  Population --> Strategy
+  Evolution --> Summary
+  Evolution -. optional .-> Logger
+  Evolution -. optional .-> Callback
+```
 ## Class overview
 
 The `ultra::evolution` class acts as the orchestrator of a search process. It harmonises strategy, evaluation, concurrency, logging and external control, yielding a flexible and robust framework for evolutionary computation.
