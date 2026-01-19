@@ -318,7 +318,7 @@ By separating foundational concerns from representation details, ULTRA achieves 
 
 ## `gp::individual` and straight-line programs
 
-In the symbolic regression / GP (genetic programming) domain within Ultra, individuals are encoded as Straight Line Program ([SLP]) genomes, a linear, tabular representation of a program without loops or branches. Unlike traditional tree-based GP, where programs are expressed as hierarchical trees, an SLP consists of a sequence of instructions that compute values in terms of previously computed results, terminals and functions. This structure enables efficient reuse of intermediate computations and lends itself naturally to genetic operators defined over fixed-length linear genomes.
+In the symbolic regression / GP (genetic programming) domain within Ultra, individuals are encoded as Straight Line Program ([SLP][1]) genomes, a linear, tabular representation of a program without loops or branches. Unlike traditional tree-based GP, where programs are expressed as hierarchical trees, an SLP consists of a sequence of instructions that compute values in terms of previously computed results, terminals and functions. This structure enables efficient reuse of intermediate computations and lends itself naturally to genetic operators defined over fixed-length linear genomes.
 
 <img align="middle" width="50%" src="img/slp_individual.png" alt="gp::individual → Straight Line Program (SLP) representation">
 
@@ -987,6 +987,7 @@ When concurrent access to the same object is required (for example during migrat
 ULTRA does not attempt to make individual objects safe for arbitrary concurrent use. This approach avoids hidden performance costs.
 
 
+[1]: bibliography#1
 [3]: bibliography#3
 [9]: bibliography#9
 [de_individual]: https://github.com/morinim/ultra/blob/main/src/kernel/de/individual.h
@@ -1003,5 +1004,4 @@ ULTRA does not attempt to make individual objects safe for arbitrary concurrent 
 [layered_population]: https://github.com/morinim/ultra/blob/main/src/kernel/layered_population.h
 [linear_population]: https://github.com/morinim/ultra/blob/main/src/kernel/linear_population.h
 [NVI]: terminology#nvi-non-virtual-interface-pattern
-[SLP]: bibliography#1
 [steady-state]: terminology#steady-state
