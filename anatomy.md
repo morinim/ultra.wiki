@@ -781,7 +781,7 @@ The evolution strategy system is built around the following ideas:
 
 ## `evolution_strategy`
 
-`evolution_strategy` is a lightweight base class that defines the common structure shared by all strategies.
+[`evolution_strategy`][evolution_strategy] is a lightweight base class that defines the common structure shared by all strategies.
 
 At this level, a strategy may:
 
