@@ -790,6 +790,20 @@ flowchart LR
 ULTRA separates evolution orchestration from evolutionary behaviour. While the `evolution` class controls _when_ and _how_ often the population is evolved, evolution strategies define _how_ individuals are selected, combined and replaced.
 
 ```mermaid
+flowchart LR
+  Evolution[evolution]
+  Strategy[evolution_strategy]
+
+  EvolutionTasks["generation control, concurrency, stopping, logging"]
+  StrategyTasks["selection, recombination, replacement, ageing, stagnation handling"]
+
+  Evolution --> EvolutionTasks
+  Strategy --> StrategyTasks
+```
+
+This separation allows different evolutionary algorithms to be expressed as _compile-time strategies_ **without introducing runtime polymorphism or virtual dispatch**.
+
+```mermaid
 classDiagram
   class evolution
   class evolution_strategy
@@ -805,7 +819,6 @@ classDiagram
   evolution_strategy <|-- de_es
 ```
 
-This separation allows different evolutionary algorithms to be expressed as _compile-time strategies_ **without introducing runtime polymorphism or virtual dispatch**.
 
 ## Design principles
 
