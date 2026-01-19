@@ -781,7 +781,7 @@ The evolution strategy system is built around the following ideas:
 
 ## `evolution_strategy`
 
-[`evolution_strategy`][evolution_strategy] is a lightweight base class that defines the common structure shared by all strategies.
+[`evolution_strategy`][evolutionary_strategy] is a lightweight base class that defines the common structure shared by all strategies.
 
 At this level, a strategy may:
 
@@ -908,12 +908,12 @@ ULTRA does not attempt to make individual objects safe for arbitrary concurrent 
 [de_individual]: https://github.com/morinim/ultra/blob/main/src/kernel/de/individual.h
 [default_population]: img/default_population.svg
 [evaluator_proxy]: https://github.com/morinim/ultra/blob/main/src/kernel/evaluator_proxy.h
+[evolution]: https://github.com/morinim/ultra/blob/main/src/kernel/evolution.h
 [evolutionary_strategy]: https://github.com/morinim/ultra/blob/main/src/kernel/evolution_strategy.h
 [ga_individual]: https://github.com/morinim/ultra/blob/main/src/kernel/ga/individual.h
 [gp_individual]: https://github.com/morinim/ultra/blob/main/src/kernel/gp/individual.h
 [hga]: terminology#heterogeneous-genetic-algorithm-hga
 [hga_individual]: https://github.com/morinim/ultra/blob/main/src/kernel/hga/individual.h
-[evolution]: https://github.com/morinim/ultra/blob/main/src/kernel/evolution.h
 [individual]: https://github.com/morinim/ultra/blob/main/src/kernel/individual.h
 [layer_trivial_geography]: img/trivial_geography_scheme.svg
 [layered_population]: https://github.com/morinim/ultra/blob/main/src/kernel/layered_population.h
