@@ -208,7 +208,7 @@ graph TD
     
   EvalOff --> Replace[Identify & replace member with new offspring]
     
-  Replace --> Check{Termination criteria met?}
+  Replace --> Check{Termination?}
     
   Check -- No --> Select
   Check -- Yes --> End([End & return best solution])
