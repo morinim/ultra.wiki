@@ -764,6 +764,29 @@ sequenceDiagram
 
 # Evolution strategies
 
+```mermaid
+flowchart LR
+  Evolution[evolution]
+  Strategy[evolution_strategy]
+
+  Std[std_es]
+  Alps[alps_es]
+  De[de_es]
+
+  Population[layered_population]
+  Evaluator[evaluator]
+  Summary[summary]
+
+  Evolution --> Strategy
+  Evolution --> Population
+  Evolution --> Evaluator
+  Evolution --> Summary
+
+  Std --> Strategy
+  Alps --> Strategy
+  De --> Strategy
+```
+
 ULTRA separates evolution orchestration from evolutionary behaviour. While the `evolution` class controls _when_ and _how_ often the population is evolved, evolution strategies define _how_ individuals are selected, combined and replaced.
 
 ```mermaid
@@ -855,6 +878,25 @@ This approach is particularly effective for continuous or real-valued optimisati
 ## Strategy operations
 
 Each strategy provides an `operations()` function that returns a callable object encapsulating a single evolutionary step.
+
+```mermaid
+flowchart TD
+  Start[Start evolution]
+  Init["init(population)"]
+  Loop[Generation loop]
+  Ops["operations()"]
+  After["after_generation()"]
+  Stop{Stop condition?}
+  End[End evolution]
+
+  Start --> Init
+  Init --> Loop
+  Loop --> Ops
+  Ops --> After
+  After --> Stop
+  Stop -- no --> Loop
+  Stop -- yes --> End
+```
 
 This callable:
 
