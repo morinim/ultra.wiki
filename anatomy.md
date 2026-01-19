@@ -709,6 +709,22 @@ Progress reporting adjusts behaviour based on the current logging level, ranging
 
 4. On exit, record elapsed time and return the summary.
 
+```mermaid
+stateDiagram-v2
+    [*] --> Initialisation
+    Initialisation --> StrategyInit : strategy.init(population)
+    StrategyInit --> GenerationLoop
+
+    GenerationLoop --> Shake : optional shake_function
+    Shake --> ParallelEvolution
+    ParallelEvolution --> Monitoring
+    Monitoring --> StopCheck
+    StopCheck --> GenerationLoop : continue
+    StopCheck --> Finalisation : stop condition met
+
+    Finalisation --> [*]
+```
+
 
 # Thread safety
 
