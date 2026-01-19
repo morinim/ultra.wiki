@@ -642,6 +642,21 @@ The [`ultra::evolution`][evolution] class progressively evolves a population ove
 - [**Evaluator**](#evaluators-and-evaluator_proxy). A user-supplied object that defines how individuals are assessed and compared;
 - **Evolution strategy**. A template parameter controlling how new offspring are produced (`ES<E>`).
 - **Stop conditions**. A combination of planned generations, external stop source and user interrupts.
+    ```mermaid
+    flowchart TD
+      Check[Check stop condition]
+      Planned[Planned generations reached]
+      User[User stop request]
+      External[External stop_source]
+
+      Check --> Planned
+      Check --> User
+      Check --> External
+
+      Planned --> Stop[Request stop]
+      User --> Stop
+      External --> Stop
+      ```
 - **Callbacks**. User hooks for per-generation actions, such as logging or custom environment adjustments.
 
 ```mermaid
@@ -716,13 +731,11 @@ stateDiagram-v2
 1. An evolution strategy instance (`ES<E>`) is created.
 2. Strategy-specific initialisation (`init`) is called on the population.
 3. At each generation:
-
    - optionally apply the `shake` function;
    - launch parallel tasks to evolve subpopulations;
    - monitor completion and handle termination requests;
    - update the best-so-far summary and log if required;
    - invoke strategy-specific and user-provided callbacks.
-
 4. On exit, record elapsed time and return the summary.
 
 ```mermaid
