@@ -766,6 +766,22 @@ sequenceDiagram
 
 ULTRA separates evolution orchestration from evolutionary behaviour. While the `evolution` class controls _when_ and _how_ often the population is evolved, evolution strategies define _how_ individuals are selected, combined and replaced.
 
+```mermaid
+classDiagram
+  class evolution
+  class evolution_strategy
+
+  class std_es
+  class alps_es
+  class de_es
+
+  evolution --> evolution_strategy : uses
+
+  evolution_strategy <|-- std_es
+  evolution_strategy <|-- alps_es
+  evolution_strategy <|-- de_es
+```
+
 This separation allows different evolutionary algorithms to be expressed as _compile-time strategies_ **without introducing runtime polymorphism or virtual dispatch**.
 
 ## Design principles
@@ -919,5 +935,5 @@ ULTRA does not attempt to make individual objects safe for arbitrary concurrent 
 [layered_population]: https://github.com/morinim/ultra/blob/main/src/kernel/layered_population.h
 [linear_population]: https://github.com/morinim/ultra/blob/main/src/kernel/linear_population.h
 [NVI]: terminology#nvi-non-virtual-interface-pattern
-[SLP]: bibliography#straight-line-programs-a-new-linear-genetic-programming-approach
+[SLP]: bibliography#1
 [steady-state]: terminology#steady-state
