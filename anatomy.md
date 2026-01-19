@@ -648,7 +648,7 @@ The [`ultra::evolution`][evolution] class progressively evolves a population ove
 flowchart LR
   Problem[problem]
   Evaluator[Evaluator]
-  Evolution[evolution<E>]
+  Evolution[evolution]
   Strategy[Evolution strategy]
   Population[layered_population]
   Summary[summary]
