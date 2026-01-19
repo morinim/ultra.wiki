@@ -764,29 +764,6 @@ sequenceDiagram
 
 # Evolution strategies
 
-```mermaid
-flowchart LR
-  Evolution[evolution]
-  Strategy[evolution_strategy]
-
-  Std[std_es]
-  Alps[alps_es]
-  De[de_es]
-
-  Population[layered_population]
-  Evaluator[evaluator]
-  Summary[summary]
-
-  Evolution --> Strategy
-  Evolution --> Population
-  Evolution --> Evaluator
-  Evolution --> Summary
-
-  Std --> Strategy
-  Alps --> Strategy
-  De --> Strategy
-```
-
 ULTRA separates evolution orchestration from evolutionary behaviour. While the `evolution` class controls _when_ and _how_ often the population is evolved, evolution strategies define _how_ individuals are selected, combined and replaced.
 
 ```mermaid
@@ -865,6 +842,29 @@ Concrete strategies can extend or refine this behaviour.
 ## Concrete strategies
 
 ULTRA provides several ready-to-use evolution strategies, each implemented as a class derived from evolution_strategy.
+
+```mermaid
+flowchart LR
+  Evolution[evolution]
+  Strategy[evolution_strategy]
+
+  Std[std_es]
+  Alps[alps_es]
+  De[de_es]
+
+  Population[layered_population]
+  Evaluator[evaluator]
+  Summary[summary]
+
+  Evolution --> Strategy
+  Evolution --> Population
+  Evolution --> Evaluator
+  Evolution --> Summary
+
+  Std --> Strategy
+  Alps --> Strategy
+  De --> Strategy
+```
 
 ### Standard strategy (`std_es`)
 
