@@ -636,29 +636,6 @@ The **evolution** component is ULTRA's core engine for evolutionary search. It e
 
 The [`ultra::evolution`][evolution] class progressively evolves a population over a series of generations, guided by an **evolution strategy**. At each generation, new individuals are generated and evaluated, stronger individuals are retained and optional hooks allow external control or observation of the process.
 
-**Key concepts**
-
-- [**Population**](#population). A layered structure of individuals maintained by `layered_population`;
-- [**Evaluator**](#evaluators-and-evaluator_proxy). A user-supplied object that defines how individuals are assessed and compared;
-- **Evolution strategy**. A template parameter controlling how new offspring are produced (`ES<E>`).
-- **Stop conditions**. A combination of planned generations, external stop source and user interrupts.
-    ```mermaid
-    flowchart TD
-      Check[Check stop condition]
-      Planned[Planned generations reached]
-      User[User stop request]
-      External[External stop_source]
-
-      Check --> Planned
-      Check --> User
-      Check --> External
-
-      Planned --> Stop[Request stop]
-      User --> Stop
-      External --> Stop
-      ```
-- **Callbacks**. User hooks for per-generation actions, such as logging or custom environment adjustments.
-
 ```mermaid
 flowchart LR
   Problem[problem]
@@ -680,6 +657,32 @@ flowchart LR
   Evolution -. optional .-> Logger
   Evolution -. optional .-> Callback
 ```
+
+**Key concepts**
+
+- [**Population**](#population). A layered structure of individuals maintained by `layered_population`;
+- [**Evaluator**](#evaluators-and-evaluator_proxy). A user-supplied object that defines how individuals are assessed and compared;
+- **Evolution strategy**. A template parameter controlling how new offspring are produced (`ES<E>`).
+- **Stop conditions**. A combination of planned generations, external stop source and user interrupts.
+- **Callbacks**. User hooks for per-generation actions, such as logging or custom environment adjustments.
+
+```mermaid
+flowchart TD
+  Check[Check stop condition]
+  Planned[Planned generations reached]
+  User[User stop request]
+  External[External stop_source]
+
+  Check --> Planned
+  Check --> User
+  Check --> External
+
+  Planned --> Stop[Request stop]
+  User --> Stop
+  External --> Stop
+```
+
+
 ## Class overview
 
 The `ultra::evolution` class acts as the orchestrator of a search process. It harmonises strategy, evaluation, concurrency, logging and external control, yielding a flexible and robust framework for evolutionary computation.
