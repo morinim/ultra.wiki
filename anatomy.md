@@ -631,6 +631,20 @@ In Ultra many of the fitness functions (see class `src::evaluator` and its speci
 Often, excluding the simplest cases, fitness alone is not enough to understand goodness and flaws of the candidate solution.
 
 
+# Evolution
+The **evolution** component is ULTRA's core engine for evolutionary search. It encapsulates the process of iteratively refining a population of candidate solutions according to an evaluation strategy, stopping criteria and optional callbacks or logging.
+
+The [`ultra::evolution`][evolution] class progressively evolves a population over a series of generations, guided by an **evolution strategy**. At each generation, new individuals are generated and evaluated, stronger individuals are retained and optional hooks allow external control or observation of the process.
+
+**Key concepts**
+
+- [**Population**](#population). A layered structure of individuals maintained by `layered_population`;
+- [**Evaluator**](#evaluators-and-evaluator_proxy). A user-supplied object that defines how individuals are assessed and compared;
+- **Evolution strategy**. A template parameter controlling how new offspring are produced (`ES<E>`).
+- **Stop conditions**. A combination of planned generations, external stop source and user interrupts.
+- **Callbacks**. User hooks for per-generation actions, such as logging or custom environment adjustments.
+
+
 # Thread safety
 
 ULTRA is designed around value semantics and explicit ownership.
@@ -686,6 +700,7 @@ ULTRA does not attempt to make individual objects safe for arbitrary concurrent 
 [gp_individual]: https://github.com/morinim/ultra/blob/main/src/kernel/gp/individual.h
 [hga]: terminology#heterogeneous-genetic-algorithm-hga
 [hga_individual]: https://github.com/morinim/ultra/blob/main/src/kernel/hga/individual.h
+[evolution]: https://github.com/morinim/ultra/blob/main/src/kernel/evolution.h
 [individual]: https://github.com/morinim/ultra/blob/main/src/kernel/individual.h
 [layer_trivial_geography]: img/trivial_geography_scheme.svg
 [layered_population]: https://github.com/morinim/ultra/blob/main/src/kernel/layered_population.h
