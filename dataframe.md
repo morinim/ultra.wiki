@@ -118,9 +118,8 @@ For example:
 ```c++
 dataframe d;
 
-d.set_schema({{"A", d_string},
-              {"B", d_double}, {"C", d_double}, {"D", d_string}});
-
+d.set_schema({{"A", ultra::d_string}, {"B", ultra::d_double},
+              {"C", ultra::d_double}, {"D", ultra::d_string}});
 
 d.push_back({"a0", {0.0,   0, "d0"}});
 d.push_back({"a1", {0.1,   1, "d1"}});
