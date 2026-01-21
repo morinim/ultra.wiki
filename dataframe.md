@@ -106,6 +106,30 @@ std::cout << "Name of the first column: " << d.columns[0].name()
 std::cout << "\nThere are " << d.columns.size() << " columns\n";
 ```
 
+## Manual setup
+
+If you need to build the `dataframe` one piece at time, you have to:
+
+- set up the general schema;
+- insert the data.
+
+For example:
+
+```c++
+dataframe d;
+
+d.set_schema({{"A", d_string},
+              {"B", d_double}, {"C", d_double}, {"D", d_string}});
+
+
+d.push_back({"a0", {0.0,   0, "d0"}});
+d.push_back({"a1", {0.1,   1, "d1"}});
+d.push_back({"a2", {0.2,   2, "d2"}});
+```
+
+produces the same `dataframe` as before.
+
+
 ## References
 
 - [CSV dataset format][csv_dataset]
