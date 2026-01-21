@@ -1,5 +1,3 @@
-![ultra::dataframe][img/dataframe.png]
-
 <img align="left" width="400" src="img/dataframe.png" alt="" />
 
 *Structurally*, the [`ultra::dataframe`][dataframe_h] is a 2D data structure designed to hold columns of various types, similar to a SQL table or a spreadsheet.
