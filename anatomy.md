@@ -473,6 +473,47 @@ The interpreter resolves each category appropriately, ensuring that values, refe
 
 ## Design rationale
 
+```mermaid
+sequenceDiagram
+    participant User
+    participant Interpreter
+    participant Gene
+    participant Function
+    participant Cache
+
+    User->>Interpreter: run(locus)
+    Interpreter->>Cache: invalidate all entries
+    Interpreter->>Interpreter: set IP = locus
+    Interpreter->>Gene: current_gene()
+    Gene->>Function: eval(params)
+
+    loop for each argument requested
+        Function->>Interpreter: fetch_arg(i)
+
+        alt argument is address
+            Interpreter->>Cache: lookup(locus_of_argument)
+            alt cached value exists
+                Cache-->>Interpreter: value
+            else not cached
+                Interpreter->>Interpreter: fetch_opaque_arg(i)
+                Interpreter->>Interpreter: save IP
+                Interpreter->>Interpreter: IP = target locus
+                Interpreter->>Gene: current_gene()
+                Gene->>Function: eval(params)
+                Function-->>Interpreter: value
+                Interpreter->>Interpreter: restore IP
+                Interpreter->>Cache: store value
+            end
+        else argument is immediate / nullary / variable
+            Interpreter->>Interpreter: fetch_opaque_arg(i)
+        end
+
+        Interpreter-->>Function: argument value
+    end
+
+    Function-->>Interpreter: result value
+    Interpreter-->>User: result value
+```
 This execution model deliberately separates:
 
 - program structure (genes and their connections);
