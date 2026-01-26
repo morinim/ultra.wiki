@@ -1174,7 +1174,7 @@ The current design optimises for fast single-threaded evaluation, with paralleli
 [hga]: terminology#heterogeneous-genetic-algorithm-hga
 [hga_individual]: https://github.com/morinim/ultra/blob/main/src/kernel/hga/individual.h
 [individual]: https://github.com/morinim/ultra/blob/main/src/kernel/individual.h
-[interpreter]: https://github.com/morinim/ultra/blob/main/src/kernel/interpreter.h
+[interpreter]: https://github.com/morinim/ultra/blob/main/src/kernel/gp/interpreter.h
 [layer_trivial_geography]: img/trivial_geography_scheme.svg
 [layered_population]: https://github.com/morinim/ultra/blob/main/src/kernel/layered_population.h
 [linear_population]: https://github.com/morinim/ultra/blob/main/src/kernel/linear_population.h
