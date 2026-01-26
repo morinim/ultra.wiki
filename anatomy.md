@@ -401,6 +401,89 @@ This representation blends the compactness and simplicity of linear genomes with
 
 
 
+# Interpreter and execution model
+
+## Role of the interpreter
+
+The interpreter is the component responsible for _executing_ a GP individual. It provides the runtime environment in which genes (functions) are evaluated and supplies their arguments on demand.
+
+Conceptually, the interpreter plays the same role as an execution engine in a programming language: it traverses the program structure, evaluates expressions and produces a final value.
+
+In ULTRA, execution is structural rather than linear: genes reference one another through addresses, forming a directed acyclic graph (or, more generally, a graph with controlled sharing). The interpreter resolves these references dynamically during evaluation.
+
+## Execution entry point
+
+Execution always starts from a locus, which identifies both:
+
+- the index of the gene to evaluate;
+- the category (domain) in which the evaluation takes place.
+
+Calling `interpreter::run()` initialises the execution state, resets any cached values, sets the instruction pointer to the chosen locus and evaluates the corresponding gene.
+
+This design allows:
+
+- full evaluation of an individual;
+- partial evaluation of sub-programs;
+- reuse of the same interpreter logic for different entry points.
+
+## Instruction pointer and recursive evaluation
+
+The interpreter maintains an **instruction pointer** (IP) identifying the gene currently being evaluated.
+
+When a gene requires the value of one of its arguments:
+
+- if the argument is an _address_, the interpreter temporarily moves the instruction pointer to the referenced locus and evaluates that gene;
+- once evaluation completes, the instruction pointer is restored automatically.
+
+This mechanism enables recursive descent through the program structure without requiring an explicit call stack in the gene representation.
+
+## Lazy argument evaluation
+
+Arguments are evaluated lazily. A function only evaluates the arguments it actually needs and only when requested. This is exposed through the `function::params` interface, which the interpreter implements.
+
+From the point of view of a function:
+
+- arguments behave like values;
+- are computed only on demand;
+- may trigger recursive evaluation of other genes.
+
+This allows efficient handling of conditional logic, short-circuit operators and other constructs where not all arguments are always required.
+
+## Referential transparency and caching
+
+When referential transparency is assumed, the interpreter memoises the result of evaluating a gene at a given locus.
+
+If the same sub-expression is required multiple times during execution, its value is computed once and reused. This significantly reduces redundant work in programs with shared sub-structures. Caching is applied only when arguments are accessed through `fetch_arg`. When side effects are possible or recomputation is required, `fetch_opaque_arg` bypasses the cache and forces re-evaluation.
+
+This dual mechanism allows ULTRA to support both:
+
+- pure functional evaluation;
+- controlled side-effectful behaviour (e.g. agent simulations).
+
+## Argument categories
+
+During evaluation, an argument may represent:
+
+- an immediate value (integer, double, string, vector...);
+- an address of another gene;
+- a nullary symbol;
+- a variable bound to the current execution context.
+
+The interpreter resolves each category appropriately, ensuring that values, references and executable symbols are handled uniformly from the function's perspective.
+
+## Design rationale
+
+This execution model deliberately separates:
+
+- program structure (genes and their connections);
+- execution state (instruction pointer, cache);
+- evaluation semantics (functions and their arguments).
+
+As a result GP individuals remain lightweight and immutable, execution behaviour is centralised and explicit, optimisation strategies (such as memoisation) are localised to the interpreter.
+
+This separation is key to ULTRA's flexibility: alternative interpreters, evaluation strategies or execution policies can be introduced without changing the program representation.
+
+
 # Evaluators and `evaluator_proxy`
 
 In ULTRA, an evaluator is the component responsible for assigning a fitness value to an individual. Conceptually, it represents the problem-specific objective function of an evolutionary run.
