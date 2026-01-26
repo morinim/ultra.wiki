@@ -405,7 +405,7 @@ This representation blends the compactness and simplicity of linear genomes with
 
 ## Role of the interpreter
 
-The interpreter is the component responsible for _executing_ a GP individual. It provides the runtime environment in which genes (functions) are evaluated and supplies their arguments on demand.
+The interpreter (generic [`ultra::interpreter`][interpreter], specialised `ultra::src::interpreter`) is the component responsible for _executing_ a GP individual. It provides the runtime environment in which genes (functions) are evaluated and supplies their arguments on demand.
 
 Conceptually, the interpreter plays the same role as an execution engine in a programming language: it traverses the program structure, evaluates expressions and produces a final value.
 
@@ -1144,7 +1144,7 @@ ULTRA does not attempt to make individual objects safe for arbitrary concurrent 
 
 ## Interpreter
 
-An interpreter instance is not thread-safe. It maintains mutable execution state (instruction pointer and evaluation cache) and must not be accessed concurrently from multiple threads. Parallel execution must be achieved by using one interpreter instance per thread.
+An `ultra::interpreter` (or `ultra::src::interpreter`) instance is not thread-safe. It maintains mutable execution state (instruction pointer and evaluation cache) and must not be accessed concurrently from multiple threads. Parallel execution must be achieved by using one interpreter instance per thread.
 
 The lack of thread safety is by design, not a flaw. Making the interpreter thread-safe would require:
 
@@ -1174,6 +1174,7 @@ The current design optimises for fast single-threaded evaluation, with paralleli
 [hga]: terminology#heterogeneous-genetic-algorithm-hga
 [hga_individual]: https://github.com/morinim/ultra/blob/main/src/kernel/hga/individual.h
 [individual]: https://github.com/morinim/ultra/blob/main/src/kernel/individual.h
+[interpreter]: https://github.com/morinim/ultra/blob/main/src/kernel/interpreter.h
 [layer_trivial_geography]: img/trivial_geography_scheme.svg
 [layered_population]: https://github.com/morinim/ultra/blob/main/src/kernel/layered_population.h
 [linear_population]: https://github.com/morinim/ultra/blob/main/src/kernel/linear_population.h
