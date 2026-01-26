@@ -1142,6 +1142,24 @@ When concurrent access to the same object is required (for example during migrat
 
 ULTRA does not attempt to make individual objects safe for arbitrary concurrent use. This approach avoids hidden performance costs.
 
+## Interpreter
+
+An interpreter instance is not thread-safe. It maintains mutable execution state (instruction pointer and evaluation cache) and must not be accessed concurrently from multiple threads. Parallel execution must be achieved by using one interpreter instance per thread.
+
+The lack of thread safety is by design, not a flaw. Making the interpreter thread-safe would require:
+
+- locking around cache access;
+- locking or thread-local IP;
+- copy-on-write semantics;
+
+all of these would:
+
+- add overhead to a hot execution path;
+- complicate the execution model;
+- likely reduce performance for the common case.
+
+The current design optimises for fast single-threaded evaluation, with parallelism achieved by replication.
+
 
 [1]: bibliography#1
 [3]: bibliography#3
