@@ -7,7 +7,7 @@ Coding style is important. A clean, consistent style leads to code that is more 
 We try to follow the [C++ Core Guidelines][core_guidelines]. In addition, please consider the following preferences:
 
 * **indent style**: we prefer the [Allman style](https://en.wikipedia.org/wiki/Indent_style#Allman_style) (aka ANSI-style or BSD style)
-    * two spaces indentation (if you don't want to overwork your thumbs hitting the space bar, by all means use the tab key, but please, set your editor to replace tabs with spaces)
+    * two spaces indentation (if you don't want to overwork your thumbs hitting the space bar, by all means use the tab key, but please, set your editor to replace tabs with spaces);
     * contrary to the overall consensus, braces are omitted for **simple** one-statement blocks, making the code more succinct and visually appealing.
 
 * **raw pointers**: every object passed as a raw pointer is assumed to be owned by the caller, so that its lifetime is handled by the caller. Viewed another way: ownership transferring APIs are relatively rare compared to pointer-passing APIs, so the default is "no ownership transfer".
@@ -19,14 +19,31 @@ We try to follow the [C++ Core Guidelines][core_guidelines]. In addition, please
     I'm not sure if I'm alone here, but I find it surprisingly rare that I need signed integers when developing applications. Almost all of the time what I need is either an (unsigned) natural number (a positive size, usually), or a signed floating-point number. Exceptions are things like currency, but those are very rare; to me, unsigned integers are the norm and signed integers are the exception!
 
 * **naming**
-    * **type names** are all lowercase, with underscores between words
-    * **function names** are all lowercase, with underscores between words
+    * **type names** are all lowercase, with underscores between words;
+    * **function names** are all lowercase, with underscores between words.
 
-* **const** goes [before the type](https://www.stroustrup.com/bs_faq2.html#constplacement)
+* **const** goes [before the type](https://www.stroustrup.com/bs_faq2.html#constplacement).
 
-* **typedef**: we prefer the new `using` keyword for type alias since it's a superset of `typedef` and, being much more similar to regular variable assignment, it improves readability
+* **typedef**: we prefer the new `using` keyword for type alias since it's a superset of `typedef` and, being much more similar to regular variable assignment, it improves readability.
 
 * **parameter names in function declaration**: don't use any name in the declaration, unless it adds info, as you don't need to.
+
+* **initialisation style**: prefer direct initialisation or brace initialisation:
+
+    ```c++
+    const int val(0);
+    const std::vector<int> vec{1, 2, 3, 4};
+    const double d(3.14);
+    ```
+
+    copy initialisation is also allowed:
+
+    ```c++
+    const int val = 0;
+    const double d = 0;
+    ```
+
+    be consistent with the surrounding code; avoid unnecessary reformatting.
 
 Also, please consider that *there are situations in which we prefer public data members*. Widespread opinion is that public data members are evil, because if you have to change the way the data is stored in your class you have to break the code accessing it.
 On the other hand code that uses:
