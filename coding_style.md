@@ -263,6 +263,13 @@ int func(int arg0, int arg1, int *param)
 
 ---
 
+#Language
+
+Comments and documentation use British English.
+Spelling-only changes (British ↔ American) are discouraged unless correcting an actual mistake.
+
+---
+
 # General recommendations
 
 *Before all use common sense and BE CONSISTENT*.
