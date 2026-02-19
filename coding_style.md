@@ -1,16 +1,16 @@
 # Introduction
-Coding style is important. A clean, consistent style leads to code that is more readable and maintainable. We strive to write elegant code that will not only perform its desired function today, but will also live on, to be re-used and improved by other developers for many years to come.
+Coding style is important. A clean, consistent style leads to code that is more readable and maintainable. We strive to write elegant code that will not only perform its desired function today, but will also live on, to be reused and improved by other developers for many years to come.
 
 ---
 
 # C++
 We try to follow the [C++ Core Guidelines][core_guidelines]. In addition, please consider the following preferences:
 
-* **indent style**: we prefer the [Allman style](http://en.wikipedia.org/wiki/Indent_style#Allman_style) ([aka](http://acronyms.thefreedictionary.com/aka) ANSI-style or BSD style)
-    * two spaces indentation (if you don't want to over-work your thumbs hitting the space bar, by all means use the tab key, but please, set your editor to replace tabs with spaces)
+* **indent style**: we prefer the [Allman style](http://en.wikipedia.org/wiki/Indent_style#Allman_style) (aka [ANSI-style or BSD style](http://acronyms.thefreedictionary.com/aka))
+    * two spaces indentation (if you don't want to overwork your thumbs hitting the space bar, by all means use the tab key, but please, set your editor to replace tabs with spaces)
     * contrary to the overall consensus, braces are omitted for **simple** one-statement blocks, making the code more succinct and visually appealing.
 
-* **raw pointers**: every object passed as a raw pointer is assumed to be owned by the caller, so that its lifetime is handled by the caller. Viewed another way: ownership transferring APIs are relatively rare compared to pointer-passing APIs, so the default is "no ownership transfer"
+* **raw pointers**: every object passed as a raw pointer is assumed to be owned by the caller, so that its lifetime is handled by the caller. Viewed another way: ownership transferring APIs are relatively rare compared to pointer-passing APIs, so the default is "no ownership transfer".
 
 * **unsigned**: C++ standard libraries use `unsigned` and so we use `unsigned` (see also Andrew Koenig's "The Case Against int", Dr Dobb's Feb/Mar 2012).
 
@@ -204,13 +204,13 @@ int A::do_stuff(B &b, int v)
 
 ## Doxygen comments
 
-* Prefer comment blocks starting with an additional slash (`///`). A `/** ... */` comment block doesn't nest, which is quite annoying when for testing purpose you wish to comment out a whole block of code (it isn't a issue for boilerplate).
-* Use [Markdown-formatted comment block](https://www.doxygen.nl/manual/markdown.html).
+* Prefer comment blocks starting with an additional slash (`///`). A `/** ... */` comment block doesn't nest, which is quite annoying when for testing purpose you wish to comment out a whole block of code (it isn't an issue for boilerplate).
+* Use [Markdown-formatted comment blocks](https://www.doxygen.nl/manual/markdown.html).
 * The first sentence of each comment should be a summary sentence, containing a concise but complete description of the item (member, class, interface or package description).
 * Use 3rd person (descriptive: "gets the label") not 2nd person (prescriptive / imperative: "get the label").
 * Avoid `\author`, `\date` and `\version` tag (they're handled by the revision control system).
-* The description of a parameter (`\param`) begins with a lowercase letter and do not end with a period.
-* Some operations on a class, particularly arithmetic operators, must be implemented as standalone functions even though they are conceptually part of the class. These functions should have the` \related` tag, followed by the name of the appropriate class.
+* The description of a parameter (`\param`) begins with a lowercase letter and does not end with a period.
+* Some operations on a class, particularly arithmetic operators, must be implemented as standalone functions even though they are conceptually part of the class. These functions should have the `\related` tag, followed by the name of the appropriate class.
 
 ```C++
 ///
