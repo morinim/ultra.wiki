@@ -2,7 +2,7 @@
 
 This page details the rules that need to be followed when contributing code or documentation to the project.
 
-The first requirement is that either you and/or your employer needs to sign the individual or corporate [contributor license agreement](cla). Which one is needed depends on your particular case.
+Either you or your employer must sign the individual or corporate [Contributor License Agreement](cla), as appropriate.
 
 # Workflow
 
@@ -62,6 +62,8 @@ For further details you can read [Github forking](https://gist.github.com/Chaser
 
     to put commit template for this project only (used every time you do `git commit`).
 
+- **Use the imperative** mood in the summary line (e.g. "fix race condition", not "fixed race condition").
+
 * **Do not mix formatting changes with code changes**. Some diff tools are sensitive to whitespaces, which makes it difficult to compare files that are formatted differently. For example, every line might be highlighted as changed/new, even though the code is identical. Make two separate commits, one to change the code formatting (i.e. how the code looks) and another to make changes to the code.
 
     When you commit formatting changes add the prefix **style** to the commit message:
@@ -75,6 +77,18 @@ For further details you can read [Github forking](https://gist.github.com/Chaser
     As a remainder you can compare two revisions and ignore whitespaces with the `-w` switch.
 
 * **Give the issue number** preceded by a number/pound/hash sign (#) if the change you are committing relates to an issue. This convention is interpreted by the commit log to provide a link back to the issue (and [much more](https://help.github.com/articles/closing-issues-via-commit-messages/)).
+
+---
+
+# Tool-assisted contributions
+
+The use of AI or other code-generation tools is permitted. Contributors remain fully responsible for the correctness, security, style, and licensing of their submissions:
+
+- do not submit code with unclear provenance or incompatible licensing;
+- ensure the code compiles and tests pass;
+- add tests for new behaviour when appropriate;
+- keep diffs small and reviewable; avoid tool-generated formatting churn.
+- if a change is substantially tool-generated, note it in the pull request description.
 
 ---
 
