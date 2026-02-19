@@ -6,7 +6,7 @@ Coding style is important. A clean, consistent style leads to code that is more 
 # C++
 We try to follow the [C++ Core Guidelines][core_guidelines]. In addition, please consider the following preferences:
 
-* **indent style**: we prefer the [Allman style](http://en.wikipedia.org/wiki/Indent_style#Allman_style) (aka [ANSI-style or BSD style](http://acronyms.thefreedictionary.com/aka))
+* **indent style**: we prefer the [Allman style](https://en.wikipedia.org/wiki/Indent_style#Allman_style) (aka ANSI-style or BSD style)
     * two spaces indentation (if you don't want to overwork your thumbs hitting the space bar, by all means use the tab key, but please, set your editor to replace tabs with spaces)
     * contrary to the overall consensus, braces are omitted for **simple** one-statement blocks, making the code more succinct and visually appealing.
 
