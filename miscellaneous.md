@@ -4,11 +4,11 @@
 
 ### Create a branch from unstaged/uncommitted changes on main
 
-> Context: I'm working on master adding a simple feature. After a few minutes I realize it was not so simple and it should have been better to work into a new branch.
+> Context: I'm working on `main` adding a simple feature. After a few minutes I realize it was not so simple and it should have been better to work into a new branch.
 >
-> This always happens to me and I have no idea how to switch to another branch and take all these uncommited changes with me leaving the master branch clean.
+> This always happens to me and I have no idea how to switch to another branch and take all these uncommitted changes with me leaving the `main` branch clean.
 
-See [this question on Stackoverflow][so1] (if the changes are already staged you have to unstage them via `git restore --staged filename` or `git restore --staged .` for all files at once).
+See [this question on Stackoverflow][so1] (if the changes are staged, unstage them first using: `git restore --staged filename` or `git restore --staged .` for all files at once).
 
 The usual sequence is:
 
@@ -134,7 +134,7 @@ C-x C-s
 ### Code completion via Irony-Server
 
 - To generate the required `compile_commands.json` file use `$ cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -B build/ src/`
-- After CLang / Irony-package upgrades re-run `M-x irony-install-server RET`
+- After Clang / Irony-package upgrades re-run `M-x irony-install-server RET`
 - Insights: [C/C++ Completion in Emacs][c_completion_emacs] and [Github emacs_cpp_completion][emacs_cpp_completion]
 
 ## Other areas
