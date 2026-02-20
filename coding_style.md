@@ -28,22 +28,30 @@ We try to follow the [C++ Core Guidelines][core_guidelines]. In addition, please
 
 * **parameter names in function declaration**: don't use any name in the declaration, unless it adds info, as you don't need to.
 
-* **initialisation style**: prefer direct initialisation or brace initialisation:
+* **initialisation style**: prefer direct initialisation or brace initialisation. Copy initialisation (`=`) is also allowed for simple scalar types. Be consistent with the surrounding code and avoid unnecessary reformatting.
+
+    Examples:
 
     ```c++
     const int val(0);
     const std::vector<int> vec{1, 2, 3, 4};
     const double d(3.14);
+
+    const int x = 0;   // allowed
     ```
 
-    copy initialisation is also allowed:
+    Provide default values for class data members using in-class initialisers with brace initialisation.
+
+    Examples:
 
     ```c++
-    const int val = 0;
-    const double d = 0;
+    class foo
+    {
+    private:
+      int a {1};
+      double b {2.0};
+    };
     ```
-
-    be consistent with the surrounding code; avoid unnecessary reformatting.
 
 Also, please consider that *there are situations in which we prefer public data members*. Widespread opinion is that public data members are evil, because if you have to change the way the data is stored in your class you have to break the code accessing it.
 On the other hand code that uses:
