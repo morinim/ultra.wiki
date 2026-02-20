@@ -28,7 +28,7 @@ We try to follow the [C++ Core Guidelines][core_guidelines]. In addition, please
 
 * **parameter names in function declaration**: don't use any name in the declaration, unless it adds info, as you don't need to.
 
-* **initialisation style**: prefer direct initialisation or brace initialisation. Copy initialisation (`=`) is also allowed for simple scalar types. Be consistent with the surrounding code and avoid unnecessary reformatting.
+* **initialisation style**: prefer direct initialisation or brace initialisation. Copy initialisation (`=`) is also allowed for simple scalar types. **Be consistent with the surrounding code and avoid unnecessary reformatting**.
 
     Examples:
 
