@@ -158,8 +158,6 @@ Please enter your selection:
   --layers     <filepath>
   --population <filepath>
       Monitor files with non-default names.
-  --refresh <seconds>
-      Set the refresh rate for updating plots.
   --window <nr>
       Restrict the monitoring window to the last `nr` generations.
 
