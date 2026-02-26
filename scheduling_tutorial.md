@@ -161,7 +161,7 @@ int main()
 
   de::search search(prob, f);
 
-  const auto res(search.run().best_individual);
+  const auto res(search.run().best_individual());
 
   for (unsigned i(0); i < n_jobs; ++i)
     std::cout << i << ' ' << std::round(res[i]) << ' '
@@ -188,5 +188,5 @@ to evolve in parallel 3 distinct sub-populations.
 Multiple runs overcome an unlucky evolution process, just launch the search adding the number of runs (here 10):
 
 ```C++
-const auto res(search.run(10).best_individual);
+const auto res(search.run(10).best_individual());
 ```
