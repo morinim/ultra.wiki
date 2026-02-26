@@ -74,8 +74,8 @@ The default is to perform a single evolutionary run. EAs are stochastic processe
 The remaining code just prints the candidate solution:
 
 ```C++
-const auto solution(res.best_individual);
-const auto value(res.best_measurements.fitness);
+const auto solution(res.best_individual());
+const auto value(res.best_measurements().fitness);
 
 std::cout << "Minimum found: " <<  *value << '\n';
 
@@ -128,8 +128,8 @@ int main()
 
   const auto res(search.run());
 
-  const auto solution(res.best_individual);
-  const auto value(res.best_measurements.fitness);
+  const auto solution(res.best_individual());
+  const auto value(res.best_measurements().fitness);
 
   std::cout << "Minimum found: " <<  *value << '\n';
 
