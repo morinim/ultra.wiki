@@ -55,8 +55,8 @@ int main()
   const auto result(s.run());
 
   std::cout << "\nCANDIDATE SOLUTION\n"
-            << out::c_language << result.best_individual
-            << "\n\nFITNESS\n" << *result.best_measurements.fitness << '\n';
+            << out::c_language << result.best_individual()
+            << "\n\nFITNESS\n" << *result.best_measurements().fitness << '\n';
 }
 ```
 *(for convenience, the above code is available in [examples/symbolic_regression/symbolic_regression.cc][source] file)*
@@ -139,8 +139,8 @@ and print the results:
 
 ```C++
 std::cout << "\nCANDIDATE SOLUTION\n"
-          << out::c_language << result.best_individual
-          << "\n\nFITNESS\n" << *result.best_measurements.fitness << '\n';
+          << out::c_language << result.best_individual()
+          << "\n\nFITNESS\n" << *result.best_measurements().fitness << '\n';
 ```
 
 `out::c_language` is a [manipulator][manipulators] that makes it possible to control the output format. `python_language` and `cpp_language` are other possibilities (see [individual.h][individual] for the full list).
