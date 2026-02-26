@@ -64,7 +64,7 @@ Now just start the evolution:
 
 ```C++
 ga::search search(prob, fitness);
-auto result(search.run().best_individual);
+auto result(search.run().best_individual());
 ```
 
 As you can see running the code, a small population can find, in a few generations, the correct solution.
