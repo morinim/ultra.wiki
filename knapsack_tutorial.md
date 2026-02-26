@@ -66,7 +66,7 @@ Now, to start the evolution:
 
 ```C++
 ga::search search(prob, fitness);
-auto result(search.run(5).best_individual);
+auto result(search.run(5).best_individual());
 ```
 
 As with any stochastic algorithm, we could encounter a poor initial random setup. Thus, we instruct the framework to perform five different runs.
