@@ -150,7 +150,7 @@ The `<dataset>` section controls dataset interpretation:
 
     `<output_index>last</output_index>`.
 
-Only the elements described above are interpreted; additional elements are ignored.
+Only the elements described above are interpreted, additional elements are ignored.
 
 
 ## Summary `wopr summary`
