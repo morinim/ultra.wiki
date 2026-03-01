@@ -110,6 +110,48 @@ wopr*  sonar.csv  sonar.xml  petalrose.csv  petalrose.xml  iris.csv  iris.xml
 
 This performs parallel tests on `sonar.csv`, `petalrose.csv` and `iris.csv`. The `--nogui` switch launches `wopr` in text-only mode.
 
+### XML settings file
+
+Each dataset file (`.csv`) may be accompanied by an optional XML file with the same base name and extension `.xml`. This file specifies parameters for the search and dataset configuration. If the XML file is missing or cannot be read, default settings are used.
+
+The XML file must contain a root element `<ultra>`, which may include the sections `<search>` and `<dataset>`:
+
+```xml
+<ultra>
+  <search>
+    <generations>200</generations>
+    <runs>50</runs>
+    <threshold>0.95</threshold>
+  </search>
+
+  <dataset>
+    <output_index>last</output_index>
+  </dataset>
+</ultra>
+```
+
+#### Search parameters
+
+The `<search>` section controls the evolutionary search:
+
+- `<generations>`. Maximum number of generations per run;
+- `<runs>`. Number of independent runs;
+- `<threshold>`. Success threshold (text value interpreted internally).
+
+#### Dataset parameters
+
+The `<dataset>` section controls dataset interpretation:
+
+- `<output_index>`. Output column, either a zero-based index:
+
+    `<output_index>2</output_index>`
+
+    or the keyword:
+
+    `<output_index>last</output_index>`.
+
+Only the elements described above are interpreted; additional elements are ignored.
+
 
 ## Summary `wopr summary`
 
