@@ -1,19 +1,19 @@
 #### 1
-##### **Straight Line Programs: A New Linear Genetic Programming Approach**[&rarr;](https://www.researchgate.net/profile/Jorge-Puente-Peinador/publication/221416492_Straight_Line_Programs_A_New_Linear_Genetic_Programming_Approach/links/570fdd9808aefb6cadaaa134/Straight-Line-Programs-A-New-Linear-Genetic-Programming-Approach.pdf)
+##### **Straight Line Programs: A New Linear Genetic Programming Approach**[→](https://www.researchgate.net/profile/Jorge-Puente-Peinador/publication/221416492_Straight_Line_Programs_A_New_Linear_Genetic_Programming_Approach/links/570fdd9808aefb6cadaaa134/Straight-Line-Programs-A-New-Linear-Genetic-Programming-Approach.pdf)
 - *C. L. Alonso, J. Puente, J. L. Montaña; 2008 20th IEEE International Conference on Tools with Artificial Intelligence, Dayton, OH, USA, 2008, pp. 517-524*
 - DOI: https://doi.org/10.1109/ICTAI.2008.14
 
 > Tree encodings of programs are well known for their representative power and are used very often in Genetic Programming. In this paper we experiment with a new data structure, named straight line program (slp), to represent computer programs. The main features of this structure are described and new recombination operators for GP related to slp's are introduced. Experiments have been performed on symbolic regression problems. Results are encouraging and suggest that the GP approach based on slp's consistently outperforms conventional GP based on tree structured representations.
 
 #### 2
-- **A new linear genetic programming approach based on straight line programs: Some theoretical and experimental aspects**[&rarr;](https://digibuo.uniovi.es/dspace/bitstream/handle/10651/6713/Alonso2009_postprint.pdf)
+- **A new linear genetic programming approach based on straight line programs: Some theoretical and experimental aspects**[→](https://digibuo.uniovi.es/dspace/bitstream/handle/10651/6713/Alonso2009_postprint.pdf)
 - *César Luis Alonso González, José Luis Montaña Arnaiz, Jorge Puente Peinador, Cruz Enrique Borges Hernández; International Journal on Artificial Intelligence Tools, 18, p. 757-781 (2009)*
 - DOI: https://doi.org/10.1142/S0218213009000391
 
 > Tree encodings of programs are well known for their representative power and are used very often in Genetic Programming. In this paper we experiment with a new data structure, named straight line program (slp), to represent computer programs. The main features of this structure are described, new recombination operators for GP related to slp's are introduced and a study of the Vapnik-Chervonenkis dimension of families of slp's is done. Experiments have been performed on symbolic regression problems. Results are encouraging and suggest that the GP approach based on slp's consistently outperforms conventional GP based on tree structured representations.
 
 #### 3
-- **Trivial Geography in Genetic Programming**[&rarr;](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.67.9636)
+- **Trivial Geography in Genetic Programming**[→](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.67.9636)
 - *L. Spector, J. Klein; 2006, Genetic Programming Theory and Practice III. Genetic Programming, vol 9. Springer, Boston, MA*
 - DOI: https://doi.org/10.1007/0-387-28111-8_8
 
@@ -51,21 +51,21 @@
 > This paper describes an approach to the investigation of brood size in the brood recombination crossover method in genetic programming for object recognition problems. The approach is examined and compared with the standard crossover operator on three object classification problems of increasing difficulty. The results suggest that the brood recombination method outperforms the standard crossover operator for all the problems in terms of the classification accuracy. As the brood size increases, the system effective performance can be improved. When it exceeds a certain point, however, the effective performance will not be improved and the system will become less efficient.
 
 #### 8
-- **Differential Evolution in Discrete Optimization** [&rarr;](https://www.walshmedicalmedia.com/open-access/differential-evolution-in-discrete-optimization-2090-4908-1-103.pdf)
+- **Differential Evolution in Discrete Optimization** [→](https://www.walshmedicalmedia.com/open-access/differential-evolution-in-discrete-optimization-2090-4908-1-103.pdf)
 - *Daniel Lichtblau; June 2012 International Journal of Swarm Intelligence and Evolutionary Computation 1(Z110301):1-10*
 - DOI: https://doi.org/10.4303/ijsiec/Z110301
 
 > We show ways in which differential evolution, a member of the genetic/evolutionary family of global optimization methods, can be used for the purpose of discrete optimization. We consider several nontrivial problems arising from actual practice, using differential evolution as our primary tool to obtain good results. We indicate why methods more commonly seen in discrete optimization, such as integer linear programming, might be less effective for problems of the type we will consider.
 
 #### 9
-- **Steady-State ALPS for Real-Valued Problems**[&rarr;](https://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.210.850)
+- **Steady-State ALPS for Real-Valued Problems**[→](https://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.210.850)
 - *G.S. Hornby; 2009, Proceedings of the 11th Annual conference on Genetic and evolutionary computation, pp. 795-802*
 - DOI: https://doi.org/10.1145/1569901.1570011
 
 > The objectives of this paper are to describe a steady-state version of the Age-Layered Population Structure (ALPS) Evolutionary Algorithm (EA) and to compare it against other GAs on real-valued problems. Motivation for this work comes from our previous success in demonstrating that a generational version of ALPS greatly improves search performance on a Genetic Programming problem. In making steady-state ALPS, some modifications were made to the method for calculating age and the method for moving individuals up age layers. To demonstrate that ALPS works well on real-valued problems we compare it against CMA-ES and Differential Evolution (DE) on five challenging, real-valued functions and on one real-world problem. While CMA-ES and DE outperform ALPS on the two unimodal test functions, ALPS is much better on the three multimodal test problems and on the real-world problem. Further examination shows that, unlike the other GAs, ALPS maintains a genotypically diverse population throughout the entire search process. These findings strongly suggest that the ALPS paradigm is better able to avoid premature convergence then the other GAs.
 
 #### 10
-- **Strongly Typed Genetic Programming**[&rarr;](http://davidmontana.net/papers/stgp.pdf)
+- **Strongly Typed Genetic Programming**[→](http://davidmontana.net/papers/stgp.pdf)
 - *David J Montana; 2002, Evolutionary Computation vol. 3 n. 2*
 - DOI: https://doi.org/10.1162/evco.1995.3.2.199
 
@@ -87,7 +87,7 @@
 > One of the main difficulties of applying an evolutionary algorithm (or, as a matter of fact, any heuristic method) to a given problem is to decide on an appropriate set of parameter values. Typically these are specified before the algorithm is run and include population size, selection rate, operator probabilities, not to mention the representation and the operators themselves. This book gives the reader a solid perspective on the different approaches that have been proposed to automate control of these parameters as well as understanding their interactions. The book covers a broad area of evolutionary computation, including genetic algorithms, evolution strategies, genetic programming, estimation of distribution algorithms, and also discusses the issues of specific parameters used in parallel implementations, multi-objective evolutionary algorithms, and practical consideration for real-world applications. It is a recommended read for researchers and practitioners of evolutionary computation and heuristic methods.
 
 #### 13
-- **Using Gaussian distribution to construct fitness functions in genetic programming for multiclass object classification**[&rarr;](http://www.mcs.vuw.ac.nz/comp/Publications/archive/CS-TR-05/CS-TR-05-5.pdf)
+- **Using Gaussian distribution to construct fitness functions in genetic programming for multiclass object classification**[→](http://www.mcs.vuw.ac.nz/comp/Publications/archive/CS-TR-05/CS-TR-05-5.pdf)
 - *Mengjie Zhang, Will Smart; 2006, Victoria University of Wellington, Technical Report CS-TR-05/5*
 - DOI: https://doi.org/10.1016/j.patrec.2005.07.024
 
@@ -101,14 +101,14 @@
 > One of the issues in evolutionary algorithms (EAs) is the relative importance of two search operators: mutation and crossover. Genetic algorithms (GAs) and genetic programming (GP) stress the role of crossover, while evolutionary programming (EP) and evolution strategies (ESs) stress the role of mutation. The existence of many different forms of crossover further complicates the issue. Despite theoretical analysis, it appears difficult to decide a priori which form of crossover to use, or even if crossover should be used at all. One possible solution to this difficulty is to have the EA be self-adaptive, i.e., to have the EA dynamically modify which forms of crossover to use and how often to use them, as it solves a problem. This paper describes an adaptive mechanism for controlling the use of crossover in an EA and explores the behavior of this mechanism in a number of different situations. An improvement to the adaptive mechanism is then presented. Surprisingly this improvement can also be used to enhance performance in a non-adaptive EA.
 
 #### 16
-- **Evolving Teams of Predictors with Linear Genetic Programming**[&rarr;](https://www.cs.mun.ca/~banzhaf/papers/teams.pdf)
+- **Evolving Teams of Predictors with Linear Genetic Programming**[→](https://www.cs.mun.ca/~banzhaf/papers/teams.pdf)
 - *Markus Brameier, Wolfgang Banzhaf; 2001, Genetic Programming and Evolvable Machines, volume 2, pages 381–407*
 -  DOI: https://doi.org/10.1023/A:1012978805372
 
 > This paper applies the evolution of GP teams to different classification and regression problems and compares different methods for combining the outputs of the team programs. These include hybrid approaches where (1) a neural network is used to optimize the weights of programs in a team for a common decision and (2) a real numbered vector (the representation of evolution strategies) of weights is evolved with each term in parallel. The cooperative team approach results in an improved training and generalization performance compared to the standard GP method. The higher computational overhead of team evolution is counteracted by using a fast variant of linear GP.
 
 #### 17
-- **A Course in Machine Learning** [&rarr;](http://ciml.info/)
+- **A Course in Machine Learning** [→](http://ciml.info/)
 - *[Hal Daumé III](http://hal3.name/); 2013-2017*
 
 > Machine learning is the study of algorithms that learn from data and experience. It is applied in a vast variety of application areas, from medicine to advertising, from military to pedestrian. Any area in which you need to make sense of data is a potential consumer of machine learning.
@@ -129,7 +129,7 @@
 > John H. Holland is Professor of Psychology and Professor of Electrical Engineering and Computer Science at the University of Michigan. He is also Maxwell Professor at the Santa Fe Institute and is Director of the University of Michigan/Santa Fe Institute Advanced Research Program.
 
 #### 19
-- **Essentials of Metaheuristics** [&rarr;](https://cs.gmu.edu/~sean/book/metaheuristics/)
+- **Essentials of Metaheuristics** [→](https://cs.gmu.edu/~sean/book/metaheuristics/)
 - *Sean Luke; 2013*
 
 > This is an open set of lecture notes on metaheuristics algorithms, intended for undergraduate students, practitioners, programmers, and other non-experts. It was developed as a series of lecture notes for an undergraduate course I taught at GMU. The chapters are designed to be printable separately if necessary. As it's lecture notes, the topics are short and light on examples and theory. It's best when complementing other texts. With time, I might remedy this.
@@ -167,8 +167,12 @@
 > Widely considered one of the best practical guides to programming, Steve McConnell's original CODE COMPLETE has been helping developers write better software for more than a decade. Now this classic book has been fully updated and revised with leading-edge practices—and hundreds of new code samples—illustrating the art and science of software construction. Capturing the body of knowledge available from research, academia, and everyday commercial practice, McConnell synthesizes the most effective techniques and must-know principles into clear, pragmatic guidance. No matter what your experience level, development environment, or project size, this book will inform and stimulate your thinking—and help you build the highest quality code.
 
 #### 23
-- **The Use of an Analytic Quotient Operator in Genetic Programming**[&rarr;](https://ieeexplore.ieee.org/document/6186815)
+- **The Use of an Analytic Quotient Operator in Genetic Programming**[→](https://ieeexplore.ieee.org/document/6186815)
 - *[Ji Ni](https://ieeexplore.ieee.org/author/38548290000), [Russ H. Drieberg](https://ieeexplore.ieee.org/author/38546843800), [Peter I. Rockett](https://ieeexplore.ieee.org/author/37368142800); IEEE Transactions on Evolutionary Computation (Volume 17, Issue 1, february 2013)*
 -  DOI: https://doi.org/10.1109/TEVC.2012.2195319
 
 > We propose replacing the division operator used in genetic programming with an analytic quotient (AQ) operator. We demonstrate that this AQ operator systematically yields lower mean squared errors over a range of regression tasks, due principally to removing the discontinuities or singularities that can often result from using either protected or unprotected division. Further, the AQ operator is differentiable. We also show that the new AQ operator stabilizes the variance of the intermediate quantities in the tree.
+
+#### 24
+- **Replacement Strategies in Steady State Genetic Algorithms: Static Environments**[→](https://uwe-repository.worktribe.com/output/1098799/)
+- *[Jim Smith](https://uwe-repository.worktribe.com/person/434471/); Foundations of Genetic Algorithms 5 (2016-05-07)*
