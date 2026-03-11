@@ -2,7 +2,7 @@ Welcome to the Ultra wiki!
 
 This documentation is comprehensive, so please take your time to read all the available information.
 
-Start by looking at the [tutorials], try to compile an example, fiddle with it, and eventually consult the [API] for specific references. If you run into any trouble, take a look at the [FAQ].
+Start by looking at the [first 60 minutes][first_60_min] guide or at the [tutorials], try to compile an example, fiddle with it, and eventually consult the [API] for specific references. If you run into any trouble, take a look at the [FAQ].
 
 Be sure to read the [contributing] guide before opening a pull request.
 
