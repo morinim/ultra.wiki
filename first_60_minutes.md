@@ -8,10 +8,10 @@
 
 In one hour you will:
 
-1. Build Ultra.
-2. Run a built-in example.
-3. Write and run a minimal custom program.
-4. Know where to go next depending on whether you are a user or future contributor.
+1. build Ultra;
+2. run a built-in example;
+3. write and run a minimal custom program;
+4. know where to go next depending on whether you are a user or future contributor.
 
 ---
 
