@@ -1,8 +1,8 @@
 Welcome to the Ultra wiki!
 
-This documentation is comprehensive, so please take your time to read all the available information.
+This documentation is fairly comprehensive, so take some time to explore the available information.
 
-Start by looking at the [first 60 minutes][first_60_min] guide or at the [tutorials], try to compile an example, fiddle with it, and eventually consult the [API] for specific references. If you run into any trouble, take a look at the [FAQ].
+Start by looking at the [first 60 minutes][first_60_min] guide or the [tutorials]. Try compiling an example, experiment with it, and eventually consult the [API] for specific references. If you run into trouble, take a look at the [FAQ].
 
 Be sure to read the [contributing] guide before opening a pull request.
 
@@ -19,11 +19,11 @@ Be sure to read the [contributing] guide before opening a pull request.
 ## 🌶 Hot topics
 
 - If you're coming from Vita, take a look at the [migrating from Vita][migrating] page.
-- Some notes about [csv datasets][dataset_format] and [dataframe] class.
+- Some notes on [CSV datasets][dataset_format] and [dataframe] class.
 
 ## 🛡️ Security note
 
-We only patch the latest stable version; please report vulnerabilities privately via our [security policy][security].
+We only patch the latest stable version. Please report vulnerabilities privately via our [security policy][security].
 
 
 
