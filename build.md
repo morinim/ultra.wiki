@@ -9,7 +9,7 @@ Ultra is designed to have minimal requirements for building and integrating it i
 
 ### Optional
 
-- [Python v3](https://www.python.org/) for additional functionalities
+- [Python 3](https://www.python.org/) for additional functionalities
 
 
 ## Setting up the build
@@ -21,7 +21,7 @@ cd ultra
 cmake -B build/ src/
 ```
 
-is sufficient. For more information, refer to the [platform specific details](#platform-specific-details) sections below.
+is sufficient. For more information, refer to the [platform-specific details](#platform-specific-details) sections below.
 
 You can now build the project using the underlying build tool:
 
@@ -56,7 +56,7 @@ There are many possibilities:
 
 ##### Visual Studio 2022 (or newer) and CMake
 
-This is our preferred method for building and testing Ultra on Windows.
+This is the preferred method for building and testing Ultra on Windows.
 
 Visual Studio does not require any special setup beyond the general instructions above.
 
