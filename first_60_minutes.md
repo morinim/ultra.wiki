@@ -1,0 +1,174 @@
+# First 60 Minutes with Ultra
+
+> A practical quickstart for newcomers who want a successful first run, a tiny custom program, and a clear path for what to learn next.
+
+---
+
+## Goal
+
+In one hour you will:
+
+1. Build Ultra.
+2. Run a built-in example.
+3. Write and run a minimal custom program.
+4. Know where to go next depending on whether you are a user or future contributor.
+
+---
+
+## 0) Prerequisites (2 minutes)
+
+You need:
+
+- a C++23-capable compiler;
+- `cmake`;
+- Python 3 for some helper tools (optional).
+
+Ultra is primarily supported on Linux and Windows; other platforms may work but can have rough edges.
+
+---
+
+## 1) Get the code (3 minutes)
+
+```bash
+git clone https://github.com/morinim/ultra.git
+cd ultra
+```
+
+---
+
+## 2) Configure and build (8 minutes)
+
+Configure:
+
+```bash
+cmake -B build/ src/
+```
+
+Build:
+
+```bash
+cmake --build build/
+```
+
+If this completes without errors, your local toolchain is good and you are ready to run examples.
+
+---
+
+## 3) Run a built-in example (10 minutes)
+
+The easiest first run is the differential evolution example based on Rastrigin.
+
+Try one of the following (path can vary by generator/platform):
+
+```bash
+./build/examples/rastrigin
+```
+
+or, if your generator places binaries at the top-level build directory:
+
+```bash
+./build/rastrigin
+```
+
+Expected result: logs plus a final line with a minimum (near zero for a successful run) and coordinates.
+
+---
+
+## 4) Write a minimal custom program (20 minutes)
+
+Create `quickstart_sphere.cc` in the repo root:
+
+```cpp
+#include "kernel/ultra.h"
+
+// Sphere minimization converted to maximization (Ultra maximizes by default).
+double sphere(const ultra::de::individual &x)
+{
+  double s = 0.0;
+  for (double xi : x) s += xi * xi;
+  return -s;
+}
+
+int main()
+{
+  ultra::de::problem prob(3, {-5.0, 5.0});
+  prob.params.population.individuals = 30;
+  prob.params.evolution.generations = 200;
+
+  ultra::de::search search(prob, sphere);
+  const auto result = search.run();
+
+  std::cout << "Best fitness: " << *result.best_measurements().fitness << '\n';
+}
+```
+
+Compile and run it using your built Ultra library:
+
+```bash
+c++ -std=c++23 -Isrc quickstart_sphere.cc build/kernel/libultra.a -lpthread -o quickstart_sphere
+./quickstart_sphere
+```
+
+If your platform/toolchain needs extra libraries, prefer adding this file under `src/examples/` and building via CMake instead.
+
+---
+
+## 5) Understand the core mental model (10 minutes)
+
+Ultra usage usually follows this sequence:
+
+1. **define a problem** (`problem`) with domain bounds/data;
+2. **set parameters** (`prob.params...`) for population and evolution;
+3. **choose search** (`de::search`, `ga::search`, `src::search`...);
+4. **run** (`search.run()`);
+5. **inspect results** (`best_individual`, `best_measurements`, stats/logs).
+
+If you keep this flow in mind, most examples become easy to read.
+
+---
+
+## 6) Common first-hour pitfalls
+
+- **Build succeeds, executable path not found**: check where your generator emits binaries (`build/examples/` vs `build/`).
+- **Result quality seems poor**: increase generations and/or population first.
+- **Compiler errors about language features**: verify C++23 toolchain.
+- **Confusion about objective direction**: if you are minimizing, return the negative value (as shown above).
+
+---
+
+## 7) What to do next
+
+### If you are mainly a user
+
+- Read and run more examples from `src/examples/`.
+- Try symbolic regression and classification examples.
+- Start tuning `prob.params` and compare run quality/speed.
+
+### If you want to contribute
+
+- Read `CONTRIBUTING.md`.
+- Learn the structure of `src/kernel`, `src/utility`, and `src/test`.
+- Run tests and explore sanitizer presets in `src/CMakePresets.json`.
+- Study [Software Architecture Document](https://github.com/morinim/ultra/wiki/anatomy).
+
+---
+
+## 8) Optional: install Ultra
+
+```bash
+cmake --install build/
+```
+
+This usually requires elevated privileges depending on your install prefix.
+
+---
+
+## 9) 60-minute checklist
+
+- [ ] Build completed.
+- [ ] At least one example executed.
+- [ ] Custom minimal program compiled and ran.
+- [ ] You can explain the 5-step mental model.
+- [ ] You picked a next path (user vs contributor).
+
+If all are checked, you are fully out of "blank page" mode.
