@@ -11,9 +11,9 @@ Be sure to read the [contributing] guide before opening a pull request.
 | EVERYONE                           | USERS                         | DEV-CONTRIBUTORS                 |
 | ---                                | ---                           | ---                              |
 | ❔ [FAQ]                           | 🔧 [Build][build]              | ⌨ [Coding style][coding_style]   |
-| ⚡ [Features][features]            | 📚 [Tutorials][tutorials]      | 🌀 [Development cycle][dev_cycle] |
-| 🚀 [Contributing][contributing]    | 🔬 [Anatomy of Ultra][anatomy] | ⓜ [Miscellaneous][misc]          |
-| 🧭 [Project governance][governance]| 📈 [WOPR]                      |                                  |
+| ⚡ [Features][features]            | ⏳ [60 minutes][first_60_min]  | 🌀 [Development cycle][dev_cycle] |
+| 🚀 [Contributing][contributing]    | 📚 [Tutorials][tutorials]      | 🔬 [Anatomy of Ultra][anatomy]   |
+| 🧭 [Project governance][governance]| 📈 [WOPR]                      | ⓜ [Miscellaneous][misc]         |
 |                                    | 🧩 [API]                       |                                  |
 
 ## 🌶 Hot topics
@@ -37,6 +37,7 @@ We only patch the latest stable version; please report vulnerabilities privately
 [dev_cycle]: development_cycle
 [FAQ]: faq
 [features]: features
+[first_60_min]: first_60_minutes
 [governance]: project_governance
 [migrating]: migrating
 [misc]: miscellaneous
