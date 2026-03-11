@@ -23,7 +23,7 @@ You need:
 - `cmake`;
 - Python 3 for some helper tools (optional).
 
-Ultra is primarily supported on Linux and Windows; other platforms may work but can have rough edges.
+Ultra is primarily supported on Linux and Windows; other platforms may work but may have rough edges.
 
 ---
 
@@ -56,9 +56,9 @@ If this completes without errors, your local toolchain is good and you are ready
 
 ## 3) Run a built-in example (10 minutes)
 
-The easiest first run is the differential evolution example based on Rastrigin.
+The easiest first run is the differential evolution example based on the Rastrigin function.
 
-Try one of the following (path can vary by generator/platform):
+Try one of the following (the path may vary depending on generator/platform):
 
 ```bash
 ./build/examples/rastrigin
@@ -70,13 +70,13 @@ or, if your generator places binaries at the top-level build directory:
 ./build/rastrigin
 ```
 
-Expected result: logs plus a final line with a minimum (near zero for a successful run) and coordinates.
+Expected result: logs followed by a final line with a minimum (near zero for a successful run) and coordinates.
 
 ---
 
 ## 4) Write a minimal custom program (20 minutes)
 
-Create `quickstart_sphere.cc` in the repo root:
+Create `quickstart_sphere.cc` in the repository root:
 
 ```cpp
 #include "kernel/ultra.h"
@@ -159,7 +159,7 @@ If you keep this flow in mind, most examples become easy to read.
 cmake --install build/
 ```
 
-This usually requires elevated privileges depending on your install prefix.
+This usually requires elevated privileges depending on your installation prefix.
 
 ---
 
