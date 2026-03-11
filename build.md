@@ -14,7 +14,7 @@ Ultra is designed to have minimal requirements for building and integrating it i
 
 ## Setting up the build
 
-In most cases, simply running:
+In most cases, simply run:
 
 ```Shell
 cd ultra
