@@ -1,6 +1,6 @@
 ## Build requirements
 
-Ultra is designed to have minimal requirements for building and integrating with your projects, though some dependencies are necessary. Currently, we support **Linux** and **Windows**. We will also make our best effort to support other platforms (e.g. **macOS**, **BSD**). However, since core members of the Ultra project have no access to these platforms, there may be unresolved issues. If you encounter problems on your platform, please report them via the [issue tracker](https://github.com/morinim/ultra/issues); patches to fix them are especially welcome!
+Ultra is designed to have minimal requirements for building and integrating it into your projects, though some dependencies are necessary. Currently, we support **Linux** and **Windows**. We will make every effort to support other platforms (e.g. **macOS**, **BSD**). However, since core members of the Ultra project have no access to these platforms, there may be unresolved issues. If you encounter problems on your platform, please report them via the [issue tracker](https://github.com/morinim/ultra/issues); patches to fix them are especially welcome!
 
 ### Mandatory
 
