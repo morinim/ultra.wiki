@@ -76,7 +76,7 @@ Expected result: logs followed by a final line with a minimum (near zero for a s
 
 ## 4) Write a minimal custom program (20 minutes)
 
-Create `quickstart_sphere.cc` in the repository root:
+Create `quickstart_rosen.cc` in the repository root:
 
 ```cpp
 #include "kernel/ultra.h"
@@ -115,8 +115,8 @@ int main()
 Compile and run it using your built Ultra library:
 
 ```bash
-c++ -std=c++23 -Isrc quickstart_sphere.cc build/kernel/libultra.a -lpthread -o quickstart_sphere
-./quickstart_sphere
+c++ -std=c++23 -Isrc quickstart_rosen.cc build/kernel/libultra.a -lpthread -o quickstart_rosen
+./quickstart_rosen
 ```
 
 If your platform/toolchain needs extra libraries, prefer adding this file under `src/examples/` and building via CMake instead.
