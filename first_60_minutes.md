@@ -123,7 +123,7 @@ c++ -std=c++23 -Isrc quickstart_rosen.cc build/kernel/libultra.a -lpthread -o qu
 
 If your platform/toolchain needs extra libraries, prefer adding this file under `src/examples/` and building via CMake instead.
 
-![Population cloud during optimisation (Rosenbrock)](rosenbrock_population_animation.gif)
+![Population cloud during optimisation (Rosenbrock)](img/rosenbrock_population_animation.gif)
 
 ---
 
