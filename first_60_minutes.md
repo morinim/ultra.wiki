@@ -74,7 +74,7 @@ or, if your generator places binaries at the top-level build directory:
 ./build/rastrigin
 ```
 
-Expected result: logs followed by a final line reporting a minimum (near zero for a successful run) and the corresponding coordinates.
+Expected result: optimisation logs followed by a final line reporting a minimum (near zero for a successful run) and the corresponding coordinates.
 
 ```
 ...
