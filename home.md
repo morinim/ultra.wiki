@@ -11,7 +11,7 @@ Be sure to read the [contributing] guide before opening a pull request.
 | EVERYONE                           | USERS                              | DEV-CONTRIBUTORS                 |
 | ---                                | ---                                | ---                              |
 | ❔ [FAQ]                           | 🔧 [Build][build]                   | ⌨ [Coding style][coding_style]   |
-| ⚡ [Features][features]            | ⏳ [First 60 minutes][first_60_min] | 🌀 [Development cycle][dev_cycle] |
+| ⚡ [Features][features]            | 💡 [First 60 minutes][first_60_min] | 🌀 [Development cycle][dev_cycle] |
 | 🚀 [Contributing][contributing]    | 📚 [Tutorials][tutorials]           | 🔬 [Anatomy of Ultra][anatomy]   |
 | 🧭 [Project governance][governance]| 📈 [WOPR]                           | ⓜ [Miscellaneous][misc]         |
 |                                    | 🧩 [API]                            |                                  |
