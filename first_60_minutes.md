@@ -81,24 +81,34 @@ Create `quickstart_sphere.cc` in the repository root:
 ```cpp
 #include "kernel/ultra.h"
 
-// Sphere minimization converted to maximization (Ultra maximizes by default).
-double sphere(const ultra::de::individual &x)
+// Rosenbrock minimisation converted to maximisation.
+double rosenbrock(const ultra::de::individual &x)
 {
   double s = 0.0;
-  for (double xi : x) s += xi * xi;
+
+  for (std::size_t i = 0; i + 1 < x.size(); ++i)
+  {
+    double a = x[i + 1] - x[i] * x[i];
+    double b = 1.0 - x[i];
+    s += 100.0 * a * a + b * b;
+  }
+
   return -s;
 }
 
 int main()
 {
-  ultra::de::problem prob(3, {-5.0, 5.0});
-  prob.params.population.individuals = 30;
-  prob.params.evolution.generations = 200;
+  ultra::de::problem prob(3, {-3.0, 3.0});
 
-  ultra::de::search search(prob, sphere);
-  const auto result = search.run();
+  prob.params.population.individuals = 40;
+  prob.params.evolution.generations = 300;
 
-  std::cout << "Best fitness: " << *result.best_measurements().fitness << '\n';
+  ultra::de::search search(prob, rosenbrock);
+  auto result = search.run();
+
+  std::cout << "Best fitness: "
+            << *result.best_measurements().fitness
+            << " at " << result.best_individual() << '\n';
 }
 ```
 
