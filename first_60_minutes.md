@@ -1,5 +1,5 @@
 # First 60 Minutes with ULTRA
-<img width="300" src="img/first_60_min_with_ultra.png" alt="ULTRA is a modern C++ framework for evolutionary computation, including genetic programming, differential evolution, and symbolic regression">
+<img style="float:left; width:300px; max-width:400px; margin-right:16px" src="img/first_60_min_with_ultra.png" alt="ULTRA is a modern C++ framework for evolutionary computation, including genetic programming, differential evolution, and symbolic regression">
 
 > A practical quickstart for newcomers: a successful first run, a tiny custom program, and a clear path for what to learn next.
 
