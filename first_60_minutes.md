@@ -1,4 +1,4 @@
-# First 60 Minutes with Ultra
+# First 60 Minutes with ULTRA
 
 > A practical quickstart for newcomers who want a successful first run, a tiny custom program, and a clear path for what to learn next.
 
@@ -8,7 +8,7 @@
 
 In one hour you will:
 
-1. build Ultra;
+1. build ULTRA;
 2. run a built-in example;
 3. write and run a minimal custom program;
 4. know where to go next depending on whether you are a user or future contributor.
@@ -23,7 +23,7 @@ You need:
 - `cmake`;
 - Python 3 for some helper tools (optional).
 
-Ultra is primarily supported on Linux and Windows; other platforms may work but may have rough edges.
+ULTRA is primarily supported on Linux and Windows; other platforms may work but may have rough edges.
 
 ---
 
@@ -114,7 +114,7 @@ int main()
 
 This program runs a simple optimisation using Differential Evolution. It searches for the point that minimises the [Rosenbrock function](https://en.wikipedia.org/wiki/Rosenbrock_function) (although internally ULTRA performs maximisation, so the function is negated).
 
-Compile and run it using your built Ultra library:
+Compile and run it using your built library:
 
 ```bash
 c++ -std=c++23 -Isrc quickstart_rosen.cc build/kernel/libultra.a -lpthread -o quickstart_rosen
@@ -123,11 +123,13 @@ c++ -std=c++23 -Isrc quickstart_rosen.cc build/kernel/libultra.a -lpthread -o qu
 
 If your platform/toolchain needs extra libraries, prefer adding this file under `src/examples/` and building via CMake instead.
 
+![Population cloud during optimisation (Rosenbrock)](rosenbrock_population_animation.gif)
+
 ---
 
 ## 5) Understand the core mental model (10 minutes)
 
-Ultra usage usually follows this sequence:
+ULTRA usage usually follows this sequence:
 
 1. **define a problem** (`problem`) with domain bounds/data;
 2. **set parameters** (`prob.params...`) for population and evolution;
@@ -165,7 +167,7 @@ If you keep this flow in mind, most examples become easy to read.
 
 ---
 
-## 8) Optional: install Ultra
+## 8) Optional: install ULTRA
 
 ```bash
 cmake --install build/
