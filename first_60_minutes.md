@@ -1,5 +1,7 @@
 # First 60 Minutes with ULTRA
 
+## ULTRA is a modern C++ framework for evolutionary computation, including genetic programming, differential evolution, and symbolic regression
+
 > A practical quickstart for newcomers: a successful first run, a tiny custom program, and a clear path for what to learn next.
 
 ---
@@ -74,7 +76,7 @@ Expected result: logs followed by a final line reporting a minimum (near zero fo
 
 ---
 
-## 4) Write a minimal custom program (20 minutes)
+## 4) Write your first ULTRA program (20 minutes)
 
 Create `quickstart_rosen.cc` in the repository root:
 
