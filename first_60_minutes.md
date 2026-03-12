@@ -108,9 +108,11 @@ int main()
 
   std::cout << "Best fitness: "
             << *result.best_measurements().fitness
-            << " at " << result.best_individual() << '\n';
+            << " at [" << result.best_individual() << "]\n";
 }
 ```
+
+This program runs a simple optimisation using Differential Evolution. It searches for the point that minimises the [Rosenbrock function](https://en.wikipedia.org/wiki/Rosenbrock_function) (although internally ULTRA performs maximisation, so the function is negated).
 
 Compile and run it using your built Ultra library:
 
