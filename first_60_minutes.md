@@ -1,6 +1,6 @@
 # First 60 Minutes with ULTRA
 
-> A practical quickstart for newcomers who want a successful first run, a tiny custom program, and a clear path for what to learn next.
+> A practical quickstart for newcomers: a successful first run, a tiny custom program, and a clear path for what to learn next.
 
 ---
 
@@ -10,7 +10,7 @@ In one hour you will:
 
 1. build ULTRA;
 2. run a built-in example;
-3. write and run a minimal custom program;
+3. write and run your own minimal program;
 4. know where to go next depending on whether you are a user or future contributor.
 
 ---
@@ -23,7 +23,7 @@ You need:
 - `cmake`;
 - Python 3 for some helper tools (optional).
 
-ULTRA is primarily supported on Linux and Windows; other platforms may work but may have rough edges.
+ULTRA is primarily supported on Linux and Windows; other platforms may work but can have rough edges.
 
 ---
 
@@ -50,7 +50,7 @@ Build:
 cmake --build build/
 ```
 
-If this completes without errors, your local toolchain is good and you are ready to run examples.
+If this completes without errors, your toolchain is working and you are ready to run examples.
 
 ---
 
@@ -70,7 +70,7 @@ or, if your generator places binaries at the top-level build directory:
 ./build/rastrigin
 ```
 
-Expected result: logs followed by a final line with a minimum (near zero for a successful run) and coordinates.
+Expected result: logs followed by a final line reporting a minimum (near zero for a successful run) and the corresponding coordinates.
 
 ---
 
@@ -112,16 +112,16 @@ int main()
 }
 ```
 
-This program runs a simple optimisation using Differential Evolution. It searches for the point that minimises the [Rosenbrock function](https://en.wikipedia.org/wiki/Rosenbrock_function) (although internally ULTRA performs maximisation, so the function is negated).
+This program runs a simple optimisation using Differential Evolution. It searches for the point that minimises the [Rosenbrock function](https://en.wikipedia.org/wiki/Rosenbrock_function) (ULTRA maximises by default, so the function is negated).
 
-Compile and run it using your built library:
+Compile and run it using the library you just built:
 
 ```bash
 c++ -std=c++23 -Isrc quickstart_rosen.cc build/kernel/libultra.a -lpthread -o quickstart_rosen
 ./quickstart_rosen
 ```
 
-If your platform/toolchain needs extra libraries, prefer adding this file under `src/examples/` and building via CMake instead.
+If your platform or toolchain needs extra libraries, prefer adding this file under `src/examples/` and building via CMake instead.
 
 ![Population cloud during optimisation (Rosenbrock)](img/rosenbrock_population_animation.gif)
 
@@ -133,7 +133,7 @@ ULTRA usage usually follows this sequence:
 
 1. **define a problem** (`problem`) with domain bounds/data;
 2. **set parameters** (`prob.params...`) for population and evolution;
-3. **choose search** (`de::search`, `ga::search`, `src::search`...);
+3. **choose a search** (`de::search`, `ga::search`, `src::search`...);
 4. **run** (`search.run()`);
 5. **inspect results** (`best_individual`, `best_measurements`, stats/logs).
 
@@ -156,7 +156,7 @@ If you keep this flow in mind, most examples become easy to read.
 
 - Read and run more examples from `src/examples/`.
 - Try symbolic regression and classification examples.
-- Start tuning `prob.params` and compare run quality/speed.
+- Start tuning `prob.params` and compare solution quality and speed.
 
 ### If you want to contribute
 
@@ -173,7 +173,7 @@ If you keep this flow in mind, most examples become easy to read.
 cmake --install build/
 ```
 
-This usually requires elevated privileges depending on your installation prefix.
+This may require elevated privileges depending on your installation prefix.
 
 ---
 
