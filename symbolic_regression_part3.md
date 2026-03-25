@@ -27,7 +27,7 @@ This time, `a` and `b` are no longer scalars. We use helper functions to generat
 using candidate_solution = ultra::gp::team<ultra::gp::individual>;
 ```
 
-The candidate solution is now a **team** of individuals (i.e. multiple programs evolved together).
+The candidate solution is now a **team** of individuals (i.e. multiple programs evolved together). Conceptually, each individual in the team learns a component of the solution, and the final output emerges from their combination.
 
 ---
 
