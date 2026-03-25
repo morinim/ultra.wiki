@@ -144,6 +144,7 @@ prob.insert<real::sub>();
 prob.insert<real::div>();
 prob.insert<real::mul>();
 ```
+*(the above code is available in [examples/symbolic_regression/symbolic_regression_bis.cc][source_bis] file)*
 
 ULTRA provides a rich collection of ready-to-use primitives (see [primitive set][primitive]).
 
@@ -201,4 +202,5 @@ Graphically, this is what happens to the population:
 [pyplot02]: https://github.com/morinim/ultra/blob/main/src/examples/symbolic_regression/symbolic_regression02.py
 [source]: https://github.com/morinim/ultra/blob/main/src/examples/symbolic_regression/symbolic_regression.cc
 [source02]: https://github.com/morinim/ultra/blob/main/src/examples/symbolic_regression/symbolic_regression02.cc
+[source_bis]: https://github.com/morinim/ultra/blob/main/src/examples/symbolic_regression/symbolic_regression_bis.cc
 [sr]: https://en.wikipedia.org/wiki/Symbolic_regression
