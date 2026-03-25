@@ -81,7 +81,7 @@ std::ranges::transform(
   });
 ```
 
-This time `f` is a vector (where we store the results of the components of the team/candidate solution).
+Here, `f` is a vector storing the outputs of each program in the team.
 
 ```C++
 std::vector<double> model(N, 0.0);
