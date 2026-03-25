@@ -1,4 +1,4 @@
-# Symbolic Regression - Custom Evaluator and Teams
+# Symbolic Regression - custom Evaluator and teams
 
 A custom evaluator is nice but not enough. What I really need is a way to evolve multiple programs at the same time and then apply my evaluator. Can it be done?
 
