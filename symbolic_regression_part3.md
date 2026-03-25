@@ -21,7 +21,7 @@ const auto a = get_vector();  // N-dimensional vector
 const auto b = get_matrix();  // NxN matrix
 ```
 
-This time `a` and `b` aren't scalar. We use two support functions to generate a random vector and a random matrix of the appropriate dimensions.
+This time, `a` and `b` are no longer scalars. We use helper functions to generate a random vector and a matrix of compatible dimensions.
 
 ---
 
