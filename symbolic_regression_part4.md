@@ -154,10 +154,11 @@ private:
   candidate_solution s_;
 };
 ```
+*(for your ease all the code is in the [examples/symbolic_regression05.cc][source05] file)*
 
 Note that `run(prg)` becomes `run(prg, ex.x)`, allowing variable values from the current example to be passed to the program.
 
-In summary, each example provides a different set of input values, and the same team of programs is evaluated across all examples.
+In summary, each example provides a different set of input values, and the same team of programs is evaluated across all examples:
 
 | Summary                    |
 | ---                        |
@@ -165,7 +166,6 @@ In summary, each example provides a different set of input values, and the same 
 | Variables → dynamic inputs |
 | Evaluator → combines both  |
 
-*(for your ease all the code is in the [examples/symbolic_regression05.cc][source05] file)*
 
 [copy]: https://en.cppreference.com/w/cpp/algorithm/ranges/copy
 [fitness]: anatomy#fitness
