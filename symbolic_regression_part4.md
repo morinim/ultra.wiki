@@ -1,26 +1,32 @@
 # Symbolic regression - custom evaluator, teams, and variables
 
-Evolving multiple programs at the same time is great, but my problem requires multiple variables. How should I proceed?
+Evolving multiple programs at the same time is useful, but some problems also require **multiple input variables**.
+
+How should we handle both aspects together?
 
 # Preliminary note
 
-If you *only* need multiple variables (**without** multiple programs) `src::search` is enough. Stop reading and turn back to [wiki][part1] / [source][source01].
+If you only need **multiple variables** (without teams), `src::search` is sufficient. In that case, you can safely stop here and refer to the [tutorial][part1] or the [example source][source01].
 
-In general, try to use `src::search` because it directly supports model metrics and validation strategies.
+In general, prefer `src::search` whenever possible: it provides built-in support for model metrics and validation strategies.
 
 # Complex problem
+
+This extends the previous example: we now need to evolve **multiple programs** that depend on **multiple variables**.
 
 $$
 \begin{pmatrix} a_1 \\\\ a_2 \\\\ \vdots \\\\ a_n \end{pmatrix} = \begin{bmatrix} b_{11} & b_{12} & \cdots & b_{1n} \\\\ b_{21} & b_{22} & \cdots & b_{2n} \\\\ \vdots & \vdots & \vdots & \vdots \\\\ b_{n1} & b_{n2} & \cdots & b_{nn} \end{bmatrix} \cdot \begin{pmatrix} \boldsymbol{f_1}(x_1,x_2,x_3) \\\\ \boldsymbol{f_2}(x_1,x_2,x_3) \\\\ \vdots \\\\ \boldsymbol{f_n}(x_1,x_2,x_3) \end{pmatrix}
 $$
 
-The case of multiple variables **and** multiple programs cannot be supported in a unique way. The user must customize the generic `ultra::search` class to match his requirements.
+This combination (teams + variables) cannot be handled by a single predefined abstraction. Instead, the user must customise the generic `ultra::search` class to match the problem.
 
 # Setting up code
 
 A painstaking extension of the [previous example][source04] is technically viable, but we have a better option.
 
-Instead of a user-defined terminal (`c`), we can use the predefined [`ultra::variable`][variable] terminal. Variables are convenient placeholders filled at the beginning of program/individual execution with user-provided values.
+Instead of defining a custom terminal (`c`), we use the predefined [`ultra::variable`][variable] terminal.
+
+Variables act as placeholders whose values are provided at execution time.
 
 In the `main()` function:
 
@@ -31,15 +37,17 @@ prob.sset.insert<c>();
 has been replaced with:
 
 ```C++
-prob.sset.insert<vita::variable>(0, "x1");
-prob.sset.insert<vita::variable>(1, "x2");
-prob.sset.insert<vita::variable>(2, "x3");
+prob.insert<src::variable>(0, "x1");
+prob.insert<src::variable>(1, "x2");
+prob.insert<src::variable>(2, "x3");
 ```
 
-The constructor of a variable takes two parameters:
+Each variable is defined by:
 
-1. an index used to retrieve the value of the variable at execution time (e.g. `0`). More about this point follows below;
-2. the name of the variable (e.g. `"x1"`);
+1. an **index**, used to retrieve its value at execution time (e.g. `0`);
+2. a **name**, used for display.
+
+At evaluation time, the index refers to a position inside a vector of input values.
 
 ---
 
