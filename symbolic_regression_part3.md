@@ -93,7 +93,7 @@ for (unsigned i(0); i < N; ++i)
 Mathematically the code is equivalent to:
 
 $$
-model[i] = \sum_{j=0}^{N} b_{ij} \cdot f_j(c)
+model[i] = \sum_{j=0}^{N-1} b_{ij} \cdot f_j(c)
 $$
 
 As before `delta` is a measure of the error based on the absolute value:
