@@ -29,7 +29,11 @@ Once again, the evaluator needs various changes:
 
 ```C++
 using candidate_solution = ultra::gp::team<ultra::gp::individual>;
+```
 
+The candidate solution is now a **team** of individuals (i.e. multiple programs evolved together).
+
+```C++
 // Given a team (i.e. a candidate solution of the problem), returns a score
 // measuring how good it is.
 [[nodiscard]] double my_evaluator(const candidate_solution &x)
