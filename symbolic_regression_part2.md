@@ -1,14 +1,14 @@
-# Symbolic regression - Custom evaluator
+# Symbolic regression - custom evaluator
 
 ...that is great BUT my problem needs a particular evaluator / requires a unique data access technique / has a peculiar way of doing things.
 
-No problem at all, you can customize the evaluator!
+No problem: you can fully customise the evaluator.
 
 # Toy problem
 
 Given `a`, `b` and `c` find a function `f` such that $a = b * f(c)$.
 
-Probably this isn't of immediate interest, yet it's useful to illustrate a trait that may be shared by other, more complicated, problems and as a way to explain a more general problem solving technique.
+This example is deliberately simple. While not particularly interesting on its own, it highlights a pattern that appears in more complex problems and provides a convenient way to introduce a general technique.
 
 # Setting up code
 
@@ -19,9 +19,9 @@ const double b = ultra::random::between(-10.0, 10.0);
 
 `a` and `b` get two fixed, random values.
 
-`c` is somewhat different: it's a **terminal**. Terminal and function sets are the alphabet of the *to-be-evolved-program* (`f`). The terminal set consists of the variables and the constants.
+`c` is somewhat different: it's a **terminal**. Terminals and functions are the alphabet of the *program to be evolved* (`f`). The terminal set consists of the variables and the constants.
 
-For our problem `c` is the only terminal required (in general we also add some numbers):
+In this example, `c` is the only terminal required (in general, numerical constants are also included):
 
 ```C++
 class c : public ultra::terminal
@@ -37,9 +37,9 @@ public:
 };
 ```
 
-The constructor (`c() : ultra::terminal("c") {}`) sets the name of the terminal (used for displaying purpose).
+The constructor sets the name of the terminal (used for displaying purpose).
 
-The `instance` function returns a fixed random value.
+The `instance()` function returns a fixed random value.
 
 ---
 
@@ -60,9 +60,11 @@ int main()
 }
 ```
 
-Note how the base `problem` class is used instead of the derived `src::problem`. `src::problem` has a lot of ready-to-be-used functionalities (`dataframe`s for training and validation, evaluator functions for scoring a candidate solution...) but `problem` is more general and adaptable to different tasks (not only symbolic regression / classification).
+Note that the base `problem` class is used instead of `src::problem`.
 
-Besides the terminal `c` we use the functions `add`, `sub`, `mul` as building blocks (function set).
+`src::problem` provides many ready-to-use features (datasets, validation strategies, standard evaluators), whereas `problem` is more general and suitable for custom scenarios.
+
+Alongside the terminal `c`, we include `add`, `sub`, and `mul` as building blocks (the function set).
 
 ---
 
@@ -91,19 +93,19 @@ using candidate_solution = ultra::gp::individual;
 }
 ```
 
-`candidate_solution` is just an alias for `gp::individual`; [`gp::individual`][gp_individual] is a linear representation ([Straight Line Program][slp]) used in genetic programming.
+`candidate_solution` is simply an alias for `gp::individual`, which represents a program in linear form (a [Straight Line Program][slp]).
 
-A line by line description of the evaluation process follows:
+Let us examine the evaluation process step by step.
 
 ```C++
 const auto ret(run(x));
 ```
 
-Simply gets and stores the output of the candidate_solution.
+Evaluates the candidate solution and stores its output.
 
 `ret` is a [`std::variant`][stdvariant] (see [`value_t`][value_t] for further details).
 
-Variants allow efficient manipulation of different data types: here we're working with real numbers but Ultra also supports integers and strings.
+Variants allow efficient manipulation of different data types: here we're working with real numbers but ULTRA also supports integers and strings.
 
 ```C++
 const double f(has_value(ret) ? std::get<D_DOUBLE>(ret) : 0.0);
@@ -111,7 +113,7 @@ const double f(has_value(ret) ? std::get<D_DOUBLE>(ret) : 0.0);
 
 `std::get<D_DOUBLE>(ret)` extracts the real number from the variant.
 
-The user **must** check the variant for empty state (`has_value(ret)`): it's required since the evolution process generates many *nefarious* individuals that could blow up for specific input values.
+The user **must** check whether the variant holds a valid value (`has_value(ret)`), as evolution may produce invalid programs (e.g. division by zero).
 
 ```C++
 const double model_output(b * f);
@@ -125,7 +127,7 @@ const double delta(std::fabs(a - model_output));
 return -delta;
 ```
 
-The last instruction can be confusing: `-delta` is used since Ultra uses **standardized fitness** (greater is better) not **raw fitness**. See the comments in [`fitness.h`][fitness].
+Returning `-delta` may look unusual: ULTRA uses **standardised fitness** (higher is better), rather than raw error. See [`fitness.h`][fitness] for details.
 
 ---
 
