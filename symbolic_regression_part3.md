@@ -23,15 +23,15 @@ const auto b = get_matrix();  // NxN matrix
 
 This time, `a` and `b` are no longer scalars. We use helper functions to generate a random vector and a matrix of compatible dimensions.
 
----
-
-Once again, the evaluator needs various changes:
-
 ```C++
 using candidate_solution = ultra::gp::team<ultra::gp::individual>;
 ```
 
 The candidate solution is now a **team** of individuals (i.e. multiple programs evolved together).
+
+---
+
+Once again, the evaluator needs various changes:
 
 ```C++
 // Given a team (i.e. a candidate solution of the problem), returns a score
@@ -65,8 +65,7 @@ The candidate solution is now a **team** of individuals (i.e. multiple programs 
   return -delta;
 }
 ```
-
-The `candidate_solution` is a team of individuals/programs. The members of a team are always selected, evaluated, and varied simultaneously, so they undergo a co-evolutionary process.
+The members of a team are always selected, evaluated, and varied together, effectively undergoing a co-evolutionary process.
 
 A line-by-line description of the evaluation process follows:
 
