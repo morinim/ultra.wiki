@@ -98,7 +98,7 @@ $$
 
 This corresponds to a standard matrix–vector multiplication.
 
-As before `delta` is a measure of the error based on the absolute value:
+As before, `delta` measures the error using the absolute difference:
 
 ```C++
 double delta(std::inner_product(a.begin(), a.end(), model.begin(), 0.0,
