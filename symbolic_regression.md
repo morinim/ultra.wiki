@@ -40,15 +40,7 @@ int main()
   };
 
   // READING INPUT DATA
-  src::problem prob(training);
-
-  // SETTING UP SYMBOLS
-  prob.insert<real::sin>();
-  prob.insert<real::cos>();
-  prob.insert<real::add>();
-  prob.insert<real::sub>();
-  prob.insert<real::div>();
-  prob.insert<real::mul>();
+  src::problem prob(training, symbol_init::all);
 
   // SEARCHING
   src::search s(prob);
@@ -69,7 +61,7 @@ All the classes and functions are placed into the *ultra* `namespace`.
 #include "kernel/ultra.h"
 ```
 
-`ultra.h` is the only header file you have to include: it's enough for genetic programming (both symbolic regression and classification), genetic algorithms and differential evolution.
+`ultra.h` is the only header file you have to include: it provides everything needed for genetic programming (both symbolic regression and classification), genetic algorithms, and differential evolution.
 
 ---
 
@@ -106,25 +98,14 @@ On a graph:
 ---
 
 ```C++
-src::problem prob(training);
+src::problem prob(training, symbol_init::all);
 ```
 
-The `src::problem` object encapsulates everything required for evolution: parameters, dataset... and the constructor initializes _almost all_ the sensible values and the training set.
+The `src::problem` object encapsulates everything required for evolution: parameters, dataset, and symbol definitions.
 
----
+By passing `symbol_init::all`, ULTRA automatically enables a **predefined set of mathematical primitives** (such as arithmetic operators and common analytic functions). This allows you to start immediately without worrying about which building blocks to include.
 
-..._almost all_ but not everything. The set of building blocks still needs to be defined: input variables are automatically inserted when reading the input data. The remaining building blocks for individuals / formulae / programs have to be specified:
-
-```C++
-  prob.insert<real::sin>();
-  prob.insert<real::cos>();
-  prob.insert<real::add>();
-  prob.insert<real::sub>();
-  prob.insert<real::div>();
-  prob.insert<real::mul>();
-```
-
-Ultra comes with batteries included: `real::sin`, `real::cos`, `real::add` are part of a [predefined primitive set][primitive].
+Input variables are still inferred directly from the dataset.
 
 ---
 
@@ -147,7 +128,37 @@ std::cout << "\nCANDIDATE SOLUTION\n"
 
 ---
 
-What you get is something like:
+# Customising the primitive set
+
+The predefined set is convenient, but in many cases you may want finer control over the search space.
+
+Instead of using `symbol_init::all`, you can explicitly specify which primitives to include:
+
+```c++
+src::problem prob(training);
+
+prob.insert<real::sin>();
+prob.insert<real::cos>();
+prob.insert<real::add>();
+prob.insert<real::sub>();
+prob.insert<real::div>();
+prob.insert<real::mul>();
+```
+
+ULTRA provides a rich collection of ready-to-use primitives (see [primitive set][primitive]).
+
+Choosing the right set of primitives is important:
+
+- **fewer primitives** → simpler models, faster convergence;
+- **more primitives** → richer models, but a larger and harder search space.
+
+This trade-off is central to symbolic regression and often problem-dependent.
+
+---
+
+# What you get
+
+A typical run produces something like:
 
 ```
 [INFO] Importing dataset...                                 
