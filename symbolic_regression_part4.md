@@ -1,4 +1,4 @@
-# Symbolic regression - Custom Evaluator and Teams
+# Symbolic regression - custom evaluator, teams, and variables
 
 Evolving multiple programs at the same time is great, but my problem requires multiple variables. How should I proceed?
 
