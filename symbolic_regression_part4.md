@@ -51,7 +51,7 @@ At evaluation time, the index refers to a position inside a vector of input valu
 
 ---
 
-A training case/example can be represented with a simple structure:
+A training example can be represented as:
 
 ```C++
 example(const std::vector<double> &ex_a, const ultra::matrix<double> &ex_b,
@@ -66,13 +66,11 @@ ultra::matrix<double>       b;
 std::vector<ultra::value_t> x {};
 ```
 
-`x` contains the value of the variables for a given example (`x[i]` is the value of the `i`-th variable).
+`x` stores the values of the variables for a given example (`x[i]` corresponds to the variable with index `i`).
 
-Our problem crunches real numbers so the constructor takes vectors of `double`s.
+Although the problem uses real numbers, Ultra employs `ultra::value_t` to support multiple data types. Therefore, we convert the input vector (`ex_x`) into a vector of `value_t`.
 
-Ultra, however, tries to support many use cases by adopting `ultra::value_t` for storing/passing values. This necessitates a conversion from a vector of `double`s (`ex_x`) to a vector of `value_t`s (`x`).
-
-[`std::ranges::copy`][copy] performs the conversion once and for all (delaying the conversion at parameter-passing-time is less efficient).
+[`std::ranges::copy`][copy] performs this conversion once, avoiding repeated conversions during evaluation.
 
 ---
 
@@ -82,16 +80,16 @@ The training set is a collection of examples:
 using training_set = std::vector<example>;
 ```
 
-Almost any iterable container could be used (e.g. `std::list` instead of `std::vector`).
+Any iterable container can be used (e.g. `std::list` instead of `std::vector`).
 
 ---
 
-Now we can take advantage of the existing `sum_of_errors_evaluator` (see [`src/evaluator.h`][src_evaluator]) class to quickly write your evaluator.
+We can now leverage the existing `avg_error_evaluator` class (see [`src/evaluator.h`][src_evaluator]) to simplify the implementation.
 
-`sum_of_errors_evaluator` is a template class that, given an error [functor] (`F`) and a training set (`T`):
+`avg_error_evaluator` is a template class that:
 
-- calculates the sum of the errors of a model/program over the training set;
-- converts the total error in a [standardized fitness][fitness].
+- computes the total error of a program over the training set;
+- converts this error into a **[standardized fitness][fitness]**.
 
 ```C++
 template<Individual P, class F, class D = multi_dataset<dataframe>>
@@ -107,7 +105,7 @@ public:
 };
 ```
 
-The error functor object (`F`) acquires a program via its constructor and calculates the error on a specific example:
+The error functor (`F`) is constructed from a candidate solution and computes the error for a single example:
 
 ```C++
 const F err_fctr(prg);
@@ -115,7 +113,7 @@ const F err_fctr(prg);
 auto error(err_fctr(example));
 ```
 
-Implementing `F::operator()` isn't hard since the code from the previous example is already good:
+The implementation closely follows the previous example, with one key difference: inputs are now provided explicitly.
 
 ```C++
 class error_functor
@@ -157,7 +155,15 @@ private:
 };
 ```
 
-Note that `run(prg)` has been changed to `run(prg, ex.x)`, thus enabling the passage of values from the training case to the variables.
+Note that `run(prg)` becomes `run(prg, ex.x)`, allowing variable values from the current example to be passed to the program.
+
+In summary, each example provides a different set of input values, and the same team of programs is evaluated across all examples.
+
+| Summary                    |
+| ---                        |
+| Teams → multiple programs  |
+| Variables → dynamic inputs |
+| Evaluator → combines both  |
 
 *(for your ease all the code is in the [examples/symbolic_regression05.cc][source05] file)*
 
