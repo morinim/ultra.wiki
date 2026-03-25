@@ -96,6 +96,8 @@ $$
 model[i] = \sum_{j=0}^{N-1} b_{ij} \cdot f_j(c)
 $$
 
+This corresponds to a standard matrix–vector multiplication.
+
 As before `delta` is a measure of the error based on the absolute value:
 
 ```C++
