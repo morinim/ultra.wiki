@@ -112,7 +112,7 @@ double delta(std::inner_product(a.begin(), a.end(), model.begin(), 0.0,
 [`std::inner_product`][stdinner_product] performs an ordered map/reduce operation on `a` and `model`. Mathematically:
 
 $$
-delta = \sum_{i=0}^{N} \left\lvert a_i - model[i] \right\rvert
+delta = \sum_{i=0}^{N-1} \left\lvert a_i - model[i] \right\rvert
 $$
 
 ---
