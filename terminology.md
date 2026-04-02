@@ -10,7 +10,7 @@ DE is a stochastic, population-based optimization algorithm used to find global 
 
 It's highly efficient for global optimization, easy to implement, parallelisable, and requires minimal parameter tuning. On the other hand itcan require a large number of function evaluations compared to gradient-based methods.
 
-Se [Differential Evolution on Wikipedia](https://en.wikipedia.org/wiki/Differential_evolution).
+See [Differential Evolution on Wikipedia](https://en.wikipedia.org/wiki/Differential_evolution) for a general introduction or our [tutorials] for specific examples.
 
 ## Discriminant function
 
