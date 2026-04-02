@@ -34,6 +34,10 @@ A pair consisting of an [instance](#instance) (with its features) and a [label](
 
 In Ultra the class representing an example is `dataframe::example` (see [dataframe.h][1] and [dataframe.cc][2]).
 
+## Gradient descent
+
+[Gradient descent][7] is an iterative optimization algorithm used in machine learning to minimize a cost function (error) by updating model parameters, like weights and biases, in the direction of the steepest descent, defined by the negative gradient. It acts like descending a mountain in fog, taking steps toward the lowest point.
+
 ## Heterogeneous Genetic Algorithm (HGA)
 
 The domain of genetic algorithms can be extended by employing more complex solution encodings. One such approach involves concatenating multiple heterogeneously encoded gene segments into a single chromosome.
@@ -240,3 +244,4 @@ Stratified sampling is particularly useful when handling imbalanced datasets, wh
 [4]: https://github.com/morinim/ultra/blob/main/src/kernel/hga/individual.cc
 [5]: 8queens_tutorial
 [6]: tutorials
+[7]: https://en.wikipedia.org/wiki/Gradient_descent
