@@ -4,6 +4,14 @@ The following terms are frequently used in Ultra-related documentation.
 
 The class imbalance problem arises when certain classes have significantly more instances than others. In such cases, standard classifiers tend to favour the majority classes while underperforming on the minority ones.
 
+## Differential Evolution (DE)
+
+DE is a stochastic, population-based optimization algorithm used to find global minima for complex, non-differentiable, and continuous numerical functions. It works by iteratively improving a population of candidate solutions through mutation, crossover, and selection, creating new solutions by combining existing ones **without requiring gradient information**. 
+
+It's highly efficient for global optimization, easy to implement, parallelisable, and requires minimal parameter tuning. On the other hand itcan require a large number of function evaluations compared to gradient-based methods.
+
+Se [Differential Evolution on Wikipedia](https://en.wikipedia.org/wiki/Differential_evolution).
+
 ## Discriminant function
 
 A discriminant function is a mathematical function used in statistics and machine learning to classify data points into predefined categories or groups. It helps determine the class to which a new, unseen data point likely belongs, based on its features. In essence, it creates boundaries in the feature space to separate different classes.
