@@ -6,9 +6,9 @@ The class imbalance problem arises when certain classes have significantly more 
 
 ## Differential Evolution (DE)
 
-DE is a stochastic, population-based optimization algorithm used to find global minima for complex, non-differentiable, and continuous numerical functions. It works by iteratively improving a population of candidate solutions through mutation, crossover, and selection, creating new solutions by combining existing ones **without requiring gradient information**. 
+DE is a stochastic, population-based optimisation algorithm used to find global minima for complex, non-differentiable, continuous numerical functions. It iteratively improves a population of candidate solutions through mutation, crossover, and selection, combining existing solutions **without requiring gradient information**.
 
-It's highly efficient for global optimization, easy to implement, parallelisable, and requires minimal parameter tuning. On the other hand itcan require a large number of function evaluations compared to gradient-based methods.
+It is highly efficient for global optimisation, easy to implement, parallelisable, and requires minimal parameter tuning. On the other hand, it can require a large number of function evaluations compared to gradient-based methods.
 
 See [Differential Evolution on Wikipedia](https://en.wikipedia.org/wiki/Differential_evolution) for a general introduction or our [tutorials][6] for specific examples.
 
