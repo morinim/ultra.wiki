@@ -10,7 +10,7 @@ DE is a stochastic, population-based optimization algorithm used to find global 
 
 It's highly efficient for global optimization, easy to implement, parallelisable, and requires minimal parameter tuning. On the other hand itcan require a large number of function evaluations compared to gradient-based methods.
 
-See [Differential Evolution on Wikipedia](https://en.wikipedia.org/wiki/Differential_evolution) for a general introduction or our [tutorials] for specific examples.
+See [Differential Evolution on Wikipedia](https://en.wikipedia.org/wiki/Differential_evolution) for a general introduction or our [tutorials][6] for specific examples.
 
 ## Discriminant function
 
@@ -239,3 +239,4 @@ Stratified sampling is particularly useful when handling imbalanced datasets, wh
 [3]: https://github.com/morinim/ultra/blob/main/src/kernel/hga/individual.h
 [4]: https://github.com/morinim/ultra/blob/main/src/kernel/hga/individual.cc
 [5]: 8queens_tutorial
+[6]: tutorials
