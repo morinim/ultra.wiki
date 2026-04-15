@@ -18,7 +18,7 @@
 * Demetic grouping - Trivial Geography in Genetic Programming [[3](bibliography#3)].
 * Differential evolution [[4](bibliography#4)][[5](bibliography#5)][[8](bibliography#8)].
 * Gaussian Distribution for multi-class classification [[13](bibliography#13)].
-* Self-adaptive crossover operator [[14](wiki/bibliography#14)].
+* Self-adaptive crossover operator [[14](bibliography#14)].
 * Steady state kernel.
 * STGP (Strongly Typed Genetic Programming) [[10](bibliography#10)].
 * Team support [[16](bibliography#16)].
