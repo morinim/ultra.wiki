@@ -647,7 +647,7 @@ All evaluators derive (directly or indirectly) from the `src::evaluator<D>` base
 
 This design allows evaluators to be written once and reused across single-task and multi-task scenarios without conditional logic in user code.
 
-### Sum-of-errors evaluators
+### Aggregate evaluators
 
 ```mermaid
 classDiagram
@@ -657,11 +657,11 @@ note "Evaluators for regression and classification"
     class evaluator {
       #data()*
     }
-       
-    class sum_of_errors_evaluator {
+
+    class aggregate_evaluator {
       +operator()(P)
       +fast(P)
-      +oracle(P)
+      +oracle(P) if available
     }
 
     class mae_evaluator {
@@ -673,7 +673,7 @@ note "Evaluators for regression and classification"
     class mse_evaluator {
     }
 
-    class count_evaluator {
+    class count_error_evaluator {
     }
 
     class gaussian_evaluator {
@@ -683,25 +683,26 @@ note "Evaluators for regression and classification"
     }
   }
 
-  evaluator <|-- sum_of_errors_evaluator
-  sum_of_errors_evaluator <|-- mae_evaluator
-  sum_of_errors_evaluator <|-- rmae_evaluator
-  sum_of_errors_evaluator <|-- mse_evaluator
-  sum_of_errors_evaluator <|-- count_evaluator
+  evaluator <|-- aggregate_evaluator
+  aggregate_evaluator <|-- mae_evaluator
+  aggregate_evaluator <|-- rmae_evaluator
+  aggregate_evaluator <|-- mse_evaluator
+  aggregate_evaluator <|-- count_error_evaluator
   evaluator <|-- gaussian_evaluator
   evaluator <|-- binary_evaluator
 ```
 
-Most regression and classification evaluators in ULTRA are specialisations of `sum_of_errors_evaluator<P, F, D>`
+Most regression and classification evaluators in ULTRA are aliases built from `aggregate_evaluator<P, F, D, A, M>`, including `avg_error_evaluator`, `sum_error_evaluator`, `avg_score_evaluator`, and `sum_score_evaluator`.
 
-where:
+Where:
 
 - `P` is the individual type;
-- `F` is an _error functor_ applied to a single training example;
-- `D` is the dataset type.
+- `F` is an example functor applied to a single dataset example;
+- `D` is the dataset type;
+- `A` selects sum or average aggregation;
+- `M` selects whether the functor result is interpreted as an error or a score.
 
-The evaluator iterates over the dataset, applies the error functor to each example and computes the **average error** using a numerically stable incremental scheme.
-The returned fitness is the negated average error, ensuring that:
+The standard regression aliases (`mae_evaluator`, `rmae_evaluator`, `mse_evaluator`) use average error aggregation. `count_error_evaluator` uses sum error aggregation, so its fitness corresponds to the negative number of classification errors. Error-based evaluators negate the aggregated error, ensuring that:
 
 - higher fitness values are better;
 - the theoretical maximum fitness is `0`;
