@@ -120,6 +120,7 @@ class `src::problem` {
   +problem(dataframe)
   +problem(filepath)
   +problem(input_stream)
+  +ready() expected~void, readiness_error~
   +setup_symbols()
   +setup_terminals()
 }

@@ -91,7 +91,7 @@ you should see something like (actual values will differ):
 ```
 [INFO] Importing dataset...
 [INFO] ...dataset imported
-[INFO] Examples: 208, features: 60, classes: 2
+[INFO] Examples: 208, features: 60, classes: 2, categories: 1
 [INFO] Setting up terminals...
 [INFO] Category 0 variables: `X1` `X2` `X3` `X4` `X5` `X6` `X7` `X8` `X9` `X10` `X11` `X12` `X13` `X14` `X15` `X16` `X17` `X18` `X19` `X20` `X21` `X22` `X23` `X24` `X25` `X26` `X27` `X28` `X29` `X30` `X31` `X32` `X33` `X34` `X35` `X36` `X37` `X38` `X39` `X40` `X41` `X42` `X43` `X44` `X45` `X46` `X47` `X48` `X49` `X50` `X51` `X52` `X53` `X54` `X55` `X56` `X57` `X58` `X59` `X60`
 [INFO] ...terminals ready
@@ -101,10 +101,10 @@ you should see something like (actual values will differ):
 [INFO] Holdout validation settings: 70% training (145), 15% validation (31), 15% test (32)
 [INFO] Number of layers set to 1
 [INFO] Population size set to 740
-   2.001       0:      -51.308                    
-   6.004       0:      -50.317                      
-  14.010       0:     -46.4347                       
-   01:08       3:      -45.186                                
+   2.001       0:      -51.308
+   6.004       0:      -50.317
+  14.010       0:     -46.4347
+   01:08       3:      -45.186
 01:14  3: -45.186  [1x 145gph]
 ```
 
@@ -116,11 +116,13 @@ At last we have a program to classify training examples! Not too difficult, but 
 src::problem prob("sonar.csv", params);
 ```
 
-`src::problem` class is a specialization of the `ultra::problem` class for symbolic regression and classification tasks. The constructor reads/stores a dataset (file `"sonar.csv"`) and other useful information.
+`src::problem` class is a specialization of the `ultra::problem` class for symbolic regression and classification tasks. The constructor reads the dataset ("sonar.csv"), stores it as the training set, clones its schema for the validation and test sets, and automatically initializes the terminal set from the input columns.
+
+In this case the terminals are the variables X1, X2, ..., X60, one for each feature in the dataset.
 
 ---
 
-Classification (and symbolic regression) tasks are tackled through genetic programming. In genetic programming every candidate solution / program needs an alphabet to be expressed ([primitive set][primitive_set]).
+Classification and symbolic regression tasks are tackled through genetic programming. In genetic programming every candidate solution/program needs an alphabet to be expressed ([primitive set][primitive_set]).
 
 The command:
 
@@ -128,7 +130,9 @@ The command:
 prob.setup_symbols();
 ```
 
-sets the default primitive set. Part of this set (the terminal set) is derived from the input data 
+The constructor has already created the terminal set from the dataset. The `setup_symbols()` call completes the default primitive set by adding predefined functions suitable for the data domains.
+
+Because terminals are already present, the current implementation reports that terminal initialization is skipped and then proceeds with function setup:
 
 ```
 [INFO] Setting up terminals...
@@ -140,9 +144,15 @@ and part (the function set) is arbitrarily chosen:
 
 ```
 [INFO] Automatically setting up symbol set...
+[WARNING] Terminals already present, initialisation skipped
+[INFO] Setting up functions...
 [INFO] Category 0 symbols: `FABS` `FADD` `FDIV` `FLN` `FMUL` `FMOD` `FSUB`
-[INFO] ...symbol set ready
+[INFO] ...functions ready
+[INFO] ...symbol set read
 ```
+
+The default function set is selected from the domain of the dataset columns.
+Here the features are numeric, so ULTRA adds numeric primitives.
 
 ---
 
