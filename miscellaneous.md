@@ -4,7 +4,7 @@
 
 ### Create a branch from unstaged/uncommitted changes on main
 
-> Context: I'm working on `main` adding a simple feature. After a few minutes I realize it was not so simple and it should have been better to work into a new branch.
+> Context: I'm working on `main` adding a simple feature. After a few minutes I realize it was not so simple and it would have been better to work on a new branch.
 >
 > This always happens to me and I have no idea how to switch to another branch and take all these uncommitted changes with me leaving the `main` branch clean.
 
@@ -85,7 +85,7 @@ Since `gitk` isn't part of the basic git package, you can also consider:
 git log -p filename
 ```
 
-The `-p` option let git generate the patches for each log entry.
+The `-p` option lets Git generate the patches for each log entry.
 
 ## Emacs related
 
@@ -114,9 +114,9 @@ Add the following sections to the `.gitconfig` file (code from [here][so2]):
                                    \\\"$BASE\\\" nil \\\"$MERGED\\\"))\"
 ```
 
-Now using the `git mergetool` command Emacs will be used (just edit the conflicting merge, save and exit to proceed to the next one).
+Now when you run `git mergetool`, Emacs will be used (just edit the conflicting merge, save and exit to proceed to the next one).
 
-### Convert Dos to Unix line terminator via Emacs
+### Convert DOS to Unix line terminator via Emacs
 
 To convert the line ending for existing files a useful command to remember is:
 
@@ -137,9 +137,13 @@ C-x C-s
 - After Clang / Irony-package upgrades re-run `M-x irony-install-server RET`
 - Insights: [C/C++ Completion in Emacs][c_completion_emacs] and [Github emacs_cpp_completion][emacs_cpp_completion]
 
+### AI assisted development
+
+- We use [my_codex] package for integrating OpenAI Codex CLI into Emacs.
+
 ## Other areas
 
-### Debug vs Release in CMAKE
+### Debug vs Release in CMake
 
 It's generally best to do an *out of source* build. From the `ultra/src` directory:
 
@@ -178,3 +182,4 @@ $ cmake --build build/ --config Debug
 [emacs_cpp_completion]: https://github.com/CachesToCaches/emacs_cpp_completion
 [so1]: https://stackoverflow.com/q/2569459/3235496
 [so2]: https://stackoverflow.com/a/1818855/3235496
+[my_codex]: https://github.com/morinim/my_codex
