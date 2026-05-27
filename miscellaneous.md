@@ -4,11 +4,32 @@
 
 ### Create a branch from unstaged/uncommitted changes on main
 
-> Context: I'm working on `main` adding a simple feature. After a few minutes I realize it was not so simple and it would have been better to work on a new branch.
+> Context: I am working on `main` and adding a simple feature. After a few
+> minutes I realise it is not so simple, and that it would have been better to
+> work on a separate branch.
 >
-> This always happens to me and I have no idea how to switch to another branch and take all these uncommitted changes with me leaving the `main` branch clean.
+> This happens to me all the time: I have uncommitted changes on `main`, but I
+> want to move them to a new branch and leave `main` clean.
 
-See [this question on Stackoverflow][so1] (if the changes are staged, unstage them first using: `git restore --staged filename` or `git restore --staged .` for all files at once).
+See [this question on Stackoverflow][so1]. If the changes are staged, unstage them first:
+
+```sh
+git restore --staged filename
+```
+
+or, for all staged files:
+
+```sh
+git restore --staged .
+```
+
+Then create and switch to a new branch:
+
+```sh
+git switch -c new-feature
+```
+
+Your working tree and index are preserved, so all your uncommitted changes are now on new-feature.
 
 The usual sequence is:
 
@@ -23,65 +44,66 @@ The usual sequence is:
 
 ### How to find the changeset that introduced a bug
 
-It often happens that you realize that something is broken and that it has been broken for a while. With `git bisect`, you can figure out exactly when it became broken. When you know that, it is often much easier to fix the problem.
+It often happens that something is broken and has been broken for a while. With
+`git bisect`, you can find the commit that introduced the bug.
 
-It works like this. You start by marking the current revision as bad since it contains the bug:
+Start by telling Git that the current revision is bad:
 
-```Shell
-$ git bisect bad
-You need to start by "git bisect start"
-Do you want me to do it for you [Y/n]? y
+```sh
+git bisect start
+git bisect bad
 ```
 
-You then jump back in history to a point where you hope the bug is not present:
+Then mark an older revision, where the bug was not present, as good:
 
-```Shell
-$ git checkout HEAD~100
-Note: checking out 'HEAD~100'.
+```sh
+git bisect good HEAD~100
 ```
 
-You have to test your software at this revision and if the bug is not present, then you can mark it as good:
+Git now checks out a revision roughly halfway between the good and bad commits.
 
-```Shell
-$ make tests
-...
-$ git bisect good
-Bisecting: 675 revisions left to test after this (roughly 10 steps)
+Test the software:
+
+```sh
+ctest
 ```
 
-If `HEAD~100` is known to be good you can directly issue the command `git bisect good HEAD~100`.
+Then tell Git whether this revision is good or bad:
 
-When you marked it as good, Git updated your working copy to a place roughly in the middle between the good and bad changesets. You now have to test this changeset and mark it good/bad.
-
-```Shell
-$ make tests
-...
-$ git bisect good
-Bisecting: 337 revisions left to test after this (roughly 9 steps)
+```sh
+git bisect good
 ```
 
-Continue like this until Git has narrowed the search down to a single changeset.
+or:
 
-You still have to do the debugging yourself, but using `git bisect` saves you from keeping track of which changesets you have already tested and which you still need to test.
+```sh
+git bisect bad
+```
 
-When you're finished using the `git bisect` command in a repository, you can use the `git bisect reset` command to drop the information it was using to drive your search.
+Repeat the test-and-mark cycle until Git identifies the first bad commit.
+
+When you are done, return the repository to its normal state:
+
+```sh
+git bisect reset
+```
 
 ### View the change history of a file
 
 Use
 
-```Shell
+```sh
 gitk filename
 ```
 
 or, to follow *filename* past renames:
 
-```Shell
+```sh
 gitk --follow filename
 ```
 Since `gitk` isn't part of the basic git package, you can also consider:
 
-```Shell
+```sh
 git log -p filename
 ```
 
@@ -149,14 +171,14 @@ It's generally best to do an *out of source* build. From the `ultra/src` directo
 
 #### Unix
 
-```Shell
+```sh
 $ cmake -DCMAKE_BUILD_TYPE=Release -B build/ src/
 $ cmake --build build/
 ```
 
 and for Debug:
 
-```Shell
+```sh
 $ cmake -DCMAKE_BUILD_TYPE=Debug -B build/ src/
 $ cmake --build build/
 ```
@@ -165,14 +187,14 @@ $ cmake --build build/
 
 For multi-configuration generators `CMAKE_BUILD_TYPE` doesn't work, build type must be specified at build time:
 
-```Shell
+```sh
 $ cmake -B build/ src/
 $ cmake --build build/ --config Release
 ```
 
 and for Debug:
 
-```Shell
+```sh
 $ cmake -B build/ src/
 $ cmake --build build/ --config Debug
 ```
