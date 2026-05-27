@@ -29,7 +29,7 @@ Then create and switch to a new branch:
 git switch -c new-feature
 ```
 
-Your working tree and index are preserved, so all your uncommitted changes are now on new-feature.
+Your working tree and index are preserved, so all your uncommitted changes are now on `new-feature`.
 
 The usual sequence is:
 
@@ -101,10 +101,11 @@ or, to follow *filename* past renames:
 ```sh
 gitk --follow filename
 ```
+
 Since `gitk` isn't part of the basic git package, you can also consider:
 
 ```sh
-git log -p filename
+git log --follow -p filename
 ```
 
 The `-p` option lets Git generate the patches for each log entry.
