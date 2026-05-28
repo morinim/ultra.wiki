@@ -39,7 +39,7 @@ The usual sequence is:
 - `git switch main`
 - `git merge --squash new-feature` (merge the new feature)
 - `git push origin main`
-- `git branch -d new-feature` (delete the local development branch)
+- `git branch -D new-feature` (delete the local development branch. When using `git merge --squash`, Git does not record a merge relationship between `main` and `new-feature`. Even if all changes from `new-feature` are now present on `main`, `git branch -d new-feature` may refuse to delete the branch because it is not considered merged by ancestry)
 - `git push origin --delete new-feature` (possibly delete the development branch from the central repository)
 
 ### How to find the changeset that introduced a bug
