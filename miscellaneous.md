@@ -162,7 +162,16 @@ C-x C-s
 
 ### AI assisted development
 
-- We use [my_codex] package for integrating OpenAI Codex CLI into Emacs.
+We use [my_codex] package for integrating OpenAI Codex CLI into Emacs.
+
+### Local Emacs project settings
+
+For personal Emacs settings that should not be committed, use `.dir-locals-2.el`. For example, to make `my-codex-project-build` use the `./setup_build`:
+
+```elisp
+((nil . ((compile-command . "./setup_build"))))
+```
+
 
 ## Other areas
 
