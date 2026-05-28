@@ -110,6 +110,19 @@ git log --follow -p filename
 
 The `-p` option lets Git generate the patches for each log entry.
 
+### Ignore local files without changing `.gitignore`
+
+For personal files that should stay untracked, but should not become part of the project-wide `.gitignore`, use `.git/info/exclude`.
+
+For example:
+
+```sh
+echo ".dir-locals-2.el" >> .git/info/exclude
+```
+
+This is useful for editor-local files, local notes, or temporary helper files that are specific to your checkout.
+
+
 ## Emacs related
 
 ![https://xkcd.com/378/](https://imgs.xkcd.com/comics/real_programmers.png)
