@@ -132,4 +132,4 @@ The `data_x` fields are somewhat changed, they're less human readable but automa
 [search_h]: https://github.com/morinim/ultra/blob/main/src/kernel/search.h
 [search_log_tcc]: https://github.com/morinim/ultra/blob/main/src/kernel/search_log.tcc
 [tutorials]: tutorials
-[wopr]: https://github.com/morinim/ultra/wiki/wopr
+[wopr]: wopr
