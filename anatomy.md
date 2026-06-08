@@ -661,7 +661,7 @@ note "Evaluators for regression and classification"
     class aggregate_evaluator {
       +operator()(P)
       +fast(P)
-      +oracle(P) if available
+      +predictor(P) if available
     }
 
     class mae_evaluator {
