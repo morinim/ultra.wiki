@@ -95,7 +95,7 @@ The use of AI or other code-generation tools is permitted. Contributors remain f
 # References
 
 - [Conventional Commits specification](https://www.conventionalcommits.org)
-- [Scan Build](https://clang-analyzer.llvm.org/scan-build.html)
+- [Scan Build](https://clang.llvm.org/docs/analyzer/user-docs/CommandLineUsage.html#scan-build)
 - [Software versioning](https://en.wikipedia.org/wiki/Software_versioning)
 
 ---
