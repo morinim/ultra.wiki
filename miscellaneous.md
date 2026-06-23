@@ -137,6 +137,8 @@ To enable it, copy the template to the repository root:
 cp misc/dot-dir-locals.el .dir-locals.el
 ```
 
+Since the template uses directory-local `eval` forms, Emacs may ask for confirmation before applying it the first time.
+
 ### Using `ediff` as `git mergetool`
 
 Add the following sections to the `.gitconfig` file (code from [here][so2]):
