@@ -127,6 +127,16 @@ This is useful for editor-local files, local notes, or temporary helper files th
 
 ![https://xkcd.com/378/](https://imgs.xkcd.com/comics/real_programmers.png)
 
+Settings
+
+An optional `.dir-locals.el` template is provided for Emacs users. It enables the ULTRA Emacs style and sets project-local C++ settings for `c++-mode` and `c++-ts-mode`, including Flycheck/Clang, C++23, and the project `src/` include path.
+
+To enable it, copy the template to the repository root:
+
+```sh
+cp misc/dot-dir-locals.el .dir-locals.el
+```
+
 ### Using `ediff` as `git mergetool`
 
 Add the following sections to the `.gitconfig` file (code from [here][so2]):
@@ -175,7 +185,7 @@ C-x C-s
 
 ### AI assisted development
 
-We use [my_codex] package for integrating OpenAI Codex CLI into Emacs.
+We use [my_codex] package for integrating OpenAI Codex CLI / Google Antigravity into Emacs.
 
 ### Local Emacs project settings
 
