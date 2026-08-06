@@ -239,4 +239,4 @@ $ cmake --build build/ --config Debug
 [emacs_cpp_completion]: https://github.com/CachesToCaches/emacs_cpp_completion
 [so1]: https://stackoverflow.com/q/2569459/3235496
 [so2]: https://stackoverflow.com/a/1818855/3235496
-[my_codex]: https://github.com/morinim/my_codex
+[my_codex]: https://codeberg.org/eosdev/my_codex
