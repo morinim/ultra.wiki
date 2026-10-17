@@ -15,10 +15,10 @@ s.validation_strategy<src::holdout_validation>(prob);
 const auto result(s.run(5));
 
 std::cout << "\nCANDIDATE SOLUTION\n"
-          << out::c_language << result.best_individual
-          << "\n\nACCURACY\n" << *result.best_measurements.accuracy * 100.0
+          << out::c_language << result.best_individual()
+          << "\n\nACCURACY\n" << *result.best_measurements().accuracy * 100.0
           << '%'
-          << "\n\nFITNESS\n" << *result.best_measurements.fitness << '\n';
+          << "\n\nFITNESS\n" << *result.best_measurements().fitness << '\n';
 ```
 (full example in [examples/sonar05.cc][sonar05.cc])
 

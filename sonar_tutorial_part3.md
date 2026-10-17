@@ -28,10 +28,10 @@ int main()
   const auto result(s.run(5));                   // <-- 4
 
   std::cout << "\nCANDIDATE SOLUTION\n"
-            << out::c_language << result.best_individual
-            << "\n\nACCURACY\n" << *result.best_measurements.accuracy * 100.0
+            << out::c_language << result.best_individual()
+            << "\n\nACCURACY\n" << *result.best_measurements().accuracy * 100.0
             << '%'
-            << "\n\nFITNESS\n" << *result.best_measurements.fitness << '\n';
+            << "\n\nFITNESS\n" << *result.best_measurements().fitness << '\n';
 }
 ```
 

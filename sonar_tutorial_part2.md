@@ -5,7 +5,7 @@ Now let's backtrack a little bit. Somehow we have obtained an interesting indivi
 Example *[examples/sonar02.cc][sonar02.cc]* explains how to proceed:
 
 ```C++
-const auto predictor(s.predictor(result.best_individual));
+const auto predictor(s.predictor(result.best_individual()));
 const auto example(random::element(prob.data.selected()));
 const auto prediction(predictor->tag(example.input));
 
@@ -19,7 +19,7 @@ The [`ultra::src::search`][src_search] class provides the `predictor(individual)
 The key definition is:
 
 ```C++
-const auto predictor(s.predictor(result.best_individual));
+const auto predictor(s.predictor(result.best_individual()));
 ```
 
 The `predictor` object is a `std::unique_ptr<some strange object>` smart pointer but this isn't very important. Rather it accepts an example (`src::example`) and gives the predicted class (`(*predictor)(example)`).

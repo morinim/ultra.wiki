@@ -40,7 +40,7 @@ params.evolution.tournament_size = 3;
 
 ---
 
-Return results of a search are contained in a different structure (`search_stats` defined in [`kernel/search.h`][search_h]). So, for example, the usual access to the best individual / fitness changes from:
+Return results of a search are contained in a different structure (`search_stats` defined in [`kernel/search_stats.h`][search_stats_h]). So, for example, the usual access to the best individual / fitness changes from:
 
 ```C++
 const auto res(search.run());
@@ -54,11 +54,11 @@ to
 ```C++
 const auto res(search.run());
 
-const auto solution(res.best_individual);
-const auto value(*res.best_measurements.fitness);
+const auto solution(res.best_individual());
+const auto value(*res.best_measurements().fitness);
 ```
 
-Note that scores contained in the `search_stats struct` are optional values hence the `*` to get the fitness.
+Note that scores contained in `search_stats` are optional values hence the `*` to get the fitness.
 
 ---
 
@@ -129,7 +129,7 @@ The `data_x` fields are somewhat changed, they're less human readable but automa
 
 
 [fitness_h]: https://github.com/morinim/ultra/blob/main/src/kernel/fitness.h
-[search_h]: https://github.com/morinim/ultra/blob/main/src/kernel/search.h
+[search_stats_h]: https://github.com/morinim/ultra/blob/main/src/kernel/search_stats.h
 [search_log_tcc]: https://github.com/morinim/ultra/blob/main/src/kernel/search_log.tcc
 [tutorials]: tutorials
 [wopr]: wopr

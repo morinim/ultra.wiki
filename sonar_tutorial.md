@@ -213,7 +213,7 @@ The candidate solution / individual isn't so useful: it acts as a [discriminant 
 
 [01]: img/sonar01.png
 [02]: img/sonar02.png
-[dataset]: https://github.com/morinim/ultra/blob/main/src/examples/sonar/sonar.csv
+[dataset]: https://github.com/morinim/ultra/blob/main/data/sonar.csv
 [dataset_csv]: dataset_format
 [discriminant_function]: https://en.wikipedia.org/wiki/Linear_discriminant_analysis#Discriminant_functions
 [imbalance]: terminology#class-imbalance
@@ -221,6 +221,6 @@ The candidate solution / individual isn't so useful: it acts as a [discriminant 
 [part2]: sonar_tutorial_part2
 [primitive_set]: terminology#primitive-set
 [sonar.cc]: https://github.com/morinim/ultra/blob/main/src/examples/sonar/sonar.cc
-[sonar.md]: https://github.com/morinim/ultra/blob/main/src/examples/sonar/sonar.md
+[sonar.md]: https://github.com/morinim/ultra/blob/main/data/sonar.md
 [stratified_sampling]: terminology#stratified-sampling
 [train_valid_test]: https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets

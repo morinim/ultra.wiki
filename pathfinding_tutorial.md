@@ -172,5 +172,5 @@ The full source code for the improved example is contained in the [examples/path
 
 
 [A*]: https://www.redblobgames.com/pathfinding/a-star/introduction.html
-[pathfinding01]: https://github.com/morinim/ultra/blob/main/src/examples/pathfinding01.cc
-[pathfinding02]: https://github.com/morinim/ultra/blob/main/src/examples/pathfinding02.cc
+[pathfinding01]: https://github.com/morinim/ultra/blob/main/src/examples/pathfinding/pathfinding01.cc
+[pathfinding02]: https://github.com/morinim/ultra/blob/main/src/examples/pathfinding/pathfinding02.cc
