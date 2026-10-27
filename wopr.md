@@ -158,7 +158,7 @@ Only the elements described above are interpreted, additional elements are ignor
 ### Plottings
 
 - **Number of runs**. Shows, for each dataset, how many runs have been executed relative to the configured limits. Each dataset is represented by a group of vertical bars on the x-axis. The bars indicate the number of runs: the current runs performed for the dataset and, optionally, the reference runs used for comparison. A horizontal line is drawn for each dataset at the level of the configured maximum number of runs, providing a clear visual indication of the allowed capacity.
-- **Success rate**. Shows the success rate achieved on each dataset. Each dataset is represented by a group of vertical bars on the x-axis. The bars indicate: the current success rate, expressed as a percentage and, optionally, the reference success rate used for comparison.
+- **Success rate / Time per run**. When datasets specify a success threshold, vertical bars show the success rate achieved on each dataset (with optional reference comparisons); datasets without a threshold are marked as "No threshold". If no dataset specifies a threshold, this panel automatically displays **Time per run**: horizontal bars plot the average time in seconds per completed run, with a secondary axis showing estimated remaining execution time for each dataset.
 - **Fitness across datasets**. Provides a compact, side-by-side comparison of fitness statistics across all datasets. Each dataset is displayed in its own subplot, arranged in a square grid for efficient use of space. The x-axis represents the number of runs executed, while the y-axis shows fitness values. For each dataset, the plot displays: the **mean fitness**, shown as a point with vertical error bars representing the standard deviation and the **best fitness**, shown as a separate marker at the same run count. If both current and reference best fitness values are finite and the current best is worse than the reference, the subplot background is highlighted in red. This provides an immediate visual cue for underperforming datasets.
 - **Elite runs**. Displays the top percentile of runs selected as elite in each dataset. For every dataset, a bar plot shows the fitness of the elite runs ranked from best to worst. Each bar is annotated with the accuracy (in percentage) of the corresponding run.
   This visualisation provides a concise view of the quality distribution within the top-performing runs, making it easier to identify consistency among elite results, detect performance gaps between current and reference experiments, spot outliers or unusually strong runs.
@@ -228,6 +228,12 @@ Please enter your selection:
   --threshold <val>
       Set the success threshold. Values ending in '%' are treated as
       accuracy; otherwise, as fitness value.
+      If no dataset has a threshold (from this switch or its config
+      file), the GUI shows average time per completed run in seconds.
+      It also estimates each dataset's remaining time, updating after
+      each completed run. Estimates are pending until the first result.
+      Otherwise, it shows success rates, marking datasets without a
+      threshold as 'No threshold'.
 
 -------------------------------------------------------------------
 > wopr summary <directory> [directory]
@@ -245,8 +251,10 @@ SHALL WE PLAY A GAME?
 ```
 
 ## Related tools
+- [checksum_summary.py]. A command-line utility to verify and update CRC32 checksums in ULTRA summary XML files.
 - [merge_summary.py]. A small command-line utility designed to merge two ULTRA experiment summaries into a single consolidated XML report.
 
 
+[checksum_summary.py]: checksum_summary
 [merge_summary.py]: merge_summary
 [wargames]: https://en.wikipedia.org/wiki/WarGames
