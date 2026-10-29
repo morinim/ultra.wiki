@@ -254,7 +254,7 @@ int main()
 
   // TRAINING DATA: Columns = { R (target), theta, v0, g }
   // Target R is column 0 (category 0: length).
-  src::raw_data training =
+  const src::raw_data training =
   {
     {"R",     "THETA", "V0",   "G"},
     { 5.0968, 0.2618,  10.0,   9.81},  // 15 deg (2*theta = 30 deg)
