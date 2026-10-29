@@ -1,14 +1,14 @@
 ## Overview
 
-|Level            | Genetic Programming               | Genetic Algorithms   | Heterogeneous GAs | Differential Evolution         |
-| ---             | ---                               | ---                  | ---               | ---                            |
-|**Introductory** | [Symbolic regression][8]          | [String guessing][5] | [8 Queens][4]     | [Mathematical optimization][9] |
-|                 |                                   | [Knapsack][10]       |                   | [Knapsack][10]                 |
-|                 |                                   | [8 Queens][4]        |                   |                                |
-|                 |                                   | [Pathfinding][2]     |                   |                                |
-|**Intermediate** | [Classification - Sonar][1]       | [Polyomino][6]       |                   | [Scheduling][3]                |
-|                 |                                   | [Nonogram][7]        |                   |                                |
-|**Advanced**     |                                   |                      |                   |                                |
+|Level            | Genetic Programming                   | Genetic Algorithms   | Heterogeneous GAs | Differential Evolution         |
+| ---             | ---                                   | ---                  | ---               | ---                            |
+|**Introductory** | [Symbolic regression][8]              | [String guessing][5] | [8 Queens][4]     | [Mathematical optimization][9] |
+|                 |                                       | [Knapsack][10]       |                   | [Knapsack][10]                 |
+|                 |                                       | [8 Queens][4]        |                   |                                |
+|                 |                                       | [Pathfinding][2]     |                   |                                |
+|**Intermediate** | [Classification - Sonar][1]           | [Polyomino][6]       |                   | [Scheduling][3]                |
+|                 | [Symbolic regression - Ballistic][11] | [Nonogram][7]        |                   |                                |
+|**Advanced**     |                                       |                      |                   |                                |
 
 ## Also consider
 
@@ -26,5 +26,6 @@
 [8]: symbolic_regression
 [9]: rastrigin_tutorial
 [10]: knapsack_tutorial
+[11]: ballistic_sr
 [bibliography]: bibliography
 [terminology]: terminology
