@@ -56,7 +56,9 @@ Because constraints are enforced at the structural level, **no unphysical trees 
 
 In ULTRA, program execution begins at the root instruction:
 
-$$\text{start locus} = (\text{code\_length} - 1,\; \mathtt{symbol::default\_category})$$
+```
+start locus = (code_length - 1, symbol::default_category)
+```
 
 where `symbol::default_category` is `0`.
 
