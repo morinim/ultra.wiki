@@ -1,6 +1,6 @@
 # Strongly typed GP: categories, physical dimensions, and the ballistic range
 
-<img src="https://upload.wikimedia.org/wikipedia/commons/6/61/Ideal_projectile_motion_for_different_angles.svg" alt="Projectile motion">
+[![Projectile motion](https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Ideal_projectile_motion_for_different_angles.svg/960px-Ideal_projectile_motion_for_different_angles.svg.png)](https://commons.wikimedia.org/wiki/File:Ideal_projectile_motion_for_different_angles.svg)
 
 In classical symbolic regression, the evolutionary engine has no innate understanding of physical reality. Given columns of numbers, an unconstrained Genetic Programming (GP) algorithm will happily compute expressions like:
 
@@ -38,51 +38,17 @@ ULTRA represents GP individuals using a [**Straight Line Program** genome](https
 locus = (instruction_index, category)
 ```
 
+| Instruction Index (Row) | Category `0` *(Target / Length)* | Category `1` *(Dimensionless)* | Category `2` *(Velocity)* | $\dots$ | Category $C-1$ |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| **Row 0** | `(0, 0)` | `(0, 1)` | `(0, 2)` | $\dots$ | `(0, C-1)` |
+| **Row 1** | `(1, 0)` | `(1, 1)` | `(1, 2)` | $\dots$ | `(1, C-1)` |
+| $\vdots$ | $\vdots$ | $\vdots$ | $\vdots$ | $\ddots$ | $\vdots$ |
+| **Row $N-1$** | **`(N-1, 0)`** *(start locus)* | `(N-1, 1)` | `(N-1, 2)` | $\dots$ | `(N-1, C-1)` |
+
 In ULTRA:
 1. every instruction at column $c$ produces a value of category $c$ by construction;
-2. when a function requires an argument of category $c_{\text{arg}}$, it is structurally constrained to select either an input terminal of category $c_{\text{arg}}$ or the output of a preceding instruction in column $c_{\text{arg}}$;
+2. when a function requires an argument of category $c_{\text{arg}}$, it is structurally constrained to select either an input terminal of category $c_{\text{arg}}$ or the output of a preceding instruction in column $c_{\text{arg}}$ (i.e. row $j < i$);
 3. recombination (crossover) and mutation operators preserve category alignments across loci.
-
-```mermaid
-flowchart TD
-    subgraph Col0["Column 0 : Category 0 (Target / Length)"]
-        direction TB
-        Term0["Terminals (Cat 0)"]
-        L0_0["Locus (0, 0) : Cat 0"]
-        L1_0["Locus (1, 0) : Cat 0"]
-        Lroot["Locus (N-1, 0) : Cat 0 [Start / Root]"]
-        Term0 ~~~ L0_0 ~~~ L1_0 ~~~ Lroot
-    end
-
-    subgraph Col1["Column 1 : Category 1 (Dimensionless)"]
-        direction TB
-        Term1["Terminals (Cat 1: THETA)"]
-        L0_1["Locus (0, 1) : Cat 1"]
-        L1_1["Locus (1, 1) : Cat 1"]
-        LN_1["Locus (N-1, 1) : Cat 1"]
-        Term1 ~~~ L0_1 ~~~ L1_1 ~~~ LN_1
-    end
-
-    subgraph Col2["Column 2 : Category 2 (Velocity)"]
-        direction TB
-        Term2["Terminals (Cat 2: V0)"]
-        L0_2["Locus (0, 2) : Cat 2"]
-        L1_2["Locus (1, 2) : Cat 2"]
-        LN_2["Locus (N-1, 2) : Cat 2"]
-        Term2 ~~~ L0_2 ~~~ L1_2 ~~~ LN_2
-    end
-
-    Term1 -->|"terminal arg (Cat 1)"| L0_1
-    Term2 -->|"terminal arg (Cat 2)"| L0_2
-    Term0 -->|"terminal arg (Cat 0)"| L1_0
-    L0_1 -->|"typed backward ref (Cat 1, row 0 < 1)"| L1_0
-    L1_0 -->|"typed backward ref (Cat 0, row 1 < N-1)"| Lroot
-    Lroot --> Result(["Evaluated Target Result (Category 0)"])
-
-    style L1_0 fill:#fff9c4,stroke:#fbc02d,stroke-width:2px
-    style Lroot fill:#e1f5fe,stroke:#01579b,stroke-width:2px
-    style Result fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
-```
 
 Because constraints are enforced at the structural level, **no unphysical trees are ever built, and no fitness penalties are required**.
 
