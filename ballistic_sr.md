@@ -2,7 +2,7 @@
 
 [![Projectile motion](https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Ideal_projectile_motion_for_different_angles.svg/960px-Ideal_projectile_motion_for_different_angles.svg.png)](https://commons.wikimedia.org/wiki/File:Ideal_projectile_motion_for_different_angles.svg)
 
-In classical symbolic regression, the evolutionary engine has no innate understanding of physical reality. Given columns of numbers, an unconstrained Genetic Programming (GP) algorithm will happily compute expressions like:
+In classical symbolic regression, the evolutionary engine has no innate understanding of physical reality. Given columns of numbers, an unconstrained genetic programming algorithm will happily compute expressions like:
 
 $$\sin(v) + \exp(g) - t$$
 
