@@ -226,9 +226,8 @@ src::search s(prob);
 
 const auto result(s.run());
 
-std::cout << "\nCANDIDATE SOLUTION\n"
-          << out::c_language << result.best_individual()
-          << "\n\nFITNESS\n" << *result.best_measurements().fitness << '\n';
+std::cout << "Discovered Law:\n"
+          << out::c_language << result.best_individual() << '\n';
 ```
 
 ---
@@ -302,9 +301,8 @@ int main()
 
   const auto result(s.run());
 
-  std::cout << "\nCANDIDATE SOLUTION\n"
-            << out::c_language << result.best_individual()
-            << "\n\nFITNESS\n" << *result.best_measurements().fitness << '\n';
+  std::cout << "Discovered Law:\n"
+            << out::c_language << result.best_individual() << '\n';
 }
 ```
 
