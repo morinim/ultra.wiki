@@ -1,12 +1,12 @@
 # Strongly typed GP: categories, physical dimensions, and the ballistic range
 
-![Ballistic Trajectory](https://upload.wikimedia.org/wikipedia/commons/6/61/Ideal_projectile_motion_for_different_angles.svg)
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/61/Ideal_projectile_motion_for_different_angles.svg" alt="Projectile motion">
 
 In classical symbolic regression, the evolutionary engine has no innate understanding of physical reality. Given columns of numbers, an unconstrained Genetic Programming (GP) algorithm will happily compute expressions like:
 
 $$\sin(v) + \exp(g) - t$$
 
-While such an expression might superficially fit a finite set of training points through overfitting, it's [physically nonsensical](https://math.stackexchange.com/a/238400): one cannot take the sine of a velocity, exponentiate an acceleration, or subtract time from a dimensionless transcendental quantity.
+While such an expression might superficially fit a finite set of training points through overfitting, it's physically nonsensical: one cannot take the sine of a velocity, exponentiate an acceleration, or subtract time from a dimensionless transcendental quantity.
 
 In real-world engineering and scientific discovery, variables possess **physical units**. By enforcing [dimensional consistency](https://en.wikipedia.org/wiki/Dimensional_analysis) as a compile-time type system, we can eliminate millions of unphysical candidate expressions before evaluation even begins.
 
@@ -25,21 +25,64 @@ To take full advantage of typing in ULTRA, it's essential to distinguish between
 
 ### The core distinction
 
-* A **domain** defines how a value is stored in memory and which low-level C++ operations can execute on it (e.g. IEEE 754 floating-point arithmetic).
-* A **category** defines whether two values of the *same* machine domain are semantically or dimensionally interchangeable.
+* A **domain** defines how a value is stored in memory and which low-level C++ operations can execute on it (e.g. IEEE 754 floating-point arithmetic);
+* a **category** defines whether two values of the *same* machine domain are semantically or dimensionally interchangeable.
 
 For example, a distance ($10.5\text{ m}$) and a duration ($2.3\text{ s}$) both belong to the `d_double` domain. However, they belong to different categories (`Length` vs `Time`).
 
 ### How ULTRA enforces categories structurally
 
-ULTRA represents GP individuals using a **Straight Line Program** genome, a 2D matrix of instructions indexed by locus:
+ULTRA represents GP individuals using a [**Straight Line Program** genome](https://github.com/morinim/ultra/wiki/bibliography#1), a 2D matrix of instructions indexed by locus:
 
-$$\text{locus} = (\text{instruction\_index}, \text{category})$$
+```
+locus = (instruction_index, category)
+```
 
 In ULTRA:
 1. every instruction at column $c$ produces a value of category $c$ by construction;
 2. when a function requires an argument of category $c_{\text{arg}}$, it is structurally constrained to select either an input terminal of category $c_{\text{arg}}$ or the output of a preceding instruction in column $c_{\text{arg}}$;
 3. recombination (crossover) and mutation operators preserve category alignments across loci.
+
+```mermaid
+flowchart TD
+    subgraph Col0["Column 0 : Category 0 (Target / Length)"]
+        direction TB
+        Term0["Terminals (Cat 0)"]
+        L0_0["Locus (0, 0) : Cat 0"]
+        L1_0["Locus (1, 0) : Cat 0"]
+        Lroot["Locus (N-1, 0) : Cat 0 [Start / Root]"]
+        Term0 ~~~ L0_0 ~~~ L1_0 ~~~ Lroot
+    end
+
+    subgraph Col1["Column 1 : Category 1 (Dimensionless)"]
+        direction TB
+        Term1["Terminals (Cat 1: THETA)"]
+        L0_1["Locus (0, 1) : Cat 1"]
+        L1_1["Locus (1, 1) : Cat 1"]
+        LN_1["Locus (N-1, 1) : Cat 1"]
+        Term1 ~~~ L0_1 ~~~ L1_1 ~~~ LN_1
+    end
+
+    subgraph Col2["Column 2 : Category 2 (Velocity)"]
+        direction TB
+        Term2["Terminals (Cat 2: V0)"]
+        L0_2["Locus (0, 2) : Cat 2"]
+        L1_2["Locus (1, 2) : Cat 2"]
+        LN_2["Locus (N-1, 2) : Cat 2"]
+        Term2 ~~~ L0_2 ~~~ L1_2 ~~~ LN_2
+    end
+
+    Term1 -->|"terminal arg (Cat 1)"| L0_1
+    Term2 -->|"terminal arg (Cat 2)"| L0_2
+    Term0 -->|"terminal arg (Cat 0)"| L1_0
+    L0_1 -->|"typed backward ref (Cat 1, row 0 < 1)"| L1_0
+    L1_0 -->|"typed backward ref (Cat 0, row 1 < N-1)"| Lroot
+    Lroot --> Result(["Evaluated Target Result (Category 0)"])
+
+    style L1_0 fill:#fff9c4,stroke:#fbc02d,stroke-width:2px
+    style Lroot fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    style Result fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+```
 
 Because constraints are enforced at the structural level, **no unphysical trees are ever built, and no fitness penalties are required**.
 
