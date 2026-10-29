@@ -221,8 +221,8 @@ It's **structurally impossible** for ULTRA to formulate an unphysical expression
 ### Step 5: run the evolutionary search
 
 ```C++
-src::search s(prob);
 prob.params.evolution.generations = 200;
+src::search s(prob);
 
 const auto result(s.run());
 
@@ -297,9 +297,8 @@ int main()
   prob.insert<real::mul>(dim::length, {dim::length, dim::dimensionless});
 
   // SEARCH.
-  src::search s(prob);
-
   prob.params.evolution.generations = 200;
+  src::search s(prob);
 
   const auto result(s.run());
 
