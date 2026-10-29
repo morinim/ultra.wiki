@@ -128,9 +128,9 @@ enum dim : ultra::symbol::category_t
 {
   length        = 0,  // Target output category (root instruction)
   dimensionless = 1,  // THETA, pure scalars, transcendental domain/range
-  velocity      = 2,  // V0
-  acceleration  = 3,  // G
-  energy_spec   = 4   // V0^2 (intermediate dimension L^2 T^-2)
+  velocity      = 2,  // v0
+  acceleration  = 3,  // g
+  energy_spec   = 4   // v0^2 (intermediate dimension L^2 T^-2)
 };
 ```
 
@@ -242,11 +242,11 @@ The complete implementation is available in [`src/examples/ballistic_sr.cc`][sou
 
 enum dim : ultra::symbol::category_t
 {
-  length        = 0,  // Target output category (root)
+  length        = 0,  // Target output category (root instruction)
   dimensionless = 1,  // THETA, pure scalars, transcendental domain/range
-  velocity      = 2,  // V0
-  acceleration  = 3,  // G
-  energy_spec   = 4   // V0^2 (L^2 T^-2)
+  velocity      = 2,  // v0
+  acceleration  = 3,  // g
+  energy_spec   = 4   // v0^2 (L^2 T^-2)
 };
 
 int main()
@@ -263,8 +263,8 @@ int main()
     {10.1937, 0.7854,  10.0,   9.81},  // 45 deg (2*theta = 90 deg)
     { 8.8280, 1.0472,  10.0,   9.81},  // 60 deg
     {40.7747, 0.7854,  20.0,   9.81},  // 45 deg, v0=20
-    {11.1895, 0.5236,  10.0,   7.74},  // Different g
-    {20.3874, 0.7854,  10.0,   4.905}  // Different g
+    {11.1895, 0.5236,  10.0,   7.74},  // Synthetic g
+    {20.3874, 0.7854,  10.0,   4.905}  // Half-g
   };
 
   src::dataframe::params df_params;
