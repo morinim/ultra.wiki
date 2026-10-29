@@ -173,7 +173,7 @@ Under `strong_data_typing()`, ULTRA assigns categories sequentially to each colu
 
 > [!IMPORTANT]
 > **The terminal rule in ULTRA:**
-> If a category is accepted as an input argument by *any* registered function, that category **must** have at least one terminal in the symbol set. At instruction `0`, when no prior instructions exist, arguments can only be drawn from terminals.
+> if a category is accepted as an input argument by *any* registered function, that category **must** have at least one terminal in the symbol set. At instruction `0`, when no prior instructions exist, arguments can only be drawn from terminals.
 
 We supply ephemeral random constants or literals for categories that serve as function inputs:
 
