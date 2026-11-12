@@ -107,7 +107,7 @@ To access information about the columns structure, use the `columns` member func
 
 ```C++
 std::cout << "Name of the first column: " << d.columns[0].name()
-          << "\nCategory of the first column: " << d.columns[0].domain();
+          << "\nDomain of the first column: " << d.columns[0].domain();
 
 std::cout << "\nThere are " << d.columns.size() << " columns\n";
 ```

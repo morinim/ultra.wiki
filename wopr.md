@@ -108,7 +108,7 @@ wopr*  sonar.csv  sonar.xml  petalrose.csv  petalrose.xml  iris.csv  iris.xml
 ~/wopr/$ ./wopr run --nogui
 ```
 
-This performs parallel tests on `sonar.csv`, `petalrose.csv` and `iris.csv`. The `--nogui` switch launches `wopr` in text-only mode.
+This performs parallel tests on `sonar.csv`, `petalrose.csv` and `iris.csv`. The `--nogui` switch launches `wopr` in text-only mode (use `--threads <nr>` or `-j <nr>` to limit concurrent searches).
 
 ### XML settings file
 
@@ -225,6 +225,9 @@ Please enter your selection:
       Specify a directory containing reference results.
   --runs <nr>
       Perform the specified number of evolutionary runs.
+  --threads <nr>, -j <nr>
+      Set the maximum number of concurrent searches (defaults to
+      hardware threads).
   --threshold <val>
       Set the success threshold. Values ending in '%' are treated as
       accuracy; otherwise, as fitness value.

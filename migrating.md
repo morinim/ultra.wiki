@@ -4,7 +4,7 @@ Many of the [examples][tutorials] have been ported to Ultra and are a good start
 
 ## General aspects
 
-The majority of class specializations have their own namespace. So instead of `vita::de_problem`, `vita::de_search`, `vita::de_individual`, `ultra::src_search` you should use `ultra:de::problem`, `ultra:de::search`, `ultra::de::individual`, `ultra::src::search`.
+The majority of class specializations have their own namespace. So instead of `vita::de_problem`, `vita::de_search`, `vita::de_individual`, `ultra::src_search` you should use `ultra::de::problem`, `ultra::de::search`, `ultra::de::individual`, `ultra::src::search`.
 
 ---
 
@@ -76,7 +76,7 @@ should be replaced with
 
 ```C++
 model_measurements<double> threshold;
-mm.fitness = -0.5;
+threshold.fitness = -0.5;
 // ...
 src::search s(prob);
 const auto result(s.run(10, threshold));

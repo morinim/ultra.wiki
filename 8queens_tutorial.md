@@ -56,11 +56,11 @@ auto f = [](const ga::individual &x)
 {
   double attacks(0);
 
-  for (int queen(0); queen < NQUEENS - 1; ++queen)
+  for (int queen(0); queen < NQUEENS - 1; ++queen)  // skips the last queen
   {
     const int row(x[queen]);
 
-    for (int i(queen + 1); i < NQUEENS; ++i)  // skips the last queen
+    for (int i(queen + 1); i < NQUEENS; ++i)
     {
       const int other_row(x[i]);
 

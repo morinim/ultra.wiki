@@ -89,7 +89,7 @@ const maze m =
 };
 ```
 
-The full source for this example is contained in the [examples/pathfinding01.cc][pathfinding01] file.
+The full source for this example is contained in the [examples/pathfinding/pathfinding01.cc][pathfinding01] file.
 
 As you can see, a small population can find a good solution in a few generations (in the example, it isn't the best one since there is a small detour):
 
@@ -168,7 +168,7 @@ The modification is very effective:
 
 As before, the solution could be sub-optimal but it's often quite good.
 
-The full source code for the improved example is contained in the [examples/pathfinding02.cc][pathfinding02] file.
+The full source code for the improved example is contained in the [examples/pathfinding/pathfinding02.cc][pathfinding02] file.
 
 
 [A*]: https://www.redblobgames.com/pathfinding/a-star/introduction.html

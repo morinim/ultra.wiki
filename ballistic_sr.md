@@ -71,7 +71,7 @@ where `symbol::default_category` is `0`.
 
 Physical quantities obey well-defined algebraic rules:
 
-### A. Transcendental functions (Dimentionless → Dimentionless)
+### A. Transcendental functions (Dimensionless → Dimensionless)
 Trigonometric and [transcendental functions](https://en.wikipedia.org/wiki/Transcendental_function) ($\sin, \cos, \exp, \ln$) are defined via Taylor series:
 
 $$\sin(x) = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \cdots$$
