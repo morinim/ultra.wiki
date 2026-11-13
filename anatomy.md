@@ -888,6 +888,11 @@ sequenceDiagram
 ```
 
 
+## Refinement
+
+Refinement complements evolution with targeted optimisation of selected individuals. With a callback registered through `basic_search::refinement`, supporting strategies can trigger refinement after a configurable period of stagnation, selecting candidates by tournament from a strategy-chosen subgroup. The `refiner` delegates optimisation to the callback; for example, `de::numerical_refinement_backend` tunes an individual's scalar parameters using bounded Differential Evolution and accepts only fitness improvements. Settings in `problem::params.refinement` control candidate selection, scheduling and the numerical optimiser.
+
+
 # Evolution strategies
 
 <img align="middle" width="50%" src="img/evolution_strategy.png" alt="evolution_strategy → How to select, combine and replace individuals">
