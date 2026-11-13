@@ -190,65 +190,19 @@ GREETINGS PROFESSOR FALKEN.
 
 Please enter your selection:
 
-> wopr monitor [path]
 
-  OBSERVE A RUNNING TEST IN REAL-TIME
-  The path must point to a directory containing a search log produced by
-  ULTRA. If omitted, the current working directory is used.
-  Omit the file extension when specifying a test path (e.g. use
-  "/path/test" instead of "/path/test.csv").
+wopr [OPTIONS] SUBCOMMAND
 
-  Available switches:
 
-  --dynamic    <filepath>
-  --layers     <filepath>
-  --population <filepath>
-      Monitor files with non-default names.
-  --window <nr>
-      Restrict the monitoring window to the last `nr` generations.
+OPTIONS:
+  -h,     --help              Print this help message and exit
+          --imguidemo         Enable ImGUI demo panel
 
--------------------------------------------------------------------
-> wopr run [path]
+SUBCOMMANDS:
+  monitor                     Observe a running test in real-time
+  run                         Execute tests on dataset(s)
+  summary                     Display or compare stats for completed tests
 
-  EXECUTE TESTS ON THE SPECIFIED DATASET(s)
-  The argument must be a folder containing at least one .csv dataset
-  (and optionally a config file), or a specific dataset file. If omitted,
-  the current directory is used.
-
-  Available switches:
-
-  --generations <nr>
-      Set the maximum number of generations in a run.
-  --nogui
-      Disable the graphical user interface (headless mode).
-  --reference <directory>
-      Specify a directory containing reference results.
-  --runs <nr>
-      Perform the specified number of evolutionary runs.
-  --threads <nr>, -j <nr>
-      Set the maximum number of concurrent searches (defaults to
-      hardware threads).
-  --threshold <val>
-      Set the success threshold. Values ending in '%' are treated as
-      accuracy; otherwise, as fitness value.
-      If no dataset has a threshold (from this switch or its config
-      file), the GUI shows average time per completed run in seconds.
-      It also estimates each dataset's remaining time, updating after
-      each completed run. Estimates are pending until the first result.
-      Otherwise, it shows success rates, marking datasets without a
-      threshold as 'No threshold'.
-
--------------------------------------------------------------------
-> wopr summary <directory> [directory]
-
-  DISPLAY OR COMPARE STATS FOR COMPLETED TESTS
-  Displays a high-level overview of the first directory. If a second
-  directory is provided, a comparison is performed.
-
---help
-    Display this help screen.
---imguidemo
-    Enable ImGUI demo panel.
 
 SHALL WE PLAY A GAME?
 ```

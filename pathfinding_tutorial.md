@@ -32,7 +32,7 @@ That, despite being a rough approximation, it's enough for an example:
 
 ```C++
 const auto length(m.size() * m[0].size());
-ga_problem prob(length, {0, 4});
+ga::problem prob(length, {0, 4});
 ```
 
 The `run` function performs, on the map/grid, the moves encoded in an individual (from a starting point to the final point reached):

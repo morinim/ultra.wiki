@@ -20,7 +20,7 @@ std::cout << "\nCANDIDATE SOLUTION\n"
           << '%'
           << "\n\nFITNESS\n" << *result.best_measurements().fitness << '\n';
 ```
-(full example in [examples/sonar05.cc][sonar05.cc])
+(full example in [examples/sonar/sonar05.cc][sonar05.cc])
 
 Here we use the `src::basic_search` class (instead of the usual `src::search`) because we want to specify the evaluator.
 

@@ -103,7 +103,7 @@ a surrogate empty output column is added at the beginning and `has_value(d.front
 
 ### Columns
 
-To access information about the columns structure, use the `columns` member function:
+To access information about the columns structure, use the `columns` member:
 
 ```C++
 std::cout << "Name of the first column: " << d.columns[0].name()

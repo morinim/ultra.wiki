@@ -79,7 +79,7 @@ int main()
 
 All the classes and functions are placed into the `ultra` namespace.
 
-Now compiling and executing the code (for your ease the above code is in the [examples/sonar.cc][sonar.cc] file):
+Now compiling and executing the code (for your ease the above code is in the [examples/sonar/sonar.cc][sonar.cc] file):
 
 ```shell
 $ cd build/examples

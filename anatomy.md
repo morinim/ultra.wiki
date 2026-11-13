@@ -78,7 +78,7 @@ problem "1" *-- "1" symbol_set
 w_symbol "1" *-- "1" symbol
 ```
 
-Being an evolutionary framework, Ultra performs its work with the help of the `ultra::evolution` and `ultra::population` classes.
+Being an evolutionary framework, Ultra performs its work with the help of the `ultra::evolution` and `ultra::layered_population` classes.
 
 
 # Problem
@@ -154,7 +154,7 @@ The default population is organized in multiple subgroups or layers. In the pict
 
 ![A subgroup/layer with trivial geography scheme][layer_trivial_geography]
 
-This behaviour can be disabled by setting `parameters::population::mate_zone` to a sufficiently large value. Each layer is implemented in the [`linear_population`][linear_population] class.
+This behaviour can be disabled by setting `parameters::evolution::mate_zone` to a sufficiently large value. Each layer is implemented in the [`linear_population`][linear_population] class.
 
 The global population is implemented in the [`layered_population`][layered_population] class. The first and last layers are highlighted in distinct colours to reflect their special handling in some algorithms. Notably, the ALPS algorithm segregates individuals based on their ages:
 
@@ -164,7 +164,7 @@ The global population is implemented in the [`layered_population`][layered_popul
 
 In contrast, the standard [`evolutionary strategy`][evolutionary_strategy] treats each layer in the same way.
 
-Regardless of the chosen strategy, all layers are **are evolved in parallel**. Possible interactions among layers depend on the strategy. For example, using the _standard evolutionary strategy_ and the _differential evolutionary strategy_, there is no direct interaction; with ALPS the `i`-th layer may sometimes access the `i-1`-th layer for selection / recombination and upper layers for replacement.
+Regardless of the chosen strategy, all layers **are evolved in parallel**. Possible interactions among layers depend on the strategy. For example, using the _standard evolutionary strategy_ and the _differential evolutionary strategy_, there is no direct interaction; with ALPS the `i`-th layer may sometimes access the `i-1`-th layer for selection / recombination and upper layers for replacement.
 
 The `linear_population` class provides a mutex via the method (```[[nodiscard]] auto &mutex() const```) which must be used to coordinate access in multi-threaded environments.
 
@@ -344,15 +344,14 @@ class `gp::individual` {
   -genome_ : matrix~gene~
   -active_crossover_type_ : crossover_t
 
-  +parameters() unsigned
+  +size() unsigned
   +categories() unsigned
   +empty() bool
   +clear()
   +pack(sink) hash_t
   +is_valid() bool
-  +exons() exon_view
   +cexons() const_exon_view
-  +mutate(random_engine)
+  +mutation()
   +crossover()
 }
 

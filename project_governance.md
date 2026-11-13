@@ -65,6 +65,6 @@ Last Updated: 2025-01-02
 
 [contributing]: https://github.com/morinim/ultra/blob/main/CONTRIBUTING.md
 [MPLv2]: https://www.mozilla.org/MPL/2.0/
-[LICENSE]: https://github.com/morinim/ultra/blob/master/LICENSE
+[LICENSE]: https://github.com/morinim/ultra/blob/main/LICENSE
 [morinim]: https://github.com/morinim
 [site]: https://www.ultraevolution.org

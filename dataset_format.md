@@ -27,7 +27,7 @@ As a best practice, remove punctuation (other than apostrophes) from your data. 
 
 ### NOTES
 
-The CSV parser has been improved and now it can detect headers and identify delimiters (take a look at [pocket_csv.h][pocket_csv] for further details). Anyway the above suggestions guarantee a hassle-free experience.
+The CSV parser automatically detects headers and identifies delimiters (take a look at [pocket_csv.h][pocket_csv] for further details). The above suggestions guarantee a hassle-free experience.
 
 <img align="left" src="img/xml_format.png">
 

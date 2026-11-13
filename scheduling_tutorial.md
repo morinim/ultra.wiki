@@ -1,5 +1,5 @@
 # Scheduling concurrent jobs for several machines
-*(example adapted from [Differential Evolution in Discrete Optimization by Daniel Lichtblau](https://github.com/morinim/vita/wiki/bibliography#8))*
+*(example adapted from [Differential Evolution in Discrete Optimization by Daniel Lichtblau](bibliography#8))*
 
 ![Scheduling Tasks via Differential Evolution](img/scheduling.png)
 
@@ -64,7 +64,7 @@ double f(ultra::de::individual start)
       ret -= end - 24.0;
   }
 
-  return ret
+  return ret;
 }
 ```
 
@@ -169,7 +169,7 @@ int main()
 }
 ```
 
-The full source for this example is contained in the [examples/scheduling.cc](https://github.com/morinim/ultra/blob/master/src/examples/scheduling.cc) file.
+The full source for this example is contained in the [examples/scheduling.cc](https://github.com/morinim/ultra/blob/main/src/examples/scheduling.cc) file.
 
 ![A possible scheduling](img/scheduling01.png)
 

@@ -35,7 +35,7 @@ int main()
 }
 ```
 
-(the above code is in the [examples/sonar03.cc][sonar03.cc] file)
+(the above code is in the [examples/sonar/sonar03.cc][sonar03.cc] file)
 
 1. `prob.params.population.init_subgroups = 3;`
 
@@ -55,7 +55,7 @@ int main()
 
 
 ### Evolution customization
-(full example in [examples/sonar04.cc][sonar04.cc])
+(full example in [examples/sonar/sonar04.cc][sonar04.cc])
 
 Changing some aspects of the evolution process can be beneficial. Two interesting changes can be:
 

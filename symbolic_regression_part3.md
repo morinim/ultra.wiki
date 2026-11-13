@@ -126,7 +126,7 @@ prob.params.team.individuals = N;
 
 to inform the search engine of the team size.
 
-*(for your ease, all the code is in the [examples/symbolic_regression04.cc][source04] file)*
+*(for your ease, all the code is in the [examples/symbolic_regression/symbolic_regression04.cc][source04] file)*
 
 ---
 

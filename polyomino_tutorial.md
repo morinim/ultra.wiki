@@ -187,7 +187,7 @@ piece_masks[i][j] = /* j-th configuration of the i-th piece */
 
 This setup reduces the search space from $2^{117}$ to about $6.19E28 ≈ 2^{96}$ elements.
 
-### Genetic Algoritms (GA) related coding
+### Genetic Algorithms (GA) related coding
 
 The `for` loop defines the chromosome format:
 
@@ -199,7 +199,7 @@ prob.params.evolution.generations  = 1000;
 // The chromosome is a sequence of bounded integers (indices) used to access
 // the `piece_masks` data structure.
 for (const auto &piece : piece_masks)
-  prob.insert( interval(0, piece.size()) );
+  prob.insert({0, piece.size()});
 ```
 
 Graphically:
@@ -386,7 +386,7 @@ auto f = [](const ga::individual &ind)
 {
   shape board(board_height, board_width);
 
-  for (std::size_t i(0); i < ind.size(); ++i)
+  for (std::size_t i(0); i < ind.parameters(); ++i)
   {
     const auto mask(piece_masks[i][ind[i]]);
 
@@ -413,7 +413,7 @@ Last but not least we observe that identifying when a restart is appropriate is 
 
 In this situation ALPS meta-heuristics helps to avoid premature convergence (see [9]).
 
-(the source code of the improved example is contained in the [examples/polyomino02.cc][polyomino02] file)
+(the source code of the improved example is contained in the [examples/polyomino/polyomino02.cc][polyomino02] file)
 
 ## Conclusion
 

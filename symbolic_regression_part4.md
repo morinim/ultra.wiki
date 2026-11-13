@@ -31,7 +31,7 @@ Variables act as placeholders whose values are provided at execution time.
 In the `main()` function:
 
 ```C++
-prob.sset.insert<c>();
+prob.insert<c>();
 ```
 
 has been replaced with:
@@ -86,23 +86,28 @@ Any iterable container can be used (e.g. `std::list` instead of `std::vector`).
 
 We can now leverage the existing `avg_error_evaluator` class (see [`src/evaluator.h`][src_evaluator]) to simplify the implementation.
 
-`avg_error_evaluator` is a template class that:
+`avg_error_evaluator` is an alias for `aggregate_evaluator` that:
 
 - computes the total error of a program over the training set;
 - converts this error into a **[standardized fitness][fitness]**.
 
 ```C++
-template<Individual P, class F, class D = multi_dataset<dataframe>>
-requires ErrorFunction<F, D>
-class sum_of_errors_evaluator : public evaluator<D>
+template<Individual P, class F, class D, aggregation_mode A, evaluation_mode M>
+requires ExampleEvaluator<F, D, P>
+class aggregate_evaluator : public evaluator<D>
 {
 public:
-  explicit sum_of_errors_evaluator(D &);
+  explicit aggregate_evaluator(D &) noexcept;
 
-  [[nodiscard]] auto operator()(const P &) const;
-  
+  [[nodiscard]] double operator()(const P &) const;
+
   // ...
 };
+
+template<Individual P, class F, class D = multi_dataset<dataframe>>
+using avg_error_evaluator = aggregate_evaluator<P, F, D,
+                                                aggregation_mode::average,
+                                                evaluation_mode::error>;
 ```
 
 The error functor (`F`) is constructed from a candidate solution and computes the error for a single example:
@@ -154,7 +159,7 @@ private:
   candidate_solution s_;
 };
 ```
-*(for your ease all the code is in the [examples/symbolic_regression05.cc][source05] file)*
+*(for your ease all the code is in the [examples/symbolic_regression/symbolic_regression05.cc][source05] file)*
 
 Note that `run(prg)` becomes `run(prg, ex.x)`, allowing variable values from the current example to be passed to the program.
 

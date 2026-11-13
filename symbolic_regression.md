@@ -185,7 +185,7 @@ Graphically, this is what happens to the population:
 
 ![Population evolution][02]
 
-(if you're curious about the animation take a look at [examples/symbolic_regression/symbolic_regression02.cc][source02] and [examples/symbolic_regression02.py][pyplot02])
+(if you're curious about the animation take a look at [examples/symbolic_regression/symbolic_regression02.cc][source02] and [examples/symbolic_regression/symbolic_regression02.py][pyplot02])
 
 ---
 
