@@ -1,6 +1,6 @@
 ---
 
-**Abstract**: _this paper presents an extended specification for the Ultra evolutionary framework. Architectural choices are detailed and their conceptual significance is discussed. Key implementation aspects are also covered._
+**ULTRA Architecture Reference**: Design principles, core abstractions, and execution semantics of the ULTRA evolutionary framework.
 
 ---
 
@@ -107,7 +107,7 @@ class `de::problem` {
 }
 
 class `ga::problem` {
-problem(dimensions, interval)
+  +problem(dimensions, interval)
   +problem(intervals)
   +insert(interval, category)* integer
 }
@@ -1106,6 +1106,12 @@ Thread safety is therefore addressed at the algorithm and population level, not 
 
 ## Concurrency model
 
+ULTRA distinguishes two levels of concurrency:
+
+- **Intra-search parallelism**: within a single evolutionary search (`evolution::run()`), subpopulations and age layers are evolved concurrently across threads. Because tasks operate on distinct layers and synchronize only during bounded migration or replacement phases, fine-grained thread locking inside individuals is eliminated.
+- **Inter-search parallelism**: multiple independent searches (e.g. across datasets, seeds, or runs in WOPR) execute in parallel via a thread pool, each search owning its own self-contained problem, population, and interpreter instances.
+
+General rules:
 - Parallelism in ULTRA is achieved by operating on **distinct objects** (e.g. different individuals or populations).
 - Core types such as individuals, genomes, and operators are **not internally thread-safe**.
 - Sharing mutable objects across threads is considered an advanced use case and must be handled explicitly by the caller.
