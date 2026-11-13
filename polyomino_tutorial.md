@@ -121,9 +121,9 @@ The same piece at `(2, 2)` can be represented as a *piece-on-board*:
   {0, 0, 'T', 'T', 'T', 0, 0, 0},
   {0, 0,  0 , 'T',  0 , 0, 0, 0},
   {0, 0,  0 ,  0 ,  0 , 0, 0, 0},
-  {0, 0,  0 ,  0 ,  0 , 0  0, 0},
-  {0, 0,  0 ,  0 ,  0 , 0  0, 0},
-  {0, 0,  0 ,  0 ,  0 , 0  0, 0} }
+  {0, 0,  0 ,  0 ,  0 , 0, 0, 0},
+  {0, 0,  0 ,  0 ,  0 , 0, 0, 0},
+  {0, 0,  0 ,  0 ,  0 , 0, 0, 0} }
 ```
 
 
@@ -306,7 +306,7 @@ void random_put(const shape &base)
 }
 ```
 
-This is a completely uninformed random search and the infrastructure (`shape`, `piece_masks`, `put`, `add_piece_variant`) is shared with the previous example.
+This is a completely uninformed random search and the infrastructure (`shape`, `piece_masks`, `put`, `add_piece_variants`) is shared with the previous example.
 
 Only a small improvement has been introduced. Consider the following situation:
 

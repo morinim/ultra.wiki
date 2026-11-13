@@ -40,7 +40,9 @@ The purpose of the layered architecture is to clearly separate foundational conc
 This is the minimal skeleton of a program using the Ultra framework:
 
 ```C++
-ultra::basic_search<a_given_evolutionary_strategy> s(a_problem_instance, a_fitness_function);
+ultra::basic_search<a_given_evolutionary_strategy,
+                    std::decay_t<decltype(a_fitness_function)>>
+  s(a_problem_instance, a_fitness_function);
 s.run();
 ```
 
@@ -166,7 +168,7 @@ In contrast, the standard [`evolutionary strategy`][evolutionary_strategy] treat
 
 Regardless of the chosen strategy, all layers **are evolved in parallel**. Possible interactions among layers depend on the strategy. For example, using the _standard evolutionary strategy_ and the _differential evolutionary strategy_, there is no direct interaction; with ALPS the `i`-th layer may sometimes access the `i-1`-th layer for selection / recombination and upper layers for replacement.
 
-The `linear_population` class provides a mutex via the method (```[[nodiscard]] auto &mutex() const```) which must be used to coordinate access in multi-threaded environments.
+The `linear_population` class provides a mutex via the method (`[[nodiscard]] std::shared_mutex &mutex() const`) which must be used to coordinate access in multi-threaded environments.
 
 
 
@@ -347,8 +349,7 @@ class `gp::individual` {
   +size() unsigned
   +categories() unsigned
   +empty() bool
-  +clear()
-  +pack(sink) hash_t
+  -pack(locus, sink) void
   +is_valid() bool
   +cexons() const_exon_view
   +mutation()
@@ -393,7 +394,7 @@ gene --> value_t : uses
 
 To manipulate these individuals in an evolutionary context, the implementation provides:
 
-- a suite of **recombination operators** (one-point, two-points, uniform, tree-based crossover) tailored to the SLP structure;
+- a suite of **recombination operators** (one-point, two-points, uniform, tree-based and dependency crossover) tailored to the SLP structure;
 - a **mutation operator** that selectively perturbs active expressions while preserving SLP validity;
 - exon views to iterate over active parts of an individual without exposing introns or structural details.
 

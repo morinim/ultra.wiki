@@ -29,7 +29,7 @@ class c : public ultra::terminal
 public:
   c() : ultra::terminal("c") {}
 
-  [[nodiscard]] value_t instance() const noexcept final
+  [[nodiscard]] ultra::value_t instance() const noexcept final
   {
     static const double val(ultra::random::between(-10.0, 10.0));
     return val;

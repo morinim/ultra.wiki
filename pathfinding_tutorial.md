@@ -38,7 +38,7 @@ ga::problem prob(length, {0, 4});
 The `run` function performs, on the map/grid, the moves encoded in an individual (from a starting point to the final point reached):
 
 ```C++
-std::tie(final_cell, length_of_path) = run(individual, maze, start, goal)
+std::tie(final_cell, length_of_path) = run(individual, maze, start, goal);
 ```
 
 `run` simply ignores moves that slam into walls.

@@ -22,7 +22,7 @@ The key definition is:
 const auto predictor(s.predictor(result.best_individual()));
 ```
 
-The `predictor` object is a `std::unique_ptr<some strange object>` smart pointer but this isn't very important. Rather it accepts an example (`src::example`) and gives the predicted class (`(*predictor)(example)`).
+The `predictor` object is a `std::unique_ptr<src::basic_oracle>`. It accepts a feature vector and gives the predicted class (`(*predictor)(example.input)`).
 
 Even better it has the `tag` member functions:
 

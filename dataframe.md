@@ -1,6 +1,6 @@
 <img align="left" width="400" src="img/dataframe.png" alt="" />
 
-*Structurally*, the [`ultra::dataframe`][dataframe_h] is a 2D data structure designed to hold columns of various types, similar to a SQL table or a spreadsheet.
+*Structurally*, the [`ultra::src::dataframe`][dataframe_h] is a 2D data structure designed to hold columns of various types, similar to a SQL table or a spreadsheet.
 
 While it shares functional similarities with Python's [pandas](https://pandas.pydata.org/) library, it is specifically tailored for evolutionary computation tasks.
 
