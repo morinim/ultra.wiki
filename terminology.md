@@ -59,7 +59,7 @@ Using a heterogeneous genetic algorithm allows you to:
 
 This separation improves convergence and avoids disruptive operations (for example, preventing permutation crossover from corrupting the scheduler's parameters).
 
-In Ultra the class used for HGA chromosomes is `hga::individual` (see [hga/individual.h][1] and [hga/individual.cc][2]). The [eight queen tutorial][5] provides a good practical introduction.
+In Ultra the class used for HGA chromosomes is `hga::individual` (see [hga/individual.h][3] and [hga/individual.cc][4]). The [eight queen tutorial][5] provides a good practical introduction.
 
 ## Instance
 

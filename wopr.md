@@ -87,10 +87,11 @@ Here `wopr` starts a test on `sonar.csv` implicitly using the search parameter c
 
 ```xml
 <ultra>
+  <common_random_numbers>true</common_random_numbers>
   <search>
     <generations>200</generations>
-    <runs>100</runs>
-    <threshold>84%</threshold>
+    <runs>200</runs>
+    <threshold>90%</threshold>
   </search>
   <dataset>
     <output_index>last</output_index>
@@ -108,16 +109,18 @@ wopr*  sonar.csv  sonar.xml  petalrose.csv  petalrose.xml  iris.csv  iris.xml
 ~/wopr/$ ./wopr run --nogui
 ```
 
-This performs parallel tests on `sonar.csv`, `petalrose.csv` and `iris.csv`. The `--nogui` switch launches `wopr` in text-only mode (use `--threads <nr>` or `-j <nr>` to limit concurrent searches).
+This performs parallel tests on `sonar.csv`, `petalrose.csv` and `iris.csv`. The `--nogui` switch launches `wopr` in text-only mode (use `--threads <nr>` or `-j <nr>` to limit concurrent searches). The `--crn` flag enables common random numbers to match dataset splitting and initial populations across runs.
 
 ### XML settings file
 
 Each dataset file (`.csv`) may be accompanied by an optional XML file with the same base name and extension `.xml`. This file specifies parameters for the search and dataset configuration. If the XML file is missing or cannot be read, default settings are used.
 
-The XML file must contain a root element `<ultra>`, which may include the sections `<search>` and `<dataset>`:
+The XML file must contain a root element `<ultra>`, which may include optional configuration elements and the sections `<search>` and `<dataset>`:
 
 ```xml
 <ultra>
+  <common_random_numbers>true</common_random_numbers>
+
   <search>
     <generations>200</generations>
     <runs>50</runs>
@@ -129,6 +132,8 @@ The XML file must contain a root element `<ultra>`, which may include the sectio
   </dataset>
 </ultra>
 ```
+
+- `<common_random_numbers>`. Matches dataset splitting and initial populations across runs (`true`/`false`, defaults to `false`).
 
 #### Search parameters
 
