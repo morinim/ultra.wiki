@@ -154,7 +154,7 @@ ULTRA usage usually follows this sequence:
 2. **set parameters** (`prob.params...`) for population and evolution;
 3. **choose a search** (`de::search`, `ga::search`, `src::search`...);
 4. **run** (`search.run()`);
-5. **inspect results** (`best_individual`, `best_measurements`, stats/logs).
+5. **inspect results** (`best_individual()`, `best_measurements()`, stats/logs).
 
 If you keep this flow in mind, most examples become easy to read.
 

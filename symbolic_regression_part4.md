@@ -24,7 +24,7 @@ This combination (teams + variables) cannot be handled by a single predefined ab
 
 A painstaking extension of the [previous example][source04] is technically viable, but we have a better option.
 
-Instead of defining a custom terminal (`c`), we use the predefined [`ultra::variable`][variable] terminal.
+Instead of defining a custom terminal (`c`), we use the predefined [`ultra::src::variable`][variable] terminal.
 
 Variables act as placeholders whose values are provided at execution time.
 

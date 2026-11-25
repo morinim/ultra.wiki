@@ -1,4 +1,4 @@
-# Find the global minimum of Rastring function
+# Find the global minimum of Rastrigin function
 
 ![Rastrigin graph](img/rastrigin.png)
 
@@ -12,7 +12,7 @@ $$
 f (x) = A n + \sum_{i=1}^{n} \left[ x_i^2 -A \cos(2 \pi x_i) \right]
 $$
 
-where $A=10$. The function is usually evaluated on the hypercube $x_i \in [5.12, 5.12]$.
+where $A=10$. The function is usually evaluated on the hypercube $x_i \in [-5.12, 5.12]$.
 
 As the plot shows, Rastrigin's function has many local minima. However there is just one global minimum which occurs at $x = 0$, where the value of the function is $0$. At any local minimum other than $0$, the value of Rastrigin's function is greater than $0$. The farther the local minimum is from the origin, the larger the value of the function is at that point.
 
@@ -92,8 +92,8 @@ Differential Evolution is a general purpose, "black box" optimization algorithm 
 The complete source code of the example (also available [here][example]):
 
 ```C++
-#include <numbers>
 #include "kernel/ultra.h"
+#include <numbers>
 
 double neg_rastrigin(const ultra::de::individual &x)
 {

@@ -140,7 +140,7 @@ const auto length(m.size() * m[0].size() * 4);
 
 allows a consistent solution. So the real problem is in the adopted encoding scheme
 
-To take advantage of the nature of the maze, we change the meaning of `cardinal_dir`. Now (to the `run` function) `west` will mean: *walk westbound till hitting a wall or reaching a crossing*. This allows soring in a single *locus* what previously required multiple steps (*loci*).
+To take advantage of the nature of the maze, we change the meaning of `cardinal_dir`. Now (to the `run` function) `west` will mean: *walk westbound till hitting a wall or reaching a crossing*. This allows storing in a single *locus* what previously required multiple steps (*loci*).
 
 The modification is very effective:
 

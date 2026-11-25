@@ -4,7 +4,7 @@ Many of the [examples][tutorials] have been ported to Ultra and are a good start
 
 ## General aspects
 
-The majority of class specializations have their own namespace. So instead of `vita::de_problem`, `vita::de_search`, `vita::de_individual`, `ultra::src_search` you should use `ultra::de::problem`, `ultra::de::search`, `ultra::de::individual`, `ultra::src::search`.
+The majority of class specializations have their own namespace. So instead of `vita::de_problem`, `vita::de_search`, `vita::de_individual`, `vita::src_search` you should use `ultra::de::problem`, `ultra::de::search`, `ultra::de::individual`, `ultra::src::search`.
 
 ---
 

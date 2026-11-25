@@ -112,6 +112,39 @@ std::cout << "Name of the first column: " << d.columns[0].name()
 std::cout << "\nThere are " << d.columns.size() << " columns\n";
 ```
 
+## Descriptive statistics
+
+To inspect the distribution of dataset values, [`dataframe_summary`][dataframe_summary_h] scans the dataframe in a single pass and computes summary statistics for each column.
+
+You can construct a summary directly or use the `describe` helper:
+
+```C++
+dataframe_summary summary(d);
+std::cout << summary << '\n';
+
+// Or equivalently:
+std::cout << describe(d) << '\n';
+```
+
+When formatted to an output stream, it displays a tabular overview:
+- for **numerical columns**: count of observations, mean, sample standard deviation, minimum, and maximum;
+- for **categorical columns**: count of observations, number of unique values, most frequent value (`top`), and its frequency (`freq`);
+- for **unassigned output columns**: `N/A`.
+
+You can also query specific column ranges programmatically (e.g. for input normalization or ERC bounds):
+
+```C++
+if (const auto bounds = summary.range("B"))
+  std::cout << "B min: " << bounds->first << ", max: " << bounds->second << '\n';
+```
+
+Individual column statistics are accessible via index or column name:
+
+```C++
+const auto &desc = summary["A"];
+std::cout << "Column " << desc.name << " has domain " << desc.domain << '\n';
+```
+
 ## Manual setup
 
 If you need to build the `dataframe` one piece at a time, you have to:
@@ -142,3 +175,4 @@ This produces the same `dataframe` as before.
 
 [csv_dataset]: dataset_format
 [dataframe_h]: https://github.com/morinim/ultra/blob/main/src/kernel/gp/src/dataframe.h
+[dataframe_summary_h]: https://github.com/morinim/ultra/blob/main/src/kernel/gp/src/dataframe_summary.h
