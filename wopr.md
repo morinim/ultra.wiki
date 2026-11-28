@@ -18,19 +18,17 @@ ULTRA can be configured to produce several types of search logs, each offering u
 - the **layers file** provides a snapshot of each layer in the population structure, detailing data such as ages and fitness levels;
 - the **population file** offers a detailed representation of the clustering of individuals during evolution.
 
-As the evolution process progresses, ULTRA continuously updates these files generation by generation. Simultaneously, WOPR polls the files and generates graphical representations of the system's current state and its trajectory over time.
+As the evolution process progresses, ULTRA continuously updates these files generation by generation. Simultaneously, WOPR polls the files and generates an interactive HTML dashboard (`monitor.html` beside the monitored logs by default, becoming self-contained once monitoring stops; configurable with `--html` and `--interval`).
 
 ### Methods of visualisation
-
-WOPR employs a variety of visualisation methods to present data effectively.
 
 ---
 
 #### Plots based on the dynamic file
 
-- An error bar plot displaying the mean and standard deviation of the population fitness, alongside the best fitness achieved in each generation.
-- An error bar plot showing the mean, maximum and standard deviation of the population age per generation.
-- A combo box presenting a sequential list of the best individuals found during the search.
+- **Fitness dynamic**: an error bar plot displaying the mean and standard deviation of population fitness alongside best fitness per generation, with a selector listing the best programs found.
+- **Length dynamic**: an error bar plot showing mean, standard deviation and maximum individual length per generation.
+- **Crossover dynamics**: a line plot tracking the usage of each crossover type across generations.
 
 #### Plots based on the population file
 
@@ -60,7 +58,7 @@ The user can also specify a directory:
 wopr monitor iris_folder/
 ```
 
-This works only if `iris_folder/` contains exactly one dataset file (`.csv`).
+This works when `iris_folder/` contains log files for a single run; otherwise specify the test prefix (for example `wopr monitor iris_folder/iris`).
 
 
 ## Running tests `wopr run`
@@ -106,10 +104,10 @@ You can execute multiple tests at the same time:
 
 wopr*  sonar.csv  sonar.xml  petalrose.csv  petalrose.xml  iris.csv  iris.xml
 
-~/wopr/$ ./wopr run --nogui
+~/wopr/$ ./wopr run
 ```
 
-This performs parallel tests on `sonar.csv`, `petalrose.csv` and `iris.csv`. The `--nogui` switch launches `wopr` in text-only mode (use `--threads <nr>` or `-j <nr>` to limit concurrent searches). The `--crn` flag enables common random numbers to match dataset splitting and initial populations across runs.
+This performs parallel tests on `sonar.csv`, `petalrose.csv` and `iris.csv` (use `--threads <nr>` or `-j <nr>` to limit concurrent searches). The `--crn` flag enables common random numbers to match dataset splitting and initial populations across runs. Results are written to an interactive HTML dashboard (`run.html` in the output directory by default, becoming self-contained once the run completes; `--html` overrides the path, `--html ""` disables HTML generation, and `--interval` controls live refresh frequency).
 
 ### XML settings file
 
@@ -160,15 +158,23 @@ Only the elements described above are interpreted, additional elements are ignor
 
 ## Summary `wopr summary`
 
+Generates a self-contained interactive HTML report comparing completed test summaries (`summary.html` in the first input directory by default; configurable with `--html`).
+
 ### Plottings
 
 - **Number of runs**. Shows, for each dataset, how many runs have been executed relative to the configured limits. Each dataset is represented by a group of vertical bars on the x-axis. The bars indicate the number of runs: the current runs performed for the dataset and, optionally, the reference runs used for comparison. A horizontal line is drawn for each dataset at the level of the configured maximum number of runs, providing a clear visual indication of the allowed capacity.
 - **Success rate / Time per run**. When datasets specify a success threshold, vertical bars show the success rate achieved on each dataset (with optional reference comparisons); datasets without a threshold are marked as "No threshold". If no dataset specifies a threshold, this panel automatically displays **Time per run**: horizontal bars plot the average time in seconds per completed run, with a secondary axis showing estimated remaining execution time for each dataset.
 - **Fitness across datasets**. Provides a compact, side-by-side comparison of fitness statistics across all datasets. Each dataset is displayed in its own subplot, arranged in a square grid for efficient use of space. The x-axis represents the number of runs executed, while the y-axis shows fitness values. For each dataset, the plot displays: the **mean fitness**, shown as a point with vertical error bars representing the standard deviation and the **best fitness**, shown as a separate marker at the same run count. If both current and reference best fitness values are finite and the current best is worse than the reference, the subplot background is highlighted in red. This provides an immediate visual cue for underperforming datasets.
-- **Elite runs**. Displays the top percentile of runs selected as elite in each dataset. For every dataset, a bar plot shows the fitness of the elite runs ranked from best to worst. Each bar is annotated with the accuracy (in percentage) of the corresponding run.
+- **Elite runs**. Displays up to the 10 best runs (from the top percentile) per dataset, ranked from best to worst. Accuracy (in percentage) is annotated on each bar, with the run identifier shown above.
   This visualisation provides a concise view of the quality distribution within the top-performing runs, making it easier to identify consistency among elite results, detect performance gaps between current and reference experiments, spot outliers or unusually strong runs.
   When reference data are available, current and reference elite runs are shown side by side for direct comparison.
 
+### HTML dashboard controls
+
+Generated dashboards (`monitor.html`, `run.html` and `summary.html`) share interactive controls:
+- **Live refresh (`LIVE` / `HOLD`)**: pause or resume automatic page reloads during active runs or monitoring via the header button or `P`.
+- **Panel navigation**: toggle panel visibility, or maximise and restore panels via their header buttons or shortcuts `1`–`4` (`Esc` restores the grid).
+- **Theme & telemetry**: toggle the WOPR Terminal theme in the header; alert badges highlight failed runs and fitness regressions against reference data, and `COPY` buttons on evolved programs copy expressions directly to the clipboard.
 
 ### Examples
 
@@ -201,7 +207,6 @@ wopr [OPTIONS] SUBCOMMAND
 
 OPTIONS:
   -h,     --help              Print this help message and exit
-          --imguidemo         Enable ImGUI demo panel
 
 SUBCOMMANDS:
   monitor                     Observe a running test in real-time
