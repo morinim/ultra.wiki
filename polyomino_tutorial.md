@@ -274,7 +274,7 @@ Seems good, but
 - how to be sure? 
 - can it be improved?
 
-(the full source code of the example is contained in the [examples/polyomino01.cc][polyomino01] file)
+(the full source code of the example is contained in the [examples/polyomino/polyomino01.cc][polyomino01] file)
 
 ## Random search
 
@@ -318,7 +318,7 @@ Excluding this kind of placement, we obtain a smaller `piece_masks` data structu
 
 Even so, after many hours, the best result obtained is a board with 57 locations filled (a blind brute force search is even worse). The basic GA-based example reaches a better configuration (62 filled locations) in a few seconds. 
 
-The source code of this test is contained in the [examples/polyomino00.cc][polyomino00] file.
+The source code of this test is contained in the [examples/polyomino/polyomino00.cc][polyomino00] file.
 
 There are two new functions: `circled` checks if a location/square is surrounded (locations at North, South, East and West are occupied or out of the frame), while the `circled_zero` counts how many surrounded empty locations are present on the board.
 

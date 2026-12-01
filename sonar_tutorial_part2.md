@@ -2,7 +2,7 @@
 
 Now let's backtrack a little bit. Somehow we have obtained an interesting individual, the accuracy and/or other performance measurements are promising and we would like to use it to make predictions.
 
-Example *[examples/sonar02.cc][sonar02.cc]* explains how to proceed:
+Example *[examples/sonar/sonar02.cc][sonar02.cc]* explains how to proceed:
 
 ```C++
 const auto predictor(s.predictor(result.best_individual()));
