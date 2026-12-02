@@ -2,13 +2,13 @@
 
 <img src="img/wopr1.png" width=400 alt="" />
 
-[![Click to play](img/wopr_run.jpg)](https://ultraevolution.org/assets/wopr_run.webm)
-
 Analysing the large volume of data produced by evolutionary algorithms is a complex and critical task.
 
 WOPR is a visualisation tool designed to simplify this process by displaying data at various levels, enabling a deeper understanding of the emergent evolutionary processes. It also allows testing on multiple datasets with real-time comparisons against reference results.
 
 The name **WOPR** pays homage to the iconic "War Operation Plan Response" computer from the film [*WarGames*][wargames]. The main interface evokes the aesthetic of the fictional system, with its blinking panels and multiple screens.
+
+[![Click to play](img/wopr_run.jpg)](https://ultraevolution.org/assets/wopr_run.webm)
 
 ## Monitoring evolution `wopr monitor`
 
