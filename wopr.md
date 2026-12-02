@@ -2,8 +2,8 @@
 
 <img src="img/wopr1.png" width=400 alt="" />
 
-<video width="800">
-  <source src="ultraevolution.org/assets/wopr_run.webm" type="video/webm">
+<video width="800" autoplay loop muted playsinline>
+  <source src="https://ultraevolution.org/assets/wopr_run.webm" type="video/webm">
   Your browser does not support HTML video.
 </video>
 
