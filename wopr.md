@@ -2,7 +2,7 @@
 
 <img src="img/wopr1.png" width=400 alt="" />
 
-![WOPR run](https://ultraevolution.org/assets/wopr_run.webm)
+[WOPR run](https://ultraevolution.org/assets/wopr_run.webm)
 
 Analysing the large volume of data produced by evolutionary algorithms is a complex and critical task.
 
