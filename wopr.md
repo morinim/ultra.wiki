@@ -2,8 +2,9 @@
 
 <img src="img/wopr1.png" width=400 alt="" />
 
-<videocontrolswidth="800">
-<sourcesrc="ultraevolution.org/assets/wopr_run.webm" type="video/webm">
+<video width="800">
+  <source src="ultraevolution.org/assets/wopr_run.webm" type="video/webm">
+  Your browser does not support HTML video.
 </video>
 
 Analysing the large volume of data produced by evolutionary algorithms is a complex and critical task.
