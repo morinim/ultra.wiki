@@ -8,7 +8,7 @@ WOPR is a visualisation tool designed to simplify this process by displaying dat
 
 The name **WOPR** pays homage to the iconic "War Operation Plan Response" computer from the film [*WarGames*][wargames]. The main interface evokes the aesthetic of the fictional system, with its blinking panels and multiple screens.
 
-[![Click to play](img/wopr_run.jpg)](https://ultraevolution.org/assets/wopr_run.webm)
+[![Click to play](img/wopr_run.jpg)](https://ultraevolution.org/assets/run.html)
 
 ## Monitoring evolution `wopr monitor`
 
