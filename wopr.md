@@ -31,11 +31,11 @@ As the evolution process progresses, ULTRA continuously updates these files gene
 - **Fitness dynamic**: an error bar plot displaying the mean and standard deviation of population fitness alongside best fitness per generation, with a selector listing the best programs found.
 - **Length dynamic**: an error bar plot showing mean, standard deviation and maximum individual length per generation.
 - **Crossover dynamics**: a line plot tracking the usage of each crossover type across generations.
+- **Fitness entropy**: a shaded line plot illustrating the trend in population fitness entropy across generations.
 
 #### Plots based on the population file
 
 - A histogram showing the distribution of individuals across fitness bins.
-- A shaded plot illustrating the trend in entropy.
 
 #### Plots based on the layers file
 
