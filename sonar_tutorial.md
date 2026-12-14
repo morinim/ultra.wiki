@@ -96,9 +96,9 @@ you should see something like (actual values will differ):
 [INFO] Category 0 variables: `X1` `X2` `X3` `X4` `X5` `X6` `X7` `X8` `X9` `X10` `X11` `X12` `X13` `X14` `X15` `X16` `X17` `X18` `X19` `X20` `X21` `X22` `X23` `X24` `X25` `X26` `X27` `X28` `X29` `X30` `X31` `X32` `X33` `X34` `X35` `X36` `X37` `X38` `X39` `X40` `X41` `X42` `X43` `X44` `X45` `X46` `X47` `X48` `X49` `X50` `X51` `X52` `X53` `X54` `X55` `X56` `X57` `X58` `X59` `X60`
 [INFO] ...terminals ready
 [INFO] Automatically setting up symbol set...
-[INFO] Category 0 symbols: `FABS` `FADD` `FDIV` `FLN` `FMUL` `FMOD` `FSUB`
-[INFO] ...symbol set ready
-[INFO] Holdout validation settings: 70% training (145), 15% validation (31), 15% test (32)
+[INFO] Category 0 symbols: `FADD` `FDIV` `FMUL` `FSIN` `FSUB`
+[INFO] ...symbol set setup complete
+[INFO] Holdout validation settings: 70% training (144), 30% validation (64), 0% test (0)
 [INFO] Number of layers set to 1
 [INFO] Population size set to 740
    2.001       0:      -51.308
@@ -146,9 +146,9 @@ and part (the function set) is arbitrarily chosen:
 [INFO] Automatically setting up symbol set...
 [WARNING] Terminals already present, initialisation skipped
 [INFO] Setting up functions...
-[INFO] Category 0 symbols: `FABS` `FADD` `FDIV` `FLN` `FMUL` `FMOD` `FSUB`
+[INFO] Category 0 symbols: `FADD` `FDIV` `FMUL` `FSIN` `FSUB`
 [INFO] ...functions ready
-[INFO] ...symbol set read
+[INFO] ...symbol set setup complete
 ```
 
 The default function set is selected from the domain of the dataset columns.

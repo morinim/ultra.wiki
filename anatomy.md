@@ -771,6 +771,7 @@ flowchart LR
   Population[layered_population]
   Summary[summary]
   Logger[search_log]
+  Reporter[reporter]
   Callback[after_generation]
 
   Problem --> Evolution
@@ -781,6 +782,7 @@ flowchart LR
   Population --> Strategy
   Evolution --> Summary
   Evolution -. optional .-> Logger
+  Evolution -. optional .-> Reporter
   Evolution -. optional .-> Callback
 ```
 
@@ -829,15 +831,15 @@ The `run` method executes the evolutionary loop using the specified evolution st
 
 - the number of generations exceeds the configured limit;
 - an external stop signal is received;
-- the user requests termination (e.g. via console).
+- a registered `user_stop` predicate requests termination (e.g. via console input).
 
 The method returns a `summary` that includes the best found solution, elapsed time and other metrics. During execution, `evolution` can:
 
-- show progress on the console with generation counts and best fitness;
+- emit `evolution_snapshot` notifications (`status`, `new_best`, `completed`) synchronously to a `reporter` callback (defaulting to `console_reporter`, which filters console output via `log::reporting_level`);
 - log snapshots via a `search_log`;
 - trigger a user-provided callback at the end of each generation.
 
-Progress reporting adjusts behaviour based on the current logging level, ranging from minimal discrete updates to verbose output.
+At the `basic_search` level, `search_reporter` pairs the evolution progress callback with a per-run result callback receiving `search_snapshot` measurements.
 
 ```mermaid
 stateDiagram-v2

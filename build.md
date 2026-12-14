@@ -6,10 +6,11 @@ Ultra is designed to have minimal requirements for building and integrating it i
 
 - A C++23-standard-compliant compiler
 - [CMake](https://cmake.org/)
+- [Python 3](https://www.python.org/) (used during the build to generate the single-include header and by auxiliary tools)
 
 ### Optional
 
-- [Python 3](https://www.python.org/) for additional functionalities
+- [GJS](https://gjs.guide/) (required only to run the full `wopr` test suite)
 
 
 ## Setting up the build

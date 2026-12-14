@@ -24,7 +24,7 @@ You need:
 
 - a C++23-capable compiler;
 - `cmake`;
-- Python 3 for some helper tools (optional).
+- Python 3 (used during the build to generate the single-include header and by helper tools).
 
 ULTRA is primarily supported on Linux and Windows; other platforms may work but can have rough edges.
 

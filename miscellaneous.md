@@ -129,15 +129,9 @@ This is useful for editor-local files, local notes, or temporary helper files th
 
 ### Settings
 
-An optional `.dir-locals.el` template is provided for Emacs users. It enables the ULTRA Emacs style and sets project-local C++ settings for `c++-mode` and `c++-ts-mode`, including Flycheck/Clang, C++23, and the project `src/` include path.
+A `.dir-locals.el` file is provided at the repository root for Emacs users. It loads `misc/ultra-style.el`, enabling the ULTRA Emacs style and configuring project-local C++23 settings for `c++-mode` and `c++-ts-mode` (including Flycheck/Clang and the project `src/` include path).
 
-To enable it, copy the template to the repository root:
-
-```sh
-cp misc/dot-dir-locals.el .dir-locals.el
-```
-
-Since the template uses directory-local `eval` forms, Emacs may ask for confirmation before applying it the first time.
+Since `.dir-locals.el` uses directory-local `eval` forms, Emacs may ask for confirmation before applying it the first time.
 
 ### Using `ediff` as `git mergetool`
 
