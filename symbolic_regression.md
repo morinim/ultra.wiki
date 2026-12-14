@@ -170,9 +170,9 @@ A typical run produces something like:
 [INFO] ...terminals ready                                   
 [INFO] Number of layers set to 1                            
 [INFO] Population size set to 72                            
-   0.058       0:  -0.00553475                              
+   0.058       0   evolution:  -0.00553475
 [INFO] Evolution completed at generation: 102. Elapsed time: 5.023
-Run 0 TRAINING. Fitness: -0.00553475
+Run 0 TRAINING. Fitness: -0.00553475  Accuracy:
 
 CANDIDATE SOLUTION
 sin(X)+X

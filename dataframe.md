@@ -57,7 +57,7 @@ d.columns[3].name() == "D"
 By default, the first column (column `0`) is treated as the **output column**. The user can specify a different column of the CSV / table:
 
 ```C++
-d.read(dataset, dataframe::params().output(2));
+dataframe d(dataset2, dataframe::params().output(2));
 ```
 
 In this case, the specified output column is shifted to the first position:
@@ -86,7 +86,7 @@ std::cout << "Label of the first example is: " << lexical_cast<double>(d.front()
 For **unlabeled examples**, use the `no_output` modifier:
 
 ```C++
-d.read(dataset, dataframe::params().no_output());
+dataframe d(dataset2, dataframe::params().no_output());
 ```
 
 In this case:

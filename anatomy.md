@@ -196,37 +196,34 @@ class individual {
 }
 
 class `gp::individual` {
-  +genome : matrix~gene~
+  -genome_ : matrix~gene~
   +mutation()
-  +crossover()
-  +exons()
+  +cexons() const_exon_view
+  +is_valid() bool
+}
+class vector_individual~T~ {
+  #genome_ : vector~T~
+  +parameters()
   +is_valid() bool
 }
 class `de::individual` {
-  +genome : vector~double~
   +crossover()
   +apply_each()
-  +is_valid() bool
 }
 class `ga::individual` {
-  +genome : vector~int~
   +mutation()
-  +crossover()
   +apply_each()
-  +is_valid() bool
 }
 class `hga::individual` {
-  +genome : vector~value_t~
   +modify()
   +mutation()
-  +crossover()
-  +is_valid() bool
 }
 
-individual <|-- `gp::individual` : Inheritance
-individual <|-- `de::individual` : Inheritance
-individual <|-- `ga::individual` : Inheritance
-individual <|-- `hga::individual` : Inheritance
+individual <|-- `gp::individual`
+individual <|-- vector_individual
+vector_individual <|-- `de::individual` : D_DOUBLE
+vector_individual <|-- `ga::individual` : D_INT
+vector_individual <|-- `hga::individual` : value_t
 ```
 
 In ULTRA, an individual denotes a single candidate solution within an evolutionary process. Although different search strategies (GP, GA, DE, HGA) encode solutions differently, they all share a common architectural treatment that reflects ULTRA's layered design: a **semantic base class** expresses shared capabilities, while specialised derived classes encode representation-specific details.
@@ -284,7 +281,7 @@ The base type deliberately _does not_ define a genome container or variation ope
 
 ## Derived individuals
 
-Each evolutionary domain within ULTRA implements its own `individual` type, inheriting from `ultra::individual` and enriching it with representation and operator semantics appropriate to the underlying algorithm:
+GA, DE and HGA share genome storage and access through `vector_individual<T>`. DE implements `crossover` as a member function. GP, GA and HGA provide it as a free function in their respective namespaces.
 
 - **GP individual** ([`ultra::gp::individual`][gp_individual])
 
@@ -327,7 +324,7 @@ In the symbolic regression / GP (genetic programming) domain within Ultra, indiv
 
 In Ultra's `gp::individual`:
 
-- the genome is stored in a `matrix<gene>`, indexing both program **position** and **category**. Each row corresponds to a locus (instruction) and each column corresponds to a symbolic category type;
+- the genome is stored in a `matrix<gene>`, indexing both program **position** and **category**. A locus identifies a cell by its row and category.
 - each gene contains a function symbol plus arguments. Arguments may be terminals, constants or **backward addresses** into previously defined rows. This enforces a **directed acyclic evaluation order**: each instruction can only refer to earlier results.
 - the **SLP encoding** allows the individual to describe potentially complex expressions as a sequence of simple, ordered computations. By evaluating from the last locus back to the start, the full expression is reconstructed and executed.
 
@@ -336,7 +333,7 @@ The class maintains strong semantic invariants:
 - only valid function symbols and categories are used;
 - all backward references point to already computed loci;
 - the evaluation order is implicit in the linear genome;
-- a **canonical hash** is computed via `pack()` to uniquely represent the semantic content of the individual for comparison and caching purposes.
+- `hash()` uses `pack()` to stream the active expression into a hash sink for comparison and caching.
 
 ```mermaid
 classDiagram
@@ -353,11 +350,10 @@ class `gp::individual` {
   +is_valid() bool
   +cexons() const_exon_view
   +mutation()
-  +crossover()
 }
 
 class gene {
-  +func : function
+  +func : const function*
   +args : vector~value_t~
 
   +category() unsigned
@@ -369,7 +365,7 @@ class value_t {
   address
 }
 
-class exon_view {
+class const_exon_view {
   +begin()
   +end()
 }
@@ -387,7 +383,7 @@ class matrix~T~ {
 
 matrix~gene~ --> gene : contains
 gene --> value_t : uses
-`gp::individual` --> exon_view : exposes
+`gp::individual` --> const_exon_view : exposes
 `gp::individual` --> hash_sink : UID via pack()
 `gp::individual` --> matrix~gene~ : stores
 ```

@@ -137,9 +137,7 @@ Anyway it's always possible to:
 In C++ we can write:
 
 ```C++
-nonogram_problem np;
-
-// ...
+const nonogram_problem np(row_clues, col_clues);
 
 // A candidate solution is a sequence of `np.blocks()` integers in the
 // `[0, np.rows()[` interval.

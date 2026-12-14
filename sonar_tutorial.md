@@ -101,11 +101,10 @@ you should see something like (actual values will differ):
 [INFO] Holdout validation settings: 70% training (144), 30% validation (64), 0% test (0)
 [INFO] Number of layers set to 1
 [INFO] Population size set to 740
-   2.001       0:      -51.308
-   6.004       0:      -50.317
-  14.010       0:     -46.4347
-   01:08       3:      -45.186
-01:14  3: -45.186  [1x 145gph]
+   2.001       0   evolution:      -51.308
+   6.004       0   evolution:      -50.317
+  14.010       0   evolution:     -46.4347
+   01:08       3   evolution:      -45.186
 ```
 
 At last we have a program to classify training examples! Not too difficult, but what's going on under the hood?

@@ -75,30 +75,20 @@ Changing some aspects of the evolution process can be beneficial. Two interestin
 [INFO] Holdout validation settings: 70% training (144), 30% validation (64), 0% test (0)
 [INFO] Number of layers set to 1
 [INFO] Population size set to 736
-   0.592       0:     -43.8549
-   1.063       1:     -39.3506
-   1.520       2:     -35.7575
+   0.592       0   evolution:     -43.8549
+   1.063       1   evolution:     -39.3506
+   1.520       2   evolution:     -35.7575
 
 ...
 
-   03:04     386:     -19.8824
-   03:06     390:      -19.605
-   03:07     392:     -19.3401
-   03:08     393:     -19.0378
-   03:10     396:      -18.913
-   03:13     401:     -18.1754
-   03:17     407:     -18.1338
-   03:18     408:     -18.1247
-   03:20     411:     -17.9289
-   03:23     415:     -17.9113
-   05:11     578:     -17.5204
-   05:17     586:     -17.4367
-   05:19     589:     -17.1784
-   05:22     593:     -17.1744
-   05:22     594:     -17.1669
+   03:04     386   evolution:     -19.8824
+   03:06     390   evolution:      -19.605
+...
+   05:22     593   evolution:     -17.1744
+   05:22     594   evolution:     -17.1669
 [INFO] Evolution completed at generation: 602. Elapsed time: 05:27
-Run 4 TRAINING. Fitness: -17.1669  Accuracy: 93.055556%
-Run 4 VALIDATION. Fitness: -19.4064  Accuracy: 75.000000%
+Run 4 TRAINING. Fitness: -17.1669  Accuracy: 93.0556%
+Run 4 VALIDATION. Fitness: -19.4064  Accuracy: 75%
 
 CANDIDATE SOLUTION
 X11+fmod(X47,(X28-X15))

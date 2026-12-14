@@ -1,11 +1,11 @@
 ## Build requirements
 
-Ultra is designed to have minimal requirements for building and integrating it into your projects, though some dependencies are necessary. Currently, we support **Linux** and **Windows**. We will make every effort to support other platforms (e.g. **macOS**, **BSD**). However, since core members of the Ultra project have no access to these platforms, there may be unresolved issues. If you encounter problems on your platform, please report them via the [issue tracker](https://github.com/morinim/ultra/issues); patches to fix them are especially welcome!
+The release CI workflow builds and tests Ultra on Linux, Windows and macOS. Please report platform-specific problems via the [issue tracker](https://github.com/morinim/ultra/issues).
 
 ### Mandatory
 
 - A C++23-standard-compliant compiler
-- [CMake](https://cmake.org/)
+- [CMake](https://cmake.org/) 3.21 or later
 - [Python 3](https://www.python.org/) (used during the build to generate the single-include header and by auxiliary tools)
 
 ### Optional
@@ -28,7 +28,7 @@ You can now build the project using the underlying build tool:
 
 - everything: `cmake --build build/`
 - kernel library (`libultra.a`): `cmake --build build/ --target ultra`
-- the ABC example: `cmake --build build/ --target ABC`
+- the Rastrigin example: `cmake --build build/ --target rastrigin`
 - for a list of valid targets: `cmake --build build/ --target help`
 
 The output files are stored in sub-directories of `build/` (out-of-source build).

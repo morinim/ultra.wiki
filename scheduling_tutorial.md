@@ -10,11 +10,14 @@ These times are only approximate and moreover we want a schedule that is robust 
 Our variables will be the starting times for each job; the total time period will be one day.
 
 ```C++
+const int n_machines = 5;
 const int n_jobs = 50;
 std::vector<std::chrono::hours> job_duration(n_jobs);
 
 int main()
 {
+  using namespace ultra;
+
   std::ranges::generate(job_duration,
                         []
                         {
@@ -40,12 +43,12 @@ de::problem prob;
 
 // Problem's parameters.
 for (unsigned i(0); i < n_jobs; ++i)
-  prob.insert( std::pair(-0.5, 23.5) );
+  prob.insert({-0.5, 23.5});
 ```
 
 Both forms are more flexible since they allow to use a different range for each parameter.
 
-An obvious constraints is that all jobs start at a nonnegative time and that they start more than their length prior to the 24 hour limit.
+Each job must start at or after hour 0 and finish by hour 24.
 
 So a first approximation of our objective function is:
 
@@ -70,7 +73,7 @@ double f(ultra::de::individual start)
 
 Moreover we are not allowed to have more jobs than available machines at any one time. To check this we must test, at each starting time, that there is at least one machine free.
 
-This is coded as follows. We have a summation constraint for every job variable. The sum is over all other jobs. Each contributes a value of one precisely if it starts before and ends after the start time of the one under consideration, else zero. It is these sums, one such for each job, that must be at least one less than the total number of machines.
+For each job, count the job itself and every other job running at its start time, including those starting simultaneously. Penalise any excess over `n_machines`.
 
 ```C++
 double f(ultra::de::individual start)
@@ -144,6 +147,11 @@ We generated 50 jobs of random time lengths from 1 to 3 hours. We allow five mac
 ```C++
 int main()
 {
+  using namespace ultra;
+  using namespace std::chrono_literals;
+
+  log::reporting_level = log::lINFO;
+
   std::ranges::generate(job_duration,
                         []
                         {
@@ -166,6 +174,8 @@ int main()
   for (unsigned i(0); i < n_jobs; ++i)
     std::cout << i << ' ' << std::round(res[i]) << ' '
               << job_duration[i].count() << '\n';
+
+  std::cout << "Fitness: " << f(res) << std::endl;
 }
 ```
 

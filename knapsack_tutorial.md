@@ -15,7 +15,7 @@ Instead, we will use Evolutionary Algorithms to find a reasonable approximation.
 The given data are as follows:
 
 ```C++
-const std::vector<std::intmax_t> file_sizes =
+const std::vector file_sizes =
 {
   1305892864, 1385113088, 856397968, 1106152425, 1647145093,
   1309917696, 1096825032, 1179242496, 1347631104, 696451130,
@@ -31,7 +31,7 @@ const std::vector<std::intmax_t> file_sizes =
   1408100352
 };
 
-const std::intmax_t target_size(8547993600);
+const auto target_size(8547993600);
 ```
 
 Our first approach will be via Genetic Algorithms. Here,

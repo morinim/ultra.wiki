@@ -77,16 +77,13 @@ Expected result: optimisation logs followed by a final line reporting a minimum 
 
 ```
 ...
-   0.101     380: -1.98952e-13
-   0.101     381: -1.63425e-13
-   0.102     384: -1.42109e-13
-   0.102     385: -1.13687e-13
-   0.103     386: -5.68434e-14
-   0.104     391: -1.42109e-14
-   0.104     393: -7.10543e-15
-   0.106     398:           -0
+   0.101     380   evolution: -1.98952e-13
+   0.101     381   evolution: -1.63425e-13
+...
+   0.104     393   evolution: -7.10543e-15
+   0.106     398   evolution:           -0
 [INFO] Evolution completed at generation: 1002. Elapsed time: 0.241
-Run 0 TRAINING. Fitness: -0
+Run 0 TRAINING. Fitness: -0  Accuracy:
 Minimum found: -0
 Coordinates: [ -5.21528e-10 2.36987e-09 1.52008e-09 2.08037e-10 3.37312e-09 ]
 ```
