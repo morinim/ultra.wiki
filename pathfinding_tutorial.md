@@ -132,10 +132,10 @@ As always a full spectrum of general approaches can be experimented with:
 - specific crossover / mutation operator
 - a *gene repair operator* which erases bad moves (instead of ignoring them) and fills up the individual.
 
-However, a simple observation is very clarifying: increasing the maximum length of a path up to (at least):
+However, a simple observation is very clarifying: a path length of at least
 
 ```C++
-const auto length(m.size() * m[0].size() * 4);
+const auto length(m.size() * m[0].size() / 2);
 ```
 
 allows a consistent solution. So the real problem is in the adopted encoding scheme

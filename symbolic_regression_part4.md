@@ -161,7 +161,7 @@ private:
 ```
 *(for your ease all the code is in the [examples/symbolic_regression/symbolic_regression05.cc][source05] file)*
 
-Note that `run(prg)` becomes `run(prg, ex.x)`, allowing variable values from the current example to be passed to the program.
+Pass the current example's variables to the program with `run(prg, ex.x)`.
 
 In summary, each example provides a different set of input values, and the same team of programs is evaluated across all examples:
 

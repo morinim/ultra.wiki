@@ -124,7 +124,7 @@ std::cout << "\nCANDIDATE SOLUTION\n"
           << "\n\nFITNESS\n" << *result.best_measurements().fitness << '\n';
 ```
 
-`out::c_language` is a [manipulator][manipulators] that makes it possible to control the output format. `python_language` and `cpp_language` are other possibilities (see [individual.h][individual] for the full list).
+`out::c_language` is a [manipulator][manipulators] that makes it possible to control the output format. `python_language` and `cpp_language` are other possibilities (see [individual_format.h][individual_format] for the full list).
 
 ---
 
@@ -162,23 +162,29 @@ This trade-off is central to symbolic regression and often problem-dependent.
 A typical run produces something like:
 
 ```
-[INFO] Importing dataset...                                 
-[INFO] ...dataset imported                                  
-[INFO] Examples: 10, features: 1, classes: 0                
-[INFO] Setting up terminals...                              
-[INFO] Category 0 variables: `X`                            
-[INFO] ...terminals ready                                   
-[INFO] Number of layers set to 1                            
-[INFO] Population size set to 72                            
-   0.058       0   evolution:  -0.00553475
-[INFO] Evolution completed at generation: 102. Elapsed time: 5.023
-Run 0 TRAINING. Fitness: -0.00553475  Accuracy:
+[INFO] Importing dataset...
+[INFO] ...dataset imported
+[INFO] Automatically setting up symbol set...
+[INFO] Setting up terminals...
+[INFO] Category 0 variables: `X`
+[INFO] Category 0 ephemeral `REAL` interval [-10, 10)
+[INFO] ...terminals ready
+[INFO] Setting up functions...
+[INFO] Category 0 symbols: `FADD` `FDIV` `FMUL` `FSIN` `FSUB` `FLN` `FEXP`
+[INFO] ...functions ready
+[INFO] ...symbol set setup complete
+[INFO] Examples: 10, features: 1, classes: 0, categories: 1
+[INFO] Number of layers set to 1
+[INFO] Population size set to 72
+   0.014       0   evolution: -2.76702e-05
+[INFO] Evolution completed at generation: 100. Elapsed time: 2.024
+Run 0 TRAINING. Fitness: -2.76702e-05  Accuracy:
 
 CANDIDATE SOLUTION
-sin(X)+X
+X+sin(X)
 
 FITNESS
--0.00553475
+-2.76702e-05
 ```
 
 Graphically, this is what happens to the population:
@@ -194,7 +200,7 @@ Graphically, this is what happens to the population:
 [01]: img/symbolic_regression01.png "Guess the function"
 [02]: img/symbolic_regression02.gif "Population evolution"
 [format]: dataset_format
-[individual]: https://github.com/morinim/ultra/blob/main/src/kernel/individual.h
+[individual_format]: https://github.com/morinim/ultra/blob/main/src/kernel/individual_format.h
 [koza]: https://en.wikipedia.org/wiki/John_Koza
 [manipulators]: https://en.cppreference.com/w/cpp/io/manip
 [part1]: symbolic_regression_part1

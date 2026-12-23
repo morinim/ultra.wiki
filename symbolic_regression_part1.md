@@ -31,25 +31,28 @@ prob.insert<real::ln>();
 and what we get is:
 
 ```
-[INFO] Reading dataset from input stream...
+[INFO] Importing dataset...
+[INFO] ...dataset imported
+[INFO] Automatically setting up symbol set...
 [INFO] Setting up terminals...
-[INFO] ...terminals ready. Variables: `X1` `X2`
-[INFO] ...dataset read. Examples: 8, categories: 1, features: 2, classes: 0
+[INFO] Category 0 variables: `X1` `X2`
+[INFO] ...terminals ready
+[INFO] ...symbol set setup complete
+[INFO] Examples: 8, features: 2, classes: 0, categories: 1
 [INFO] Number of layers set to 1
 [INFO] Population size set to 100
-       0:     -51.9232 (   0.196)                 
-       2:     -23.9684 (   0.587)                 
-       5:     -20.1796 (   1.206)                 
-      29:     -20.1796 (   6.604)                 
-      38:     -12.9331 (   8.893)                 
-      43:   -0.0174211 (  10.204)                 
-[INFO] Evolution completed at generation: 102. Elapsed time: 28.313
+   0.015       0   evolution:    -0.259389
+   0.197       6   evolution:    -0.119767
+   0.417      17   evolution:    -0.100854
+   0.511      21   evolution: -8.70696e-05
+[INFO] Evolution completed at generation: 100. Elapsed time: 3.548
+Run 0 TRAINING. Fitness: -8.70696e-05  Accuracy:
 
 CANDIDATE SOLUTION
-log(((X2*X2)+(X1*X1)))
+log((X2*X2)+(X1*X1))
 
 FITNESS
--0.0174211
+-8.70696e-05
 ```
 
 ---

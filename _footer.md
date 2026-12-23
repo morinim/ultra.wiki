@@ -1,1 +1,1 @@
-[Home](Home) | [Acknowledgment](acknowledgment) | [Bibliography](bibliography) | [Terminology](terminology) | [Tutorials](tutorials)
+[Home](home) | [Acknowledgment](acknowledgment) | [Bibliography](bibliography) | [Terminology](terminology) | [Tutorials](tutorials)

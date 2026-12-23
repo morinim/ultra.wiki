@@ -18,9 +18,9 @@ CSV dataset are [CSV standard files](https://tools.ietf.org/html/rfc4180) with s
     - if a string contains a comma or a double quote, then the string must be enclosed in double quotes; a double quote must be escaped with another double quote, for example: `"sentence with a ""double"" quote inside"`
 - **NUMERIC VALUES**
     - both integer and decimal values are supported;
-    - numbers in quotes and multiple numeric values in the same field will be treated as strings. For example:
-        - Numbers: `2`, ` 12`, `2.36`
-        - Strings: `2 12"`, `a 23`, `"12"`
+    - numbers in quotes without whitespace will be treated as numbers, even if they are in quotation marks. Multiple numeric values within quotation marks in the same field will be treated as a string. For example:
+        - Numbers: `"2"`, `"12"`, `"236"`
+        - Strings: `"2 12"`, `"a 23"`
 - **Test set** can have an empty output value.
 
 As a best practice, remove punctuation (other than apostrophes) from your data. This is because commas, periods and other punctuation rarely add meaning to the training data, but are treated as meaningful elements by the learning engine. For example, `and,` is not matched to `and`.

@@ -117,14 +117,13 @@ $$
 
 ---
 
-Only one line of the `main()` function varies:
-
+Configure the team size in `main()`:
 
 ```C++
 prob.params.team.individuals = N;
 ```
 
-to inform the search engine of the team size.
+This informs the search engine of the team size. The linked example inserts the custom terminal through `prob.sset` with `prob.sset.insert<c>()`.
 
 *(for your ease, all the code is in the [examples/symbolic_regression/symbolic_regression04.cc][source04] file)*
 

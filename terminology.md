@@ -32,7 +32,7 @@ Once evolved, the discriminant function is used by an `oracle` to predict the cl
 
 A pair consisting of an [instance](#instance) (with its features) and a [label](#label).
 
-In Ultra the class representing an example is `dataframe::example` (see [dataframe.h][1] and [dataframe.cc][2]).
+In Ultra the class representing an example is `src::example` (see [dataframe.h][1] and [dataframe.cc][2]).
 
 ## Gradient descent
 

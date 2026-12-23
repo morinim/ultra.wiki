@@ -315,7 +315,6 @@ When executed, ULTRA isolates the exact physical formula in a few generations:
 ```text
 [INFO] Importing dataset...
 [INFO] ...dataset imported
-[INFO] Examples: 7, features: 3, classes: 0, categories: 0
 [INFO] Automatically setting up symbol set...
 [INFO] Setting up terminals...
 [INFO] Category 1 variables: `THETA`
@@ -323,17 +322,15 @@ When executed, ULTRA isolates the exact physical formula in a few generations:
 [INFO] Category 3 variables: `G`
 [INFO] ...terminals ready
 [INFO] ...symbol set setup complete
+[INFO] Examples: 7, features: 3, classes: 0, categories: 4
 [INFO] Number of layers set to 1
 [INFO] Population size set to 100
-0.073       0   evolution:     -14.4585
-0.277       3   evolution:     -4.24796
-0.395       5   evolution:  -0.00094263
+   0.073       0   evolution:     -14.4585
+   0.277       3   evolution:     -4.24796
+   0.395       5   evolution:  -0.00094263
 
-CANDIDATE SOLUTION
+Discovered Law:
 ((V0*V0)/G)*sin(THETA*2)
-
-FITNESS
--0.00094263
 ```
 
 Without category typing, a genetic programming run on this dataset would spend hundreds of generations exploring invalid polynomials, unphysical transcendental compositions, and spurious combinations. With categories, physical laws emerge cleanly, rapidly, and interpretably.

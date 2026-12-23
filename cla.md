@@ -24,7 +24,7 @@ Trivial patches like spelling fixes or missing words in the documentation won't 
 
 ## What about your CLA?
 
-It's a copy of the one used by Microsoft for all contributions to their projects. Jurisdiction has been changed from State of Washington to Italy.
+It's a copy of the one used by Microsoft for all contributions to their projects. The jurisdiction is Italy.
 
 ## So where do I sign? What's next?
 

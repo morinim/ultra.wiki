@@ -91,12 +91,17 @@ you should see something like (actual values will differ):
 ```
 [INFO] Importing dataset...
 [INFO] ...dataset imported
-[INFO] Examples: 208, features: 60, classes: 2, categories: 1
+[INFO] Automatically setting up symbol set...
 [INFO] Setting up terminals...
 [INFO] Category 0 variables: `X1` `X2` `X3` `X4` `X5` `X6` `X7` `X8` `X9` `X10` `X11` `X12` `X13` `X14` `X15` `X16` `X17` `X18` `X19` `X20` `X21` `X22` `X23` `X24` `X25` `X26` `X27` `X28` `X29` `X30` `X31` `X32` `X33` `X34` `X35` `X36` `X37` `X38` `X39` `X40` `X41` `X42` `X43` `X44` `X45` `X46` `X47` `X48` `X49` `X50` `X51` `X52` `X53` `X54` `X55` `X56` `X57` `X58` `X59` `X60`
 [INFO] ...terminals ready
+[INFO] ...symbol set setup complete
+[INFO] Examples: 208, features: 60, classes: 2, categories: 1
 [INFO] Automatically setting up symbol set...
+[WARNING] Terminals already present, initialisation skipped
+[INFO] Setting up functions...
 [INFO] Category 0 symbols: `FADD` `FDIV` `FMUL` `FSIN` `FSUB`
+[INFO] ...functions ready
 [INFO] ...symbol set setup complete
 [INFO] Holdout validation settings: 70% training (144), 30% validation (64), 0% test (0)
 [INFO] Number of layers set to 1
@@ -161,7 +166,7 @@ src::search s(prob);
 
 The search of solutions is entirely driven by the master `src::search` class. It uses `prob` to access data and specific parameters/constraints.
 
-`src::search` is a template class, its template parameters allow to choose various search algorithms. For now we stick with the default.
+`src::search` is a template class; its template parameter selects the individual representation (for example, a GP individual or a team). For now we stick with the default.
 
 ---
 
@@ -192,7 +197,7 @@ perform the split (and, by default, also shuffling and [stratified sampling][str
 const auto result(s.run());
 ```
 
-The `run` method executes the search and returns a summary including the best program found. Since we do not specify any environment parameter (e.g. population size, number of runs...) they're automatically tuned (e.g. see the information lines `[INFO] Number of layers set to 1` and `[INFO] Population size set to 740`).
+The `run` method executes the search and returns a summary including the best program found. Since we do not specify any parameters (e.g. population size, number of runs...) they're automatically tuned (e.g. see the information lines `[INFO] Number of layers set to 1` and `[INFO] Population size set to 740`).
 
 ---
 

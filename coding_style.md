@@ -121,7 +121,7 @@ Sample header:
 #if !defined(ULTRA_FURBALL_H)
 #define      ULTRA_FURBALL_H
 
-#include "kernel/common.h"
+#include "kernel/ultra.h"
 
 namespace ultra
 {

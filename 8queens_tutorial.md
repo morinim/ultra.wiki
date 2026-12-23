@@ -117,7 +117,7 @@ const auto columns(std::get<D_IVECTOR>(x[0]));
 and a line has been removed:
 
 ```C++
-if (std::abs(other_row - row) == i - queen)  // diagonal
+if (other_row == row)  // same row
   ++attacks;
 ```
 

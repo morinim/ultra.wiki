@@ -67,10 +67,10 @@ namespace ultra {
   }
   class symbol
   class symbol_set {
-    +insert(symbol, weight)
+    +insert(std::unique_ptr~symbol~, weight)
   }
-  class w_symbol {
-    +sym : symbol
+  class `ultra::internal::w_symbol` {
+    +sym : const symbol*
     +weight : unsigned
   }
 }
@@ -95,10 +95,10 @@ class problem {
 }
 class symbol
 class symbol_set {
-  +insert(symbol, weight)
+  +insert(std::unique_ptr~symbol~, weight)
 }
-class w_symbol {
-  +sym : symbol
+class `ultra::internal::w_symbol` {
+  +sym : const symbol*
   +weight : unsigned
 }
 
@@ -156,7 +156,7 @@ The default population is organized in multiple subgroups or layers. In the pict
 
 ![A subgroup/layer with trivial geography scheme][layer_trivial_geography]
 
-This behaviour can be disabled by setting `parameters::evolution::mate_zone` to a sufficiently large value. Each layer is implemented in the [`linear_population`][linear_population] class.
+This behaviour can be disabled by setting `prob.params.evolution.mate_zone` to a sufficiently large value. Each layer is implemented in the [`linear_population`][linear_population] class.
 
 The global population is implemented in the [`layered_population`][layered_population] class. The first and last layers are highlighted in distinct colours to reflect their special handling in some algorithms. Notably, the ALPS algorithm segregates individuals based on their ages:
 
@@ -184,10 +184,10 @@ class individual {
 
   +signature() hash_t
 
-  +load(stream) bool
+  +load(stream, symbol_set) bool
   +save(stream) bool
 
-  -load_impl(stream)* bool
+  -load_impl(stream, symbol_set)* bool
   -save_impl(stream)* bool
   -hash()* hash_t
 
@@ -262,15 +262,15 @@ classDiagram
 note "Base class enforces invariants and postconditions"
 
 class individual {
-  +load(stream) bool
+  +load(stream, symbol_set) bool
   +save(stream) bool
 
-  -load_impl(stream)* bool
+  -load_impl(stream, symbol_set)* bool
   -save_impl(stream)* bool
 }
 
 class concrete_individual {
-  -load_impl(stream) bool
+  -load_impl(stream, symbol_set) bool
   -save_impl(stream) bool
 }
 
@@ -343,7 +343,7 @@ class `gp::individual` {
   -genome_ : matrix~gene~
   -active_crossover_type_ : crossover_t
 
-  +size() unsigned
+  +size() std::size_t
   +categories() unsigned
   +empty() bool
   -pack(locus, sink) void
@@ -360,9 +360,14 @@ class gene {
 }
 
 class value_t {
-  terminal
-  constant
-  address
+  D_VOID
+  D_INT
+  D_DOUBLE
+  D_STRING
+  const D_NULLARY*
+  D_ADDRESS
+  const D_VARIABLE*
+  D_IVECTOR
 }
 
 class const_exon_view {
@@ -888,7 +893,7 @@ sequenceDiagram
 
 ## Refinement
 
-Refinement complements evolution with targeted optimisation of selected individuals. With a callback registered through `basic_search::refinement`, supporting strategies can trigger refinement after a configurable period of stagnation, selecting candidates by tournament from a strategy-chosen subgroup. The `refiner` delegates optimisation to the callback; for example, `de::numerical_refinement_backend` tunes an individual's scalar parameters using bounded Differential Evolution and accepts only fitness improvements. Settings in `problem::params.refinement` control candidate selection, scheduling and the numerical optimiser.
+Refinement complements evolution with targeted optimisation of selected individuals. With a callback registered through `basic_search::refinement`, supporting strategies can trigger refinement after a configurable period of stagnation, selecting candidates by tournament from a strategy-chosen subgroup. The `refiner` delegates optimisation to the callback; for example, `de::numerical_refinement_backend` tunes an individual's scalar parameters using bounded Differential Evolution and accepts only fitness improvements. Settings in `prob.params.refinement` control candidate selection, scheduling and the numerical optimiser.
 
 
 # Evolution strategies

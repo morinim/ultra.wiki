@@ -328,17 +328,17 @@ auto n_circled(static_cast<double>(circled_zero(board)));
 double filled(std::ranges::count_if(board,
                                     [](auto v) { return v != 0; }));
 
-return {-n_circled, filled};
+return ultra::fitnd{-n_circled, filled};
 ```
 
-changing the fitness from scalar to multi value (and falling back upon lexicographical comparison), the search is restricted / forced toward *circled-free-boards* (`-n_circled` tends to `0`).
+Using a multi-value `fitnd` fitness (with lexicographical comparison), the search is restricted / forced toward *circled-free-boards* (`-n_circled` tends to `0`).
 
 Other equally valid options are:
 
 - Invert the terms
 
     ```C++
-    return {filled, -n_circled};
+    return ultra::fitnd{filled, -n_circled};
     ```
 
     (strangely works well);
